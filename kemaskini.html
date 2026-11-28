@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Kemas Kini e-RPH</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ background:#f3f6f8;color:#0f1b2a;margin:0;padding:20px;line-height:1.55}
+.k{max-width:520px;margin:0 auto;background:#fff;border:1px solid #e2e8ef;border-radius:14px;
+ padding:20px;box-shadow:0 6px 18px rgba(15,27,42,.06)}
+h1{font-size:1.2rem;margin:0 0 4px}
+p.s{color:#5b6b7c;font-size:.88rem;margin:0 0 16px}
+#log{list-style:none;padding:0;margin:0 0 16px}
+#log li{padding:9px 0;border-bottom:1px dashed #e2e8ef;font-size:.95rem}
+#log li:last-child{border-bottom:0}
+.ok{color:#065f46;font-weight:600}
+.no{color:#9f1239;font-weight:600}
+a.b{display:block;text-align:center;background:#0f766e;color:#fff;text-decoration:none;
+ padding:15px;border-radius:10px;font-weight:700;margin-top:6px}
+.kotak{border-radius:10px;padding:12px 14px;font-size:.9rem;margin-top:14px}
+.hijau{background:#ecfdf5;border:1px solid #bbf0dc;color:#065f46}
+.merah{background:#fff1f2;border:1px solid #fbd0d8;color:#9f1239}
+</style>
+</head>
+<body>
+<div class="k">
+  <h1>Kemas kini e-RPH</h1>
+  <p class="s">Halaman ini membuang salinan lama app dalam telefon dan mengambil versi terbaharu.</p>
+  <ul id="log"></ul>
+  <div id="hasil"></div>
+  <a class="b" href="./?segar=1" id="pergi">Buka app</a>
+</div>
+<script>
+var log = document.getElementById('log');
+function baris(t){ var li=document.createElement('li'); li.textContent='… '+t; log.appendChild(li); return li; }
+function siap(li,t,ok){ li.innerHTML=''; var s=document.createElement('span');
+  s.className = ok?'ok':'no'; s.textContent = (ok?'✓ ':'✗ ')+t; li.appendChild(s); }
+
+function jalan(){
+  var l1 = baris('Membuang service worker lama');
+  var p1 = (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+    ? navigator.serviceWorker.getRegistrations().then(function(rs){
+        return Promise.all(rs.map(function(r){ return r.unregister(); })).then(function(){ return rs.length; });
+      }).catch(function(){ return 0; })
+    : Promise.resolve(0);
+
+  p1.then(function(n){
+    siap(l1, n ? ('Service worker dibuang ('+n+')') : 'Tiada service worker lama', true);
+    var l2 = baris('Membuang simpanan fail lama');
+    var p2 = (window.caches && caches.keys)
+      ? caches.keys().then(function(ks){
+          return Promise.all(ks.map(function(k){ return caches.delete(k); })).then(function(){ return ks.length; });
+        }).catch(function(){ return 0; })
+      : Promise.resolve(0);
+
+    p2.then(function(n2){
+      siap(l2, n2 ? ('Simpanan dibuang ('+n2+')') : 'Tiada simpanan lama', true);
+      var l3 = baris('Memeriksa versi di GitHub');
+      fetch('./index.html?t=' + Date.now(), {cache:'no-store'}).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function(t){
+        var m = t.match(/VERSI_APP\s*=\s*'([^']+)'/);
+        var ada = /btnKemasApp/.test(t) && /fLogo/.test(t);
+        if (m && ada){
+          siap(l3, 'Versi di GitHub: ' + m[1], true);
+          document.getElementById('hasil').innerHTML =
+            '<div class="kotak hijau"><b>Semua betul.</b> Fail versi ' + m[1] +
+            ' sudah ada di GitHub dan salinan lama sudah dibuang. Tekan <b>Buka app</b> di bawah.</div>';
+        } else {
+          siap(l3, 'Fail di GitHub masih versi lama', false);
+          document.getElementById('hasil').innerHTML =
+            '<div class="kotak merah"><b>Fail belum dimuat naik.</b> Simpanan telefon sudah bersih, tetapi ' +
+            '<b>index.html</b> di GitHub masih fail yang lama.<br><br>Buka repository <b>erph-bm1</b> di github.com, ' +
+            'pastikan <b>index.html</b> berada di paras utama (bukan dalam folder), kemudian muat naik semula ' +
+            'kelima-lima fail dan tekan <b>Commit changes</b>.</div>';
+        }
+      }).catch(function(e){
+        siap(l3, 'Tidak dapat membaca index.html (' + e.message + ')', false);
+        document.getElementById('hasil').innerHTML =
+          '<div class="kotak merah"><b>index.html tidak dijumpai.</b> Fail mungkin tersimpan di dalam folder, ' +
+          'atau GitHub Pages belum siap. Tunggu 2 minit dan muat semula halaman ini.</div>';
+      }).then(function(){
+        document.getElementById('pergi').href = './?segar=' + Date.now();
+      });
+    });
+  });
+}
+jalan();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
    - ikon & manifest        -> ambil dari simpanan dulu (laju)
    - panggilan Apps Script  -> tidak pernah disimpan (data mesti terkini)
    Tukar VERSI setiap kali fail dikemas kini. */
-var VERSI = 'erph-v5';
+var VERSI = 'erph-v6';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){
@@ -35,12 +35,19 @@ self.addEventListener('fetch', function(e){
 
   if (htmlKah) {
     // Internet dulu. Kalau tiada talian, baru guna salinan lama.
+    // Hanya halaman utama disimpan sebagai salinan. Halaman lain (cth kemaskini.html)
+    // tidak pernah disimpan supaya ia sentiasa diambil segar dari internet.
+    var laluan = new URL(req.url).pathname;
+    var utama = /\/$|\/index\.html$/.test(laluan);
     e.respondWith(
       fetch(req).then(function(res){
-        var salin = res.clone();
-        caches.open(VERSI).then(function(c){ c.put('./index.html', salin); });
+        if (utama){
+          var salin = res.clone();
+          caches.open(VERSI).then(function(c){ c.put('./index.html', salin); });
+        }
         return res;
       }).catch(function(){
+        if (!utama) throw new Error('tiada talian');
         return caches.match('./index.html').then(function(r){ return r || caches.match('./'); });
       })
     );
