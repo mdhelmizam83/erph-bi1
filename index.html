@@ -58,6 +58,13 @@ main{padding:16px 14px 20px;max-width:880px;margin:0 auto}
 .card h2{margin:0 0 12px;font-size:1.02rem}
 .card h3{margin:14px 0 6px;font-size:.84rem;font-weight:600;color:var(--utama)}
 
+/* ---- tab dalam skrin ---- */
+.segmen{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#E7EBF3;
+  border-radius:999px;padding:5px;margin-bottom:14px}
+.segmen button{background:none;color:var(--ink2);border-radius:999px;min-height:42px;
+  padding:9px 10px;font-size:.86rem}
+.segmen button.on{background:#fff;color:var(--utama);box-shadow:0 2px 6px rgba(21,33,59,.1)}
+
 /* ---- bar pemilih minggu ---- */
 .pilihBar{display:flex;align-items:center;gap:11px;margin-bottom:13px}
 .pilihBar label{margin:0;white-space:nowrap;font-size:.78rem}
@@ -161,6 +168,48 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
   button{transition:none}
   nav button span.i{transition:none}
 }
+
+/* ---- Fasa 3: aktiviti interaktif ---- */
+.mainKad{background:#fff;border:1px solid var(--garis);border-radius:var(--r);padding:16px;
+  box-shadow:var(--sh);margin-bottom:14px;text-align:center}
+.progres{display:flex;gap:5px;justify-content:center;margin-bottom:12px}
+.progres i{width:9px;height:9px;border-radius:50%;background:#DDE4EE;display:block}
+.progres i.siap{background:var(--write)}
+.progres i.kini{background:var(--utama);transform:scale(1.35)}
+.mainAra{font-size:.9rem;color:var(--ink2);font-weight:600;margin:0 0 10px}
+.mainSoal{font-family:'Fredoka',sans-serif;font-size:2.6rem;font-weight:600;color:var(--ink);
+  margin:6px 0 14px;line-height:1.15;word-break:break-word}
+.mainSoal.kecil{font-size:1.5rem}
+.mainSoal .bunyiKep{display:inline-block;background:#EEEAFB;color:var(--utama-t);
+  border-radius:12px;padding:2px 14px;margin:0 4px}
+.mainPil{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mainPil.tiga{grid-template-columns:repeat(3,1fr)}
+.pilBtn{background:#fff;border:2.5px solid var(--garis);border-radius:16px;min-height:104px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-size:1.15rem;font-weight:600;color:var(--ink);padding:10px}
+.pilBtn .em{font-size:2.9rem;line-height:1}
+.pilBtn.betul{border-color:var(--write);background:#E8FAF1}
+.pilBtn.salah{border-color:#E8427F;background:#FFEFF4}
+.chipRow{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:12px}
+.chip{background:#fff;border:2.5px solid var(--garis);border-radius:12px;min-height:56px;
+  padding:10px 16px;font-size:1.25rem;font-weight:600;color:var(--ink)}
+.chip.guna{opacity:.28}
+.jwpRow{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:62px;
+  border:2.5px dashed #CBD5E3;border-radius:14px;padding:9px;background:#FAFBFD}
+.jwpRow .chip{border-color:var(--utama);color:var(--utama)}
+.goyang{animation:gy .34s}
+@keyframes gy{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.btnSuara{background:#EEEAFB;color:var(--utama-t);border:0;border-radius:999px;
+  padding:12px 22px;font-size:1rem;font-weight:600;min-height:52px}
+.bintangBaris{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.bintangBtn{background:none;border:0;font-size:2.6rem;line-height:1;padding:4px;min-height:0;
+  filter:grayscale(1);opacity:.4}
+.bintangBtn.pilih{filter:none;opacity:1}
+.surihKanvas{border:2.5px dashed #CBD5E3;border-radius:16px;touch-action:none;
+  width:100%;max-width:320px;height:320px;background:#fff;display:block;margin:0 auto}
+.tamatE{font-size:4.2rem;line-height:1.1}
+.tamatS{font-family:'Fredoka',sans-serif;font-size:2rem;font-weight:600;color:var(--utama);margin:4px 0}
+.mainTag{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
 
 /* ---- Pratonton & cetak RPH ----
    Lebar 718px = lebar sebenar kertas A4 tolak margin (190mm).
@@ -371,6 +420,11 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
 
   <!-- ============ SKRIN: JANA RPH ============ -->
   <section id="s-jana" class="hide">
+    <div class="segmen noprint">
+      <button class="on" data-rph="baharu">Jana baharu</button>
+      <button data-rph="arkib">Arkib RPH</button>
+    </div>
+    <div id="rphBaharu">
     <div class="card noprint">
       <h2>Jana RPH Harian</h2>
       <div class="row">
@@ -432,6 +486,37 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
       </div>
       <div id="cetakWrap"><div id="cetakIsi"></div></div>
     </div>
+    </div>
+
+    <div id="rphArkib" class="hide">
+    <div class="card noprint">
+      <h2>Arkib RPH</h2>
+      <label for="aKelas">Tapis mengikut kelas</label>
+      <select id="aKelas"><option value="">Semua kelas</option></select>
+      <button class="btn2" id="btnMuat" style="margin-top:12px">Muat semula senarai</button>
+    </div>
+    <div id="senarai"></div>
+      </div>
+  </section>
+
+  <!-- ============ SKRIN: MAIN (AKTIVITI INTERAKTIF) ============ -->
+  <section id="s-main" class="hide">
+    <div class="card" id="mainPilih">
+      <h2>Aktiviti Interaktif</h2>
+      <div class="row">
+        <div><label for="gMinggu">Minggu</label><select id="gMinggu"></select></div>
+        <div><label for="gFokus">Kemahiran</label><select id="gFokus">
+          <option value="Listening">Listening</option><option value="Speaking">Speaking</option>
+          <option value="Reading">Reading</option><option value="Writing">Writing</option>
+        </select></div>
+      </div>
+      <div id="gSp" class="muted" style="margin:10px 0 0"></div>
+      <label for="gJenis">Pilih aktiviti</label>
+      <select id="gJenis"></select>
+      <button class="btn" id="btnMainMula" style="margin-top:14px">Mula main</button>
+      <p class="muted" style="margin-top:10px">Sesuai dipancarkan pada TV kelas atau diberi kepada murid guna tablet. App akan sebut perkataan dalam Bahasa Inggeris sendiri.</p>
+    </div>
+    <div id="mainArena" class="hide"></div>
   </section>
 
   <!-- ============ SKRIN: WORKSHEET ============ -->
@@ -458,16 +543,7 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
     <div id="wsWrap" class="hide"><div id="wsIsi"></div></div>
   </section>
 
-  <!-- ============ SKRIN: ARKIB ============ -->
-  <section id="s-arkib" class="hide">
-    <div class="card noprint">
-      <h2>Arkib RPH</h2>
-      <label for="aKelas">Tapis mengikut kelas</label>
-      <select id="aKelas"><option value="">Semua kelas</option></select>
-      <button class="btn2" id="btnMuat" style="margin-top:12px">Muat semula senarai</button>
-    </div>
-    <div id="senarai"></div>
-  </section>
+
 
   <!-- ============ SKRIN: TETAPAN ============ -->
   <section id="s-tetapan" class="hide">
@@ -518,7 +594,7 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
   <button data-s="minggu" class="on"><span class="i">📅</span>Minggu</button>
   <button data-s="jana"><span class="i">✏️</span>Jana RPH</button>
   <button data-s="ws"><span class="i">📝</span>Worksheet</button>
-  <button data-s="arkib"><span class="i">📁</span>Arkib</button>
+  <button data-s="main"><span class="i">🎮</span>Main</button>
   <button data-s="tetapan"><span class="i">⚙️</span>Tetapan</button>
 </nav>
 
@@ -534,7 +610,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '5.2';
+var VERSI_APP = '6.0';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -1840,15 +1916,390 @@ function skalaWsKira(){
   $('wsWrap').style.height = (tinggi * sk + 4) + 'px';
 }
 
+
+/* ================= FASA 3 — AKTIVITI INTERAKTIF =================
+   App menyebut perkataan Bahasa Inggeris sendiri menggunakan suara
+   yang sudah ada dalam telefon atau komputer. Tiada fail audio,
+   jadi aktiviti ini berfungsi walaupun tiada internet. */
+
+var SUARA = null, SUARA_SIAP = false;
+function pilihSuara(){
+  if (!window.speechSynthesis) return;
+  var l = speechSynthesis.getVoices();
+  if (!l.length) return;
+  SUARA = l.filter(function(v){ return /^en[-_]GB/i.test(v.lang); })[0]
+       || l.filter(function(v){ return /^en[-_]AU/i.test(v.lang); })[0]
+       || l.filter(function(v){ return /^en/i.test(v.lang); })[0] || null;
+  SUARA_SIAP = true;
+}
+if (window.speechSynthesis){
+  pilihSuara();
+  speechSynthesis.onvoiceschanged = pilihSuara;
+}
+function cakap(teks, kadar){
+  if (!window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(teks));
+    if (SUARA) { u.voice = SUARA; u.lang = SUARA.lang; } else { u.lang = 'en-GB'; }
+    u.rate = kadar || 0.75;   // perlahan untuk murid Tahun 1
+    u.pitch = 1.05;
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+/* bunyi pendek untuk betul / salah — dijana terus, tiada fail */
+var AC = null;
+function bunyi(ok){
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.connect(g); g.connect(AC.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(ok ? 660 : 200, AC.currentTime);
+    if (ok) o.frequency.setValueAtTime(880, AC.currentTime + 0.1);
+    g.gain.setValueAtTime(0.14, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.3);
+    o.start(); o.stop(AC.currentTime + 0.3);
+  } catch(e){}
+}
+
+/* ---------- 10 aktiviti ---------- */
+function pilihanGambar(u, betul, n){
+  var lain = ambil(u.kata.filter(function(k){ return k[0] !== betul[0]; }), n - 1);
+  return acak([betul].concat(lain)).map(function(k){
+    return {h:'<span class="em">'+k[1]+'</span><span>'+esc(k[0])+'</span>', betul:k[0] === betul[0]};
+  });
+}
+
+var MAIN_TPL = {
+dengar_tap: {nama:'Dengar & Tap', jenis:'pilih', fn:function(u){
+  return ambil(u.kata, 8).map(function(k){
+    return {ara:'Dengar, kemudian tap gambar yang betul.', sebut:k[0], soal:'🔊', pilihan:pilihanGambar(u,k,4)};
+  });
+}},
+
+bunyi_awal: {nama:'Bunyi Awal', jenis:'pilih', fn:function(u){
+  var r = [];
+  for (var i=0;i<8;i++){
+    var b = u.fonik[i % u.fonik.length];
+    var lain = ambil(HURUF.filter(function(x){ return x !== b; }), 2);
+    r.push({ara:'Dengar bunyi. Tap huruf yang betul.', sebut:b, soal:'🔊',
+      pilihan:acak([b].concat(lain)).map(function(x){ return {h:'<span class="em">'+x+'</span>', betul:x===b}; })});
+  }
+  return r;
+}},
+
+ikut_arahan: {nama:'Ikut Arahan', jenis:'pilih', fn:function(u){
+  return ambil(ARAHAN_SET, 8).map(function(a){
+    var lain = ambil(ARAHAN_SET.filter(function(x){ return x[0] !== a[0]; }), 3);
+    return {ara:'Dengar arahan. Tap gambar yang betul.', sebut:a[0], soal:'🔊',
+      pilihan:acak([a].concat(lain)).map(function(x){
+        return {h:'<span class="em">'+x[1]+'</span><span style="font-size:.8rem">'+esc(x[0])+'</span>', betul:x[0]===a[0]}; })};
+  });
+}},
+
+sebut_saya: {nama:'Sebut Bersama', jenis:'sebut', fn:function(u){
+  var k = ambil(u.kata, 6);
+  var ayat = ambil(u.ayat, 2);
+  return acak(k.map(function(x){
+      return {ara:'Tekan dengar, kemudian sebut.', sebut:'This is a ' + x[0], soal:x[1],
+              teks:'This is a ' + x[0] + '.'};
+    }).concat(ayat.map(function(a){
+      return {ara:'Tekan dengar, kemudian sebut.', sebut:a, soal:'💬', teks:a};
+    })));
+}},
+
+gabung_bunyi: {nama:'Gabung Bunyi', jenis:'pilih', fn:function(u){
+  return ambil(u.cvc, 8).map(function(w){
+    var lain = ambil(u.cvc.filter(function(x){ return x !== w; }), 2);
+    return {ara:'Gabungkan bunyi. Tap perkataan yang betul.',
+      sebut:w.split('').join(' ... ') + ' ... ' + w,
+      soal:w.split('').map(function(c){ return '<span class="bunyiKep">'+c+'</span>'; }).join(''),
+      pilihan:acak([w].concat(lain)).map(function(x){ return {h:'<span>'+esc(x)+'</span>', betul:x===w}; })};
+  });
+}},
+
+padan_gambar: {nama:'Padan Gambar', jenis:'pilih', fn:function(u){
+  return ambil(u.kata, 8).map(function(k){
+    return {ara:'Baca perkataan. Tap gambar yang betul.', sebut:k[0], kelasSoal:'kecil',
+      soal:esc(k[0]), pilihan:pilihanGambar(u,k,4)};
+  });
+}},
+
+huruf_padan: {nama:'Huruf Besar & Kecil', jenis:'pilih', fn:function(u){
+  return ambil('ABCDEFGHIJKLMNOPRSTUVWY'.split(''), 8).map(function(H){
+    var b = H.toLowerCase();
+    var lain = ambil(HURUF.filter(function(x){ return x !== b; }), 2);
+    return {ara:'Tap huruf kecil yang sama.', sebut:H, soal:H,
+      pilihan:acak([b].concat(lain)).map(function(x){ return {h:'<span class="em">'+x+'</span>', betul:x===b}; })};
+  });
+}},
+
+bina_perkataan: {nama:'Bina Perkataan', jenis:'susun', fn:function(u){
+  var sumber = u.cvc.concat(u.kata.filter(function(k){ return /^[a-z]{3,6}$/.test(k[0]); }).map(function(k){ return k[0]; }));
+  return ambil(sumber, 6).map(function(w){
+    return {ara:'Tap huruf mengikut susunan yang betul.', sebut:w,
+      soal:(gambarKata(u,w) || '🔤'), jawapan:w.split(''),
+      keping:acak(w.split('').concat(ambil(HURUF, 2)))};
+  });
+}},
+
+bina_ayat: {nama:'Bina Ayat', jenis:'susun', fn:function(u){
+  return ambil(u.ayat, 5).map(function(a){
+    var kata = a.replace('.','').split(' ');
+    return {ara:'Tap perkataan mengikut susunan yang betul.', sebut:a, soal:'💬',
+      kelasSoal:'kecil', jawapan:kata, keping:acak(kata.slice())};
+  });
+}},
+
+surih_huruf: {nama:'Surih Huruf', jenis:'surih', fn:function(u){
+  var f = u.fonik.filter(function(x){ return x.length === 1; });
+  if (!f.length) f = ['a','s','t','m'];
+  return ambil(f.concat(f.map(function(x){ return x.toUpperCase(); })), Math.min(6, f.length*2))
+    .map(function(l){ return {ara:'Surih huruf dengan jari anda.', sebut:l, huruf:l}; });
+}}
+};
+
+var MAIN_PETA = {
+ '1.1.1':['bunyi_awal','dengar_tap'],
+ '1.2.1':['dengar_tap','padan_gambar'],
+ '1.2.2':['ikut_arahan','dengar_tap'],
+ '1.2.3':['dengar_tap','sebut_saya'],
+ '1.3.1':['dengar_tap','padan_gambar'],
+ '2.1.1':['sebut_saya'],
+ '2.2.1':['sebut_saya'],
+ '2.2.2':['sebut_saya'],
+ '2.4.1':['sebut_saya'],
+ '3.1.1':['huruf_padan','surih_huruf'],
+ '3.1.2':['bunyi_awal','dengar_tap'],
+ '3.1.3':['gabung_bunyi','bina_perkataan'],
+ '3.1.4':['bina_perkataan','gabung_bunyi'],
+ '3.2.1':['padan_gambar'],
+ '3.2.2':['padan_gambar','bina_ayat'],
+ '3.2.3':['bina_ayat'],
+ '3.3.1':['padan_gambar','dengar_tap'],
+ '3.3.2':['padan_gambar','bina_perkataan'],
+ '4.1.1':['surih_huruf'],
+ '4.1.2':['surih_huruf','bina_perkataan'],
+ '4.2.1':['bina_ayat'],
+ '4.2.2':['bina_perkataan'],
+ '4.2.3':['bina_ayat'],
+ '4.3.3':['bina_ayat','sebut_saya']
+};
+
+/* ---------- enjin ---------- */
+var G = {senarai:[], i:0, skor:0, jenis:'', kunci:0};
+
+function gSp(){
+  var w = mgg($('gMinggu').value);
+  if (!w || w.status !== 'PDP') return null;
+  return spInfo(w['sp_' + $('gFokus').value.toLowerCase()]);
+}
+
+function mainSedia(){
+  if (!$('gMinggu').innerHTML) $('gMinggu').innerHTML = $('pilihMinggu').innerHTML;
+  if (!$('gMinggu').value) $('gMinggu').value = $('pilihMinggu').value;
+  gPilih();
+}
+
+function gPilih(){
+  var w = mgg($('gMinggu').value), S = gSp();
+  if (!w) return;
+  if (!S){
+    $('gSp').innerHTML = '<div class="note" style="margin:0">Minggu ' + w.minggu + ' ialah '
+      + esc(namaStatus(w.status)) + '. Tiada aktiviti untuk minggu ini.</div>';
+    $('gJenis').innerHTML = ''; return;
+  }
+  var u = unitInfo(w.unit) || {};
+  $('gSp').innerHTML = '<div class="mainTag"><span class="pill">Unit ' + esc(u.no) + ' &middot; ' + esc(u.tajuk) + '</span>'
+    + '<span class="pill kuning">' + esc(S.kod) + '</span></div>'
+    + '<p class="muted" style="margin:6px 0 0">' + esc(S.standard_pembelajaran) + '</p>';
+  $('gJenis').innerHTML = (MAIN_PETA[S.kod] || []).map(function(t){
+    return '<option value="' + t + '">' + esc(MAIN_TPL[t].nama) + '</option>'; }).join('');
+}
+
+function mainMula(){
+  var w = mgg($('gMinggu').value), S = gSp();
+  if (!S) return lapor('Pilih minggu PdP dahulu.', 'err');
+  var t = $('gJenis').value;
+  if (!t || !MAIN_TPL[t]) return lapor('Pilih aktiviti dahulu.', 'err');
+  lapor('');
+  var u = unitInfo(w.unit) || {};
+  G.senarai = MAIN_TPL[t].fn(UNIT_KATA[u.no] || UNIT_KATA[1]);
+  G.jenis = MAIN_TPL[t].jenis; G.i = 0; G.skor = 0; G.nama = MAIN_TPL[t].nama;
+  $('mainPilih').classList.add('hide');
+  $('mainArena').classList.remove('hide');
+  lukisPusingan();
+}
+
+function progresHtml(){
+  var h = '<div class="progres">';
+  for (var i=0;i<G.senarai.length;i++)
+    h += '<i class="' + (i < G.i ? 'siap' : (i === G.i ? 'kini' : '')) + '"></i>';
+  return h + '</div>';
+}
+
+function lukisPusingan(){
+  if (G.i >= G.senarai.length) return mainTamat();
+  var r = G.senarai[G.i];
+  var h = '<div class="mainKad">' + progresHtml()
+        + '<p class="mainAra">' + esc(r.ara) + '</p>';
+
+  if (G.jenis === 'surih'){
+    h += '<div class="mainSoal">' + esc(r.huruf) + '</div>'
+       + '<canvas id="kanvas" class="surihKanvas" width="320" height="320"></canvas>'
+       + '<div class="btns"><button class="btn2" id="bPadam">Padam</button>'
+       + '<button class="btn" id="bSiap">Siap</button></div>';
+  } else if (G.jenis === 'sebut'){
+    h += '<div class="mainSoal">' + r.soal + '</div>'
+       + '<p style="font-size:1.25rem;font-weight:600;margin:0 0 14px">' + esc(r.teks) + '</p>'
+       + '<button class="btnSuara" id="bDengar">🔊 Dengar</button>'
+       + '<p class="mainAra" style="margin:16px 0 0">Sebut dengan kuat. Berapa bintang?</p>'
+       + '<div class="bintangBaris">'
+       + [1,2,3].map(function(n){ return '<button class="bintangBtn" data-b="'+n+'">⭐</button>'; }).join('')
+       + '</div>';
+  } else if (G.jenis === 'susun'){
+    h += '<div class="mainSoal' + (r.kelasSoal ? ' '+r.kelasSoal : '') + '">' + r.soal + '</div>'
+       + '<button class="btnSuara" id="bDengar">🔊 Dengar</button>'
+       + '<div class="jwpRow" id="jwpRow" style="margin-top:12px"></div>'
+       + '<div class="chipRow" id="chipRow"></div>';
+  } else {
+    h += '<div class="mainSoal' + (r.kelasSoal ? ' '+r.kelasSoal : '') + '">' + r.soal + '</div>';
+    if (r.sebut) h += '<button class="btnSuara" id="bDengar">🔊 Dengar lagi</button>';
+    h += '<div class="mainPil' + (r.pilihan.length === 3 ? ' tiga' : '') + '" style="margin-top:14px">'
+       + r.pilihan.map(function(p,n){ return '<button class="pilBtn" data-n="'+n+'">'+p.h+'</button>'; }).join('')
+       + '</div>';
+  }
+  h += '</div><button class="btn2" id="bKeluar" style="width:100%">Berhenti</button>';
+  $('mainArena').innerHTML = h;
+  $('bKeluar').onclick = mainKeluar;
+  if ($('bDengar')) $('bDengar').onclick = function(){ cakap(r.sebut); };
+
+  if (G.jenis === 'pilih'){
+    if (r.sebut) setTimeout(function(){ cakap(r.sebut); }, 350);
+    Array.prototype.forEach.call(document.querySelectorAll('.pilBtn'), function(b){
+      b.onclick = function(){
+        var p = r.pilihan[+b.dataset.n];
+        if (p.betul){ b.classList.add('betul'); bunyi(true); G.skor++; }
+        else {
+          b.classList.add('salah'); b.classList.add('goyang'); bunyi(false);
+          Array.prototype.forEach.call(document.querySelectorAll('.pilBtn'), function(x,i){
+            if (r.pilihan[i].betul) x.classList.add('betul'); });
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('.pilBtn'), function(x){ x.onclick = null; });
+        setTimeout(function(){ G.i++; lukisPusingan(); }, p.betul ? 800 : 1500);
+      };
+    });
+  }
+
+  if (G.jenis === 'susun'){
+    setTimeout(function(){ cakap(r.sebut); }, 350);
+    var isi = [];
+    function lukisKeping(){
+      $('jwpRow').innerHTML = isi.map(function(x){ return '<span class="chip">'+esc(x)+'</span>'; }).join('');
+      $('chipRow').innerHTML = r.keping.map(function(x,n){
+        return '<button class="chip' + (terpakai(n) ? ' guna' : '') + '" data-n="'+n+'">'+esc(x)+'</button>'; }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('#chipRow .chip'), function(b){
+        b.onclick = function(){
+          var n = +b.dataset.n;
+          if (terpakai(n)) return;
+          if (r.keping[n] === r.jawapan[isi.length]){
+            isi.push(r.keping[n]); dipakai.push(n); bunyi(true);
+            if (isi.length === r.jawapan.length){
+              G.skor++; cakap(r.sebut);
+              setTimeout(function(){ G.i++; lukisPusingan(); }, 1100);
+            }
+          } else { b.classList.add('goyang'); bunyi(false);
+            setTimeout(function(){ b.classList.remove('goyang'); }, 360); }
+          lukisKeping();
+        };
+      });
+    }
+    var dipakai = [];
+    function terpakai(n){ return dipakai.indexOf(n) > -1; }
+    lukisKeping();
+  }
+
+  if (G.jenis === 'sebut'){
+    setTimeout(function(){ cakap(r.sebut); }, 350);
+    Array.prototype.forEach.call(document.querySelectorAll('.bintangBtn'), function(b){
+      b.onclick = function(){
+        var n = +b.dataset.b;
+        Array.prototype.forEach.call(document.querySelectorAll('.bintangBtn'), function(x,i){
+          x.classList.toggle('pilih', i < n); });
+        G.skor += n / 3; bunyi(true);
+        setTimeout(function(){ G.i++; lukisPusingan(); }, 700);
+      };
+    });
+  }
+
+  if (G.jenis === 'surih'){
+    setTimeout(function(){ cakap(r.sebut); }, 350);
+    sediaKanvas(r.huruf);
+    $('bPadam').onclick = function(){ sediaKanvas(r.huruf); };
+    $('bSiap').onclick = function(){ G.skor++; bunyi(true); G.i++; lukisPusingan(); };
+  }
+}
+
+function sediaKanvas(huruf){
+  var c = $('kanvas'); if (!c) return;
+  var x = c.getContext('2d');
+  x.clearRect(0,0,320,320);
+  x.fillStyle = '#fff'; x.fillRect(0,0,320,320);
+  x.font = '600 250px Fredoka, Poppins, sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#E4E9F2';
+  x.fillText(huruf, 160, 168);
+  x.setLineDash([9,8]); x.lineWidth = 2; x.strokeStyle = '#A9B6C6';
+  x.strokeText(huruf, 160, 168);
+  x.setLineDash([]);
+  var lukis = false;
+  function titik(e){
+    var r = c.getBoundingClientRect();
+    var t = e.touches ? e.touches[0] : e;
+    return [(t.clientX - r.left) * (320 / r.width), (t.clientY - r.top) * (320 / r.height)];
+  }
+  function mula(e){ e.preventDefault(); lukis = true; var p = titik(e);
+    x.beginPath(); x.moveTo(p[0], p[1]);
+    x.lineWidth = 13; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#5B3FD6'; }
+  function gerak(e){ if (!lukis) return; e.preventDefault(); var p = titik(e); x.lineTo(p[0], p[1]); x.stroke(); }
+  function henti(){ lukis = false; }
+  c.onpointerdown = mula; c.onpointermove = gerak;
+  c.onpointerup = henti; c.onpointerleave = henti;
+}
+
+function mainTamat(){
+  var jum = G.senarai.length;
+  var peratus = Math.round(G.skor / jum * 100);
+  var e = peratus >= 80 ? '🏆' : (peratus >= 50 ? '🌟' : '💪');
+  var pesan = peratus >= 80 ? 'Excellent!' : (peratus >= 50 ? 'Good job!' : 'Try again!');
+  $('mainArena').innerHTML = '<div class="mainKad"><div class="tamatE">'+e+'</div>'
+    + '<p class="tamatS">' + Math.round(G.skor) + ' / ' + jum + '</p>'
+    + '<p class="mainAra">' + pesan + '</p>'
+    + '<div class="btns"><button class="btn2" id="bBalik">Pilih lain</button>'
+    + '<button class="btn" id="bLagi">Main lagi</button></div></div>';
+  cakap(pesan);
+  $('bLagi').onclick = mainMula;
+  $('bBalik').onclick = mainKeluar;
+}
+
+function mainKeluar(){
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  $('mainArena').classList.add('hide');
+  $('mainArena').innerHTML = '';
+  $('mainPilih').classList.remove('hide');
+  window.scrollTo(0,0);
+}
+
 /* ===== 8. NAVIGASI ===== */
 function tukarSkrin(nama){
-  ['minggu','jana','ws','arkib','tetapan'].forEach(function(s){
+  ['minggu','jana','ws','main','tetapan'].forEach(function(s){
     $('s-'+s).classList.toggle('hide', s !== nama);
   });
   Array.prototype.forEach.call(document.querySelectorAll('nav button'), function(b){
     b.classList.toggle('on', b.dataset.s === nama);
   });
-  if (nama === 'arkib' && !$('senarai').innerHTML) muatArkib();
+  if (nama === 'main') mainSedia();
   window.scrollTo(0,0);
 }
 
@@ -1868,6 +2319,21 @@ $('btnSimpanTetapan').onclick = simpanTetapanLokal;
 $('btnSimpanApi').onclick = simpanApi;
 $('btnTukarPass').onclick = tukarPass;
 $('btnKemasApp').onclick = kemasApp;
+$('gMinggu').onchange = gPilih;
+$('gFokus').onchange = gPilih;
+$('btnMainMula').onclick = mainMula;
+Array.prototype.forEach.call(document.querySelectorAll('.segmen button'), function(b){
+  b.onclick = function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.segmen button'), function(x){
+      x.classList.toggle('on', x === b);
+    });
+    var arkib = b.dataset.rph === 'arkib';
+    $('rphBaharu').classList.toggle('hide', arkib);
+    $('rphArkib').classList.toggle('hide', !arkib);
+    if (arkib && !$('senarai').innerHTML) muatArkib();
+    window.scrollTo(0,0);
+  };
+});
 $('wMinggu').onchange = wsPilih;
 $('wFokus').onchange = wsPilih;
 $('btnJanaWs').onclick = janaWs;
