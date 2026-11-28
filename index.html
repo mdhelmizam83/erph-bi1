@@ -534,7 +534,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '5.1';
+var VERSI_APP = '5.2';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -1701,7 +1701,8 @@ var WS_PETA = {
 };
 
 /* Tahap Penguasaan (TP) yang disasarkan oleh setiap worksheet.
-   Huraian TP diambil terus daripada Standard Prestasi DSKP KP2027 (helaian SP).
+   Huraian TP diambil terus daripada Standard Prestasi dalam Dokumen Kurikulum (DK) KP2027.
+   Jangan tulis "DSKP" di mana-mana - istilah itu sudah diganti dengan DK.
    WS_TP = TP lalai bagi setiap Standard Pembelajaran.
    WS_TP_KHAS = pengecualian apabila sesuatu jenis worksheet lebih mudah atau
    lebih sukar daripada tahap lazim SP itu. */
@@ -1729,7 +1730,7 @@ function wsTp(kod, jenis){
 }
 function kotakPbd(S, jenis){
   var fokus = wsTp(S.kod, jenis);
-  var h = '<div class="pbd"><div class="pbdT"><span>PBD &middot; Standard Prestasi (DSKP KP2027)</span>'
+  var h = '<div class="pbd"><div class="pbdT"><span>PBD &middot; Standard Prestasi (DK KP2027)</span>'
         + '<span>Tahap diuji: TP' + fokus + '</span></div>';
   [1,2,3].forEach(function(n){
     h += '<div class="pbdR' + (n === fokus ? ' fokus' : '') + '">'
