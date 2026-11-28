@@ -11,83 +11,165 @@
      huruf a dan g sama (satu tingkat) seperti tulisan murid Tahun 1. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
+/* ================================================================
+   Tema "Bright Minds" — warna empat kemahiran diambil daripada ikon
+   buku teks: Listening ungu, Speaking magenta, Reading biru,
+   Writing hijau. Antara muka app sahaja; cetakan RPH dan worksheet
+   kekal hitam putih rasmi.
+   ================================================================ */
 :root{
-  --bg:#f3f6f8; --card:#fff; --ink:#0f1b2a; --muted:#5b6b7c; --line:#e2e8ef;
-  --teal:#0f766e; --teal-d:#0b5b55; --teal-l:#e6f4f2;
-  --amber:#b45309; --amber-l:#fef3e2; --rose:#be123c;
-  --r:14px; --sh:0 1px 3px rgba(15,27,42,.08), 0 6px 18px rgba(15,27,42,.05);
+  --ink:#15213B; --ink2:#55637F; --kertas:#fff; --latar:#F2F5FA; --garis:#E3E9F2;
+  --listen:#7C5CE0; --speak:#E8427F; --read:#2E8BE6; --write:#19A974;
+  --utama:#5B3FD6; --utama-t:#4A31B8; --mentari:#FFC233; --bara:#FF7A3D;
+  --r:18px; --r2:12px;
+  --sh:0 1px 2px rgba(21,33,59,.06), 0 8px 22px rgba(21,33,59,.07);
+  --shT:0 10px 26px rgba(91,63,214,.26);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.5;
-  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  background:var(--latar); color:var(--ink); font-size:16px; line-height:1.55;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
+h1,h2,h3,.display{font-family:'Fredoka','Poppins',sans-serif;font-weight:600;letter-spacing:.1px}
+
+/* ---- kepala ---- */
 header{
-  background:linear-gradient(135deg,var(--teal),#115e59); color:#fff;
-  padding:calc(14px + env(safe-area-inset-top)) 16px 14px; position:sticky; top:0; z-index:40;
+  position:sticky; top:0; z-index:40; color:#fff; overflow:hidden;
+  padding:calc(16px + env(safe-area-inset-top)) 18px 18px;
+  background:linear-gradient(118deg,#E8427F 0%,#8B46D8 46%,#2E8BE6 100%);
 }
-header h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:.2px}
-header p{margin:2px 0 0;font-size:.78rem;opacity:.85}
-main{padding:14px 14px 20px; max-width:860px; margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
-.card h2{margin:0 0 10px;font-size:.95rem;font-weight:700}
-.card h3{margin:14px 0 6px;font-size:.82rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.4px}
-label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
-input,select,textarea{
-  width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);
-  border-radius:10px;background:#fff;color:var(--ink);min-height:46px
+header::after{
+  content:''; position:absolute; top:-70px; right:-50px; width:190px; height:190px;
+  border-radius:50%; background:radial-gradient(circle,rgba(255,194,51,.75),rgba(255,194,51,0) 68%);
 }
-textarea{min-height:92px;resize:vertical;line-height:1.55}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:420px){.row{grid-template-columns:1fr}}
-button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16px;min-height:48px;cursor:pointer}
-.btn{background:var(--teal);color:#fff;width:100%}
-.btn:active{background:var(--teal-d)}
-.btn[disabled]{opacity:.55}
-.btn2{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
-.btn3{background:#fff;color:var(--rose);border:1.5px solid #f3c6d1}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-nav{
-  position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:50
-}
-nav button{background:none;color:var(--muted);font-size:.62rem;font-weight:600;padding:9px 2px 8px;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button span.i{font-size:1.25rem;line-height:1}
-nav button.on{color:var(--teal)}
-nav button.on span.i{transform:translateY(-1px)}
-.pill{display:inline-block;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);margin:0 5px 5px 0}
-.pill.w{background:var(--amber-l);color:var(--amber)}
-.sk{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+header .salam{font-size:.8rem;opacity:.92;margin:0 0 1px;font-weight:500}
+header h1{margin:0;font-size:1.3rem;font-weight:600;position:relative}
+header p{margin:1px 0 0;font-size:.76rem;opacity:.88;position:relative}
+main{padding:16px 14px 20px;max-width:880px;margin:0 auto}
+
+/* ---- kad asas ---- */
+.card{background:var(--kertas);border:1px solid var(--garis);border-radius:var(--r);
+  padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{margin:0 0 12px;font-size:1.02rem}
+.card h3{margin:14px 0 6px;font-size:.84rem;font-weight:600;color:var(--utama)}
+
+/* ---- bar pemilih minggu ---- */
+.pilihBar{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.pilihBar label{margin:0;white-space:nowrap;font-size:.78rem}
+.pilihBar select{flex:1;min-height:44px;padding:9px 12px;font-size:15px;
+  border-radius:999px;border:1.5px solid var(--garis);background:#fff;font-weight:600}
+
+/* ---- hero minggu: muka surat buku latihan bergaris ---- */
+.hero{position:relative;overflow:hidden;background:var(--kertas);border:1px solid var(--garis);
+  border-radius:var(--r);box-shadow:var(--sh);margin-bottom:14px;display:flex}
+.hero .spine{width:12px;flex:0 0 12px;background:linear-gradient(180deg,var(--listen) 0 25%,var(--speak) 25% 50%,var(--read) 50% 75%,var(--write) 75% 100%)}
+.hero .isi{flex:1;padding:14px 16px 14px;
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,#F4F8FD 33px 34px)}
+.hero .lbl{font-size:.68rem;font-weight:600;color:var(--ink2);margin:0 0 1px}
+.hero .baris{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+.hero .no{font-family:'Fredoka',sans-serif;font-size:3.1rem;font-weight:600;line-height:1;
+  color:var(--utama);margin:0;letter-spacing:-1px}
+.hero .tkh{font-size:.92rem;color:var(--ink2);margin:0;font-weight:500}
+.hero .tag{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+
+/* ---- tag ---- */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.73rem;font-weight:600;
+  padding:5px 11px;border-radius:999px;background:#EEEAFB;color:var(--utama-t)}
+.pill.kuning{background:#FFF3D4;color:#8A5A00}
+.pill.w{background:#FFE8D9;color:#9A3E09}
+
+/* ---- jubin kemahiran ---- */
+.jubin{display:flex;gap:12px;background:var(--kertas);border:1px solid var(--garis);
+  border-radius:var(--r2);padding:12px 13px;margin-bottom:9px;box-shadow:var(--sh);
+  border-left:6px solid var(--c)}
+.jubin .ikon{font-size:1.4rem;line-height:1.1}
+.jubin .teks{flex:1;min-width:0}
+.jubin .nm{font-family:'Fredoka',sans-serif;font-size:.95rem;font-weight:600;color:var(--c);margin:0}
+.jubin .kod{display:inline-block;font-size:.72rem;font-weight:600;background:var(--latar);
+  color:var(--ink2);padding:1px 7px;border-radius:6px;margin-left:6px}
+.jubin .sp{font-size:.85rem;color:var(--ink);margin:3px 0 0;line-height:1.45}
+
+/* ---- baris maklumat ---- */
+.sk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--garis)}
 .sk:last-child{border-bottom:0}
-.sk b{min-width:74px;font-size:.74rem;color:var(--teal-d);text-transform:uppercase;letter-spacing:.3px;padding-top:2px}
-.sk div{font-size:.86rem;flex:1}
-.sk code{font-size:.78rem;background:var(--teal-l);padding:1px 5px;border-radius:5px;color:var(--teal-d);font-weight:700}
-.muted{color:var(--muted);font-size:.82rem}
-.item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;box-shadow:var(--sh)}
-.item b{display:block;font-size:.9rem}
-.item small{color:var(--muted);font-size:.76rem}
-.note{background:var(--amber-l);border:1px solid #f6dfc0;color:#7c3d05;padding:10px 12px;border-radius:10px;font-size:.84rem;margin-bottom:12px}
-.err{background:#fff1f2;border:1px solid #fbd0d8;color:#9f1239;padding:10px 12px;border-radius:10px;font-size:.84rem;margin-bottom:12px}
-.ok{background:#ecfdf5;border:1px solid #bbf0dc;color:#065f46;padding:10px 12px;border-radius:10px;font-size:.84rem;margin-bottom:12px}
+.sk b{min-width:96px;font-size:.76rem;color:var(--ink2);font-weight:600;padding-top:2px}
+.sk div{font-size:.88rem;flex:1}
+
+/* ---- borang ---- */
+label{display:block;font-size:.8rem;font-weight:600;color:var(--ink2);margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;
+  border:1.5px solid var(--garis);border-radius:var(--r2);background:#fff;color:var(--ink);min-height:48px}
+textarea{min-height:92px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(91,63,214,.28);outline-offset:1px;border-color:var(--utama)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+
+/* ---- butang ---- */
+button{font:inherit;font-weight:600;border:0;border-radius:var(--r2);padding:14px 16px;
+  min-height:50px;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+button:active{transform:scale(.975)}
+.btn{background:linear-gradient(135deg,#6B4AE0,#5B3FD6);color:#fff;width:100%;box-shadow:var(--shT)}
+.btn:active{box-shadow:0 4px 12px rgba(91,63,214,.3)}
+.btn[disabled]{opacity:.55;box-shadow:none}
+.btn2{background:#fff;color:var(--utama);border:2px solid #D9D2F7}
+.btn3{background:#fff;color:#D01C55;border:2px solid #F8CFDE}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+
+/* ---- navigasi ---- */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);
+  backdrop-filter:saturate(1.4) blur(8px);border-top:1px solid var(--garis);
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:50}
+nav button{background:none;color:var(--ink2);font-size:.62rem;font-weight:600;padding:8px 2px 7px;
+  border-radius:0;min-height:66px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button span.i{font-size:1.2rem;line-height:1;width:34px;height:30px;display:flex;
+  align-items:center;justify-content:center;border-radius:999px;transition:background .18s ease, transform .18s ease}
+nav button.on{color:var(--utama)}
+nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
+
+/* ---- maklum balas ---- */
+.muted{color:var(--ink2);font-size:.85rem}
+.item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);
+  border-left:5px solid var(--read);border-radius:var(--r2);padding:13px;margin-bottom:10px;box-shadow:var(--sh)}
+.item b{display:block;font-size:.92rem}
+.item small{color:var(--ink2);font-size:.77rem}
+.note{background:#FFF6E0;border:1px solid #FBE3AE;color:#7A5200;padding:11px 13px;border-radius:var(--r2);font-size:.86rem;margin-bottom:13px}
+.err{background:#FFEFF4;border:1px solid #F9CBDC;color:#A30F43;padding:11px 13px;border-radius:var(--r2);font-size:.86rem;margin-bottom:13px}
+.ok{background:#E8FAF1;border:1px solid #B2EBD0;color:#0A6B45;padding:11px 13px;border-radius:var(--r2);font-size:.86rem;margin-bottom:13px}
 .hide{display:none!important}
-.spin{display:inline-block;width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:7px}
+.spin{display:inline-block;width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:7px}
 @keyframes s{to{transform:rotate(360deg)}}
-.skel{height:14px;background:linear-gradient(90deg,#e8eef2,#f4f8fa,#e8eef2);background-size:200% 100%;animation:k 1.2s infinite;border-radius:6px;margin:8px 0}
+.skel{height:14px;background:linear-gradient(90deg,#E6ECF4,#F4F8FC,#E6ECF4);background-size:200% 100%;
+  animation:k 1.2s infinite;border-radius:7px;margin:9px 0}
 @keyframes k{to{background-position:-200% 0}}
+
+/* ---- satu detik pembukaan: hero dan jubin masuk berperingkat ---- */
+@keyframes naik{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.masuk{animation:naik .42s cubic-bezier(.22,.9,.3,1) backwards}
+.masuk:nth-child(2){animation-delay:.05s}
+.masuk:nth-child(3){animation-delay:.10s}
+.masuk:nth-child(4){animation-delay:.15s}
+.masuk:nth-child(5){animation-delay:.20s}
+.masuk:nth-child(6){animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){
+  .masuk{animation:none}
+  button{transition:none}
+  nav button span.i{transition:none}
+}
 
 /* ---- Pratonton & cetak RPH ----
    Lebar 718px = lebar sebenar kertas A4 tolak margin (190mm).
    Apa yang nampak dalam pratonton = apa yang keluar dari pencetak. */
-#cetakWrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+#cetakWrap{background:#fff;border:1px solid var(--garis);border-radius:var(--r);
   padding:10px;overflow:hidden;box-shadow:var(--sh)}
 #cetakIsi{width:718px;transform-origin:top left;background:#fff;color:#000;
-  font-size:12px;line-height:1.3}
+  font-size:12px;line-height:1.3;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
 #cetakIsi .hdr{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;
   padding-bottom:6px;margin-bottom:7px}
 #cetakIsi .hdr img{height:52px;width:auto;max-width:72px;object-fit:contain;flex:0 0 auto}
@@ -107,7 +189,7 @@ nav button.on span.i{transform:translateY(-1px)}
 #cetakIsi .sain div{width:46%;border-top:1px dotted #555;padding-top:3px}
 
 /* ---- Fasa 2: Worksheet ---- */
-#wsWrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;overflow:hidden;box-shadow:var(--sh);margin-top:12px}
+#wsWrap{background:#fff;border:1px solid var(--garis);border-radius:var(--r);padding:10px;overflow:hidden;box-shadow:var(--sh);margin-top:12px}
 #wsIsi{width:718px;min-height:1040px;display:flex;flex-direction:column;transform-origin:top left;background:#fff;color:#000;font-size:15px;line-height:1.4;
  font-family:'Century Gothic','CenturyGothic','Poppins','URW Gothic','Futura','Avant Garde','Trebuchet MS',sans-serif}
 #wsIsi .wbody{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
@@ -241,6 +323,7 @@ nav button.on span.i{transform:translateY(-1px)}
 <body>
 
 <header>
+  <p class="salam" id="hSalam">Selamat datang</p>
   <h1 id="hTajuk">e-RPH Bright Minds</h1>
   <p id="hSub">Bahasa Inggeris Tahun 1 · KP2027</p>
 </header>
@@ -250,9 +333,8 @@ nav button.on span.i{transform:translateY(-1px)}
 
   <!-- ============ SKRIN: MINGGU ============ -->
   <section id="s-minggu">
-    <div class="card">
-      <h2>Minggu Persekolahan</h2>
-      <label for="pilihMinggu">Pilih minggu</label>
+    <div class="pilihBar">
+      <label for="pilihMinggu">Tunjuk minggu</label>
       <select id="pilihMinggu"></select>
     </div>
     <div id="infoMinggu"></div>
@@ -423,7 +505,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '4.2';
+var VERSI_APP = '5.0';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -464,7 +546,13 @@ function sibuk(btn, on, teks){
 }
 
 /* ===== 3. MULA ===== */
+function salamWaktu(){
+  var j = new Date().getHours();
+  return j < 12 ? 'Selamat pagi, cikgu' : (j < 19 ? 'Selamat petang, cikgu' : 'Selamat malam, cikgu');
+}
+
 function mula(){
+  $('hSalam').textContent = salamWaktu();
   $('tVersi').textContent = 'Versi ' + VERSI_APP;
   $('infoMinggu').innerHTML = '<div class="card"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>';
   api({action:'bootstrap'}).then(function(d){
@@ -511,7 +599,7 @@ function padanBil(){
 }
 function papartLogo(){
   $('logoPrabau').innerHTML = LOGO
-    ? '<img src="'+LOGO+'" alt="Logo sekolah" style="max-height:88px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff">'
+    ? '<img src="'+LOGO+'" alt="Logo sekolah" style="max-height:88px;max-width:100%;border:1px solid var(--garis);border-radius:8px;padding:5px;background:#fff">'
     : '<p class="muted" style="margin:0">Belum ada logo. RPH akan dicetak tanpa logo.</p>';
 }
 
@@ -602,7 +690,13 @@ function isiTetapan(){
 }
 function pilihMingguSemasa(){
   var ini = ymd(new Date());
-  var w = DB.rpt.filter(function(x){ return x.tarikh_tamat >= ini; })[0] || DB.rpt[DB.rpt.length-1];
+  var akan = DB.rpt.filter(function(x){ return x.tarikh_tamat >= ini; });
+  // Buka pada minggu PdP yang akan datang. Minggu cuti, transisi dan
+  // semakan tiada Standard Pembelajaran, jadi tiada apa untuk ditunjuk.
+  var w = akan.filter(function(x){ return x.status === 'PDP'; })[0]
+       || akan[0]
+       || DB.rpt.filter(function(x){ return x.status === 'PDP'; }).pop()
+       || DB.rpt[DB.rpt.length - 1];
   $('pilihMinggu').value = w.minggu;
   $('jMinggu').value = w.minggu;
   $('wMinggu').value = w.minggu;
@@ -615,36 +709,57 @@ function mgg(no){ return DB.rpt.filter(function(w){ return String(w.minggu) === 
 function spInfo(kod){ return DB.sp.filter(function(s){ return s.kod === kod; })[0]; }
 function unitInfo(no){ return DB.unit.filter(function(u){ return String(u.no) === String(no); })[0]; }
 
+var WARNA_KEMAHIRAN = {
+  Listening:{c:'var(--listen)', i:'\uD83C\uDFA7'},
+  Speaking: {c:'var(--speak)',  i:'\uD83C\uDFA4'},
+  Reading:  {c:'var(--read)',   i:'\uD83D\uDCDA'},
+  Writing:  {c:'var(--write)',  i:'\u270F\uFE0F'}
+};
+
 function papar(){
   var w = mgg($('pilihMinggu').value);
   if (!w) return;
-  var h = '<div class="card"><h2>Minggu '+w.minggu+' · '+esc(ringkasTarikh(w.tarikh_mula, w.tarikh_tamat))+'</h2>';
+  var u = unitInfo(w.unit);
+  var h = '';
+
+  // Hero: nombor minggu sebagai elemen utama, tulang belakang empat warna kemahiran
+  h += '<div class="hero masuk"><div class="spine"></div><div class="isi">'
+     + '<p class="lbl">Minggu persekolahan</p>'
+     + '<div class="baris"><p class="no">' + esc(w.minggu) + '</p>'
+     + '<p class="tkh">' + esc(ringkasTarikh(w.tarikh_mula, w.tarikh_tamat)) + ' 2027</p></div>'
+     + '<div class="tag">';
+  if (w.status === 'PDP' && u){
+    h += '<span class="pill">Unit ' + esc(u.no) + ' &middot; ' + esc(u.tajuk) + '</span>'
+       + '<span class="pill kuning">Phonics ' + esc(u.phonics) + '</span>'
+       + '<span class="pill">Buku teks m/s ' + esc(u.muka_surat) + '</span>';
+  } else {
+    h += '<span class="pill w">' + esc(namaStatus(w.status)) + '</span>';
+  }
+  h += '</div></div></div>';
+
   if (w.status !== 'PDP'){
-    h += '<span class="pill w">'+esc(namaStatus(w.status))+'</span>';
-    h += '<p class="muted" style="margin:8px 0 0">'+esc(w.nota || 'Tiada PdP mengikut RPT bagi minggu ini.')+'</p></div>';
+    h += '<div class="card masuk"><h2>Tiada PdP minggu ini</h2>'
+       + '<p class="muted" style="margin:0">' + esc(w.nota || 'Mengikut RPT, tiada Standard Pembelajaran diperuntukkan bagi minggu ini.') + '</p></div>';
     $('infoMinggu').innerHTML = h;
     return;
   }
-  var u = unitInfo(w.unit);
-  if (u){
-    h += '<span class="pill">Unit '+u.no+': '+esc(u.tajuk)+'</span>';
-    h += '<span class="pill">Phonics: '+esc(u.phonics)+'</span>';
-    h += '<span class="pill">m/s '+esc(u.muka_surat)+'</span>';
-  }
-  if (w.nota) h += '<div class="note" style="margin:10px 0 2px">'+esc(w.nota)+'</div>';
-  h += '</div>';
 
-  h += '<div class="card"><h2>Standard Pembelajaran minggu ini</h2>';
-  [['Listening', w.sp_listening], ['Speaking', w.sp_speaking], ['Reading', w.sp_reading], ['Writing', w.sp_writing]]
-  .forEach(function(p){
-    var s = spInfo(p[1]);
-    if (!s) return;
-    h += '<div class="sk"><b>'+p[0]+'</b><div><code>'+esc(s.kod)+'</code> '+esc(s.standard_pembelajaran)+'</div></div>';
+  if (w.nota) h += '<div class="note masuk">' + esc(w.nota) + '</div>';
+
+  // Empat kemahiran, setiap satu warna buku teks
+  [['Listening', w.sp_listening], ['Speaking', w.sp_speaking],
+   ['Reading', w.sp_reading], ['Writing', w.sp_writing]].forEach(function(p){
+    var S = spInfo(p[1]);
+    if (!S) return;
+    var k = WARNA_KEMAHIRAN[p[0]];
+    h += '<div class="jubin masuk" style="--c:' + k.c + '">'
+       + '<span class="ikon">' + k.i + '</span><div class="teks">'
+       + '<p class="nm">' + p[0] + '<span class="kod">' + esc(S.kod) + '</span></p>'
+       + '<p class="sp">' + esc(S.standard_pembelajaran) + '</p></div></div>';
   });
-  h += '</div>';
 
   if (u){
-    h += '<div class="card"><h2>Unit '+u.no+': '+esc(u.tajuk)+'</h2>'
+    h += '<div class="card masuk"><h2>Unit ' + esc(u.no) + ': ' + esc(u.tajuk) + '</h2>'
       + bar('Kosa kata', u.vocabulary) + bar('Struktur bahasa', u.language_awareness)
       + bar('Fonik', u.phonics) + bar('Nilai', u.nilai)
       + bar('Kemahiran teras', u.core_skills) + bar('Kompetensi', u.kompetensi)
@@ -652,6 +767,7 @@ function papar(){
   }
   $('infoMinggu').innerHTML = h;
 }
+
 function bar(t, v){ return '<div class="sk"><b>'+esc(t)+'</b><div>'+esc(v)+'</div></div>'; }
 
 /* ===== 5. JANA RPH ===== */
@@ -1368,7 +1484,7 @@ function wsPilih(){
   var u = unitInfo(w.unit) || {};
   $('wSp').innerHTML = '<span class="pill">Unit ' + esc(u.no || '-') + ': ' + esc(u.tajuk || '-') + '</span>'
     + '<span class="pill">Phonics: ' + esc(u.phonics || '-') + '</span>'
-    + '<div style="margin-top:6px"><code style="background:var(--teal-l);padding:1px 5px;border-radius:5px;color:var(--teal-d);font-weight:700">'
+    + '<div style="margin-top:8px"><code style="background:#EEEAFB;padding:2px 7px;border-radius:6px;color:var(--utama-t);font-weight:700">'
     + esc(S.kod) + '</code> ' + esc(S.standard_pembelajaran) + '</div>';
   var senarai = WS_PETA[S.kod] || [];
   $('wJenis').innerHTML = senarai.map(function(t){
