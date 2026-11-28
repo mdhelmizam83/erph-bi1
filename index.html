@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>e-RPH Bright Minds · Tahun 1</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{
+  --bg:#f3f6f8; --card:#fff; --ink:#0f1b2a; --muted:#5b6b7c; --line:#e2e8ef;
+  --teal:#0f766e; --teal-d:#0b5b55; --teal-l:#e6f4f2;
+  --amber:#b45309; --amber-l:#fef3e2; --rose:#be123c;
+  --r:14px; --sh:0 1px 3px rgba(15,27,42,.08), 0 6px 18px rgba(15,27,42,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.5;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+header{
+  background:linear-gradient(135deg,var(--teal),#115e59); color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px; position:sticky; top:0; z-index:40;
+}
+header h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:.2px}
+header p{margin:2px 0 0;font-size:.78rem;opacity:.85}
+main{padding:14px 14px 20px; max-width:860px; margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.card h2{margin:0 0 10px;font-size:.95rem;font-weight:700}
+.card h3{margin:14px 0 6px;font-size:.82rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.4px}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{
+  width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--ink);min-height:46px
+}
+textarea{min-height:92px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16px;min-height:48px;cursor:pointer}
+.btn{background:var(--teal);color:#fff;width:100%}
+.btn:active{background:var(--teal-d)}
+.btn[disabled]{opacity:.55}
+.btn2{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn3{background:#fff;color:var(--rose);border:1.5px solid #f3c6d1}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+nav{
+  position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:50
+}
+nav button{background:none;color:var(--muted);font-size:.68rem;font-weight:600;padding:9px 2px 8px;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button span.i{font-size:1.25rem;line-height:1}
+nav button.on{color:var(--teal)}
+nav button.on span.i{transform:translateY(-1px)}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);margin:0 5px 5px 0}
+.pill.w{background:var(--amber-l);color:var(--amber)}
+.sk{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.sk:last-child{border-bottom:0}
+.sk b{min-width:74px;font-size:.74rem;color:var(--teal-d);text-transform:uppercase;letter-spacing:.3px;padding-top:2px}
+.sk div{font-size:.86rem;flex:1}
+.sk code{font-size:.78rem;background:var(--teal-l);padding:1px 5px;border-radius:5px;color:var(--teal-d);font-weight:700}
+.muted{color:var(--muted);font-size:.82rem}
+.item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;box-shadow:var(--sh)}
+.item b{display:block;font-size:.9rem}
+.item small{color:var(--muted);font-size:.76rem}
+.note{background:var(--amber-l);border:1px solid #f6dfc0;color:#7c3d05;padding:10px 12px;border-radius:10px;font-size:.84rem;margin-bottom:12px}
+.err{background:#fff1f2;border:1px solid #fbd0d8;color:#9f1239;padding:10px 12px;border-radius:10px;font-size:.84rem;margin-bottom:12px}
+.ok{background:#ecfdf5;border:1px solid #bbf0dc;color:#065f46;padding:10px 12px;border-radius:10px;font-size:.84rem;margin-bottom:12px}
+.hide{display:none!important}
+.spin{display:inline-block;width:15px;height:15px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes s{to{transform:rotate(360deg)}}
+.skel{height:14px;background:linear-gradient(90deg,#e8eef2,#f4f8fa,#e8eef2);background-size:200% 100%;animation:k 1.2s infinite;border-radius:6px;margin:8px 0}
+@keyframes k{to{background-position:-200% 0}}
+
+/* ---- Pratonton & cetak RPH ---- */
+#cetak{background:#fff;color:#000;padding:16px;border:1px solid var(--line);border-radius:var(--r);font-size:.84rem}
+#cetak h4{text-align:center;margin:0 0 3px;font-size:1rem}
+#cetak .sub{text-align:center;font-size:.76rem;color:#444;margin-bottom:10px}
+#cetak table{width:100%;border-collapse:collapse}
+#cetak td{border:1px solid #9aa6b2;padding:6px 8px;vertical-align:top;font-size:.82rem}
+#cetak td.k{width:34%;font-weight:700;background:#f1f5f8;white-space:normal}
+#cetak .ml{white-space:pre-wrap}
+@media print{
+  body{background:#fff;padding:0}
+  header,nav,.noprint{display:none!important}
+  main{padding:0;max-width:none}
+  .card{border:0;box-shadow:none;padding:0;margin:0}
+  #cetak{border:0;padding:0;font-size:11.5pt}
+  #cetak td{font-size:11pt;padding:5px 7px}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="hTajuk">e-RPH Bright Minds</h1>
+  <p id="hSub">Bahasa Inggeris Tahun 1 · KP2027</p>
+</header>
+
+<main>
+  <div id="msg"></div>
+
+  <!-- ============ SKRIN: MINGGU ============ -->
+  <section id="s-minggu">
+    <div class="card">
+      <h2>Minggu Persekolahan</h2>
+      <label for="pilihMinggu">Pilih minggu</label>
+      <select id="pilihMinggu"></select>
+    </div>
+    <div id="infoMinggu"></div>
+  </section>
+
+  <!-- ============ SKRIN: JANA RPH ============ -->
+  <section id="s-jana" class="hide">
+    <div class="card noprint">
+      <h2>Jana RPH Harian</h2>
+      <div class="row">
+        <div><label for="jMinggu">Minggu</label><select id="jMinggu"></select></div>
+        <div><label for="jHari">Hari</label><select id="jHari">
+          <option>Isnin</option><option>Selasa</option><option>Rabu</option><option>Khamis</option><option>Jumaat</option>
+        </select></div>
+      </div>
+      <div class="row">
+        <div><label for="jTarikh">Tarikh</label><input type="date" id="jTarikh"></div>
+        <div><label for="jMasa">Masa</label><input type="text" id="jMasa" placeholder="0800 - 0900" inputmode="text"></div>
+      </div>
+      <div class="row">
+        <div><label for="jKelas">Kelas</label><select id="jKelas"></select></div>
+        <div><label for="jBil">Bilangan murid</label><input type="number" id="jBil" min="1" max="60"></div>
+      </div>
+      <label for="jFokus">Kemahiran fokus</label>
+      <select id="jFokus">
+        <option value="Listening">Listening (Mendengar)</option>
+        <option value="Speaking">Speaking (Bertutur)</option>
+        <option value="Reading">Reading (Membaca)</option>
+        <option value="Writing">Writing (Menulis)</option>
+      </select>
+      <label for="jSokong">Kemahiran sokongan (pilihan)</label>
+      <select id="jSokong">
+        <option value="">— Tiada —</option>
+        <option value="Listening">Listening</option><option value="Speaking">Speaking</option>
+        <option value="Reading">Reading</option><option value="Writing">Writing</option>
+      </select>
+      <button class="btn" id="btnJana" style="margin-top:14px">Jana RPH</button>
+    </div>
+
+    <div id="hasil" class="hide">
+      <div class="card noprint">
+        <h2>Semak &amp; sunting</h2>
+        <p class="muted">Semua ruangan boleh diubah sebelum disimpan atau dicetak.</p>
+        <label for="eObjektif">Objektif pembelajaran</label><textarea id="eObjektif"></textarea>
+        <label for="eKriteria">Kriteria kejayaan</label><textarea id="eKriteria"></textarea>
+        <label for="eAktiviti">Aktiviti PdP</label><textarea id="eAktiviti" style="min-height:190px"></textarea>
+        <label for="eBbm">Bahan bantu mengajar</label><textarea id="eBbm" style="min-height:60px"></textarea>
+        <div class="row">
+          <div><label for="eEmk">EMK</label><input type="text" id="eEmk"></div>
+          <div><label for="eNilai">Nilai murni</label><input type="text" id="eNilai"></div>
+        </div>
+        <label for="eKbat">KBAT</label><input type="text" id="eKbat">
+        <label for="ePbd">PBD / Tahap Penguasaan</label><textarea id="ePbd" style="min-height:76px"></textarea>
+        <label for="eRefleksi">Refleksi</label><textarea id="eRefleksi" style="min-height:70px"
+          placeholder="Contoh: ___ / ___ murid mencapai objektif. Murid yang belum menguasai diberi bimbingan."></textarea>
+        <div class="btns">
+          <button class="btn2" id="btnCetak">Cetak / PDF</button>
+          <button class="btn" id="btnSimpan">Simpan</button>
+        </div>
+      </div>
+      <div id="cetak"></div>
+    </div>
+  </section>
+
+  <!-- ============ SKRIN: ARKIB ============ -->
+  <section id="s-arkib" class="hide">
+    <div class="card noprint">
+      <h2>Arkib RPH</h2>
+      <label for="aKelas">Tapis mengikut kelas</label>
+      <select id="aKelas"><option value="">Semua kelas</option></select>
+      <button class="btn2" id="btnMuat" style="margin-top:12px">Muat semula senarai</button>
+    </div>
+    <div id="senarai"></div>
+  </section>
+
+  <!-- ============ SKRIN: TETAPAN ============ -->
+  <section id="s-tetapan" class="hide">
+    <div class="card">
+      <h2>Maklumat Guru &amp; Sekolah</h2>
+      <label for="tSekolah">Nama sekolah</label><input type="text" id="tSekolah">
+      <label for="tGuru">Nama guru</label><input type="text" id="tGuru">
+      <label for="tMasa">Masa lalai</label><input type="text" id="tMasa" placeholder="0800 - 0900">
+      <p class="muted" style="margin-top:10px">Nama guru dan masa lalai disimpan dalam telefon ini sahaja.</p>
+      <button class="btn" id="btnSimpanTetapan" style="margin-top:6px">Simpan dalam telefon</button>
+    </div>
+    <div class="card">
+      <h2>Pautan Google Apps Script</h2>
+      <label for="tApi">URL web app (berakhir dengan /exec)</label>
+      <input type="text" id="tApi" placeholder="https://script.google.com/macros/s/.../exec">
+      <button class="btn2" id="btnSimpanApi" style="margin-top:12px">Simpan URL</button>
+    </div>
+    <div class="card">
+      <h2>Tukar kata laluan admin</h2>
+      <label for="tLama">Kata laluan sekarang</label><input type="text" id="tLama" autocomplete="off">
+      <label for="tBaru">Kata laluan baharu</label><input type="text" id="tBaru" autocomplete="off">
+      <button class="btn2" id="btnTukarPass" style="margin-top:12px">Tukar kata laluan</button>
+      <p class="muted" style="margin-top:10px">Kata laluan asal: <b>CBA2010</b>. Ia hanya melindungi tindakan padam dan tetapan — bukan keselamatan penuh.</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-s="minggu" class="on"><span class="i">📅</span>Minggu</button>
+  <button data-s="jana"><span class="i">✏️</span>Jana RPH</button>
+  <button data-s="arkib"><span class="i">📁</span>Arkib</button>
+  <button data-s="tetapan"><span class="i">⚙️</span>Tetapan</button>
+</nav>
+
+<script>
+/* ===== 1. PAUTAN API — tampal URL /exec di sini selepas deploy Apps Script ===== */
+var API_URL = '';
+/* Jika dibiarkan kosong, URL boleh dimasukkan dalam skrin Tetapan. */
+
+API_URL = localStorage.getItem('erph_api') || API_URL;
+
+var DB = {rpt:[], sp:[], unit:[], kelas:[], tetapan:{}};
+var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
+var RPH = null;
+var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function lapor(t, jenis){
+  $('msg').innerHTML = t ? '<div class="'+(jenis||'note')+'">'+esc(t)+'</div>' : '';
+  if (t) window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ===== 2. PANGGILAN API ===== */
+function api(params){
+  if (!API_URL) return Promise.reject(new Error('URL Apps Script belum dimasukkan. Pergi ke Tetapan.'));
+  var q = Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&');
+  return fetch(API_URL+'?'+q).then(function(r){ return r.json(); }).then(semak);
+}
+function apiPost(body){
+  if (!API_URL) return Promise.reject(new Error('URL Apps Script belum dimasukkan. Pergi ke Tetapan.'));
+  return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(body)}).then(function(r){ return r.json(); }).then(semak);
+}
+function semak(j){ if (!j || !j.ok) throw new Error((j && j.error) || 'Ralat tidak diketahui.'); return j.data; }
+function sibuk(btn, on, teks){
+  btn.disabled = on;
+  if (on) { btn.dataset.t = btn.textContent; btn.innerHTML = '<span class="spin"></span>'+(teks||'Sedang diproses...'); }
+  else btn.textContent = btn.dataset.t || btn.textContent;
+}
+
+/* ===== 3. MULA ===== */
+function mula(){
+  $('infoMinggu').innerHTML = '<div class="card"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>';
+  api({action:'bootstrap'}).then(function(d){
+    DB = d;
+    lapor('');
+    isiMinggu(); isiKelas(); isiTetapan();
+    pilihMingguSemasa();
+    papar();
+  }).catch(function(e){
+    $('infoMinggu').innerHTML = '';
+    lapor(e.message, 'err');
+    if (!API_URL) tukarSkrin('tetapan');
+  });
+}
+
+function isiMinggu(){
+  var o = DB.rpt.map(function(w){
+    var l = 'Minggu '+w.minggu+' · '+ringkasTarikh(w.tarikh_mula, w.tarikh_tamat);
+    if (w.status !== 'PDP') l += ' ('+namaStatus(w.status)+')';
+    return '<option value="'+w.minggu+'">'+esc(l)+'</option>';
+  }).join('');
+  $('pilihMinggu').innerHTML = o;
+  $('jMinggu').innerHTML = o;
+}
+function namaStatus(s){
+  return {TRANSISI:'Transisi', CUTI:'Cuti', SEMAKAN:'Semakan Kemajuan', PENGUKUHAN:'Pengukuhan'}[s] || s;
+}
+function ringkasTarikh(a, b){
+  var BL = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];
+  function p(s){ var x = String(s).split('-'); return {d:+x[2], m:+x[1]}; }
+  var A = p(a), B = p(b);
+  return A.m === B.m ? A.d+'-'+B.d+' '+BL[A.m-1] : A.d+' '+BL[A.m-1]+' - '+B.d+' '+BL[B.m-1];
+}
+function isiKelas(){
+  var o = DB.kelas.map(function(k){ return '<option value="'+esc(k.kelas)+'">'+esc(k.kelas)+'</option>'; }).join('');
+  $('jKelas').innerHTML = o;
+  $('aKelas').innerHTML = '<option value="">Semua kelas</option>' + o;
+  padanBil();
+}
+function padanBil(){
+  var k = DB.kelas.filter(function(x){ return x.kelas === $('jKelas').value; })[0];
+  if (k) $('jBil').value = k.bil_murid;
+}
+function isiTetapan(){
+  $('tSekolah').value = LOKAL.sekolah || DB.tetapan.nama_sekolah || '';
+  $('tGuru').value    = LOKAL.guru    || DB.tetapan.nama_guru || '';
+  $('tMasa').value    = LOKAL.masa    || '0800 - 0900';
+  $('tApi').value     = API_URL;
+  $('jMasa').value    = LOKAL.masa    || '0800 - 0900';
+  $('hSub').textContent = (LOKAL.sekolah || DB.tetapan.nama_sekolah || 'SK (FELDA) Jengka 24') + ' · Tahun 1 KP2027';
+}
+function pilihMingguSemasa(){
+  var ini = new Date().toISOString().slice(0,10);
+  var w = DB.rpt.filter(function(x){ return x.tarikh_tamat >= ini; })[0] || DB.rpt[DB.rpt.length-1];
+  $('pilihMinggu').value = w.minggu;
+  $('jMinggu').value = w.minggu;
+  setTarikhDariHari();
+}
+
+/* ===== 4. SKRIN MINGGU ===== */
+function mgg(no){ return DB.rpt.filter(function(w){ return String(w.minggu) === String(no); })[0]; }
+function spInfo(kod){ return DB.sp.filter(function(s){ return s.kod === kod; })[0]; }
+function unitInfo(no){ return DB.unit.filter(function(u){ return String(u.no) === String(no); })[0]; }
+
+function papar(){
+  var w = mgg($('pilihMinggu').value);
+  if (!w) return;
+  var h = '<div class="card"><h2>Minggu '+w.minggu+' · '+esc(ringkasTarikh(w.tarikh_mula, w.tarikh_tamat))+'</h2>';
+  if (w.status !== 'PDP'){
+    h += '<span class="pill w">'+esc(namaStatus(w.status))+'</span>';
+    h += '<p class="muted" style="margin:8px 0 0">'+esc(w.nota || 'Tiada PdP mengikut RPT bagi minggu ini.')+'</p></div>';
+    $('infoMinggu').innerHTML = h;
+    return;
+  }
+  var u = unitInfo(w.unit);
+  if (u){
+    h += '<span class="pill">Unit '+u.no+': '+esc(u.tajuk)+'</span>';
+    h += '<span class="pill">Phonics: '+esc(u.phonics)+'</span>';
+    h += '<span class="pill">m/s '+esc(u.muka_surat)+'</span>';
+  }
+  if (w.nota) h += '<div class="note" style="margin:10px 0 2px">'+esc(w.nota)+'</div>';
+  h += '</div>';
+
+  h += '<div class="card"><h2>Standard Pembelajaran minggu ini</h2>';
+  [['Listening', w.sp_listening], ['Speaking', w.sp_speaking], ['Reading', w.sp_reading], ['Writing', w.sp_writing]]
+  .forEach(function(p){
+    var s = spInfo(p[1]);
+    if (!s) return;
+    h += '<div class="sk"><b>'+p[0]+'</b><div><code>'+esc(s.kod)+'</code> '+esc(s.standard_pembelajaran)+'</div></div>';
+  });
+  h += '</div>';
+
+  if (u){
+    h += '<div class="card"><h2>Unit '+u.no+': '+esc(u.tajuk)+'</h2>'
+      + bar('Kosa kata', u.vocabulary) + bar('Struktur bahasa', u.language_awareness)
+      + bar('Fonik', u.phonics) + bar('Nilai', u.nilai)
+      + bar('Kemahiran teras', u.core_skills) + bar('Kompetensi', u.kompetensi)
+      + '</div>';
+  }
+  $('infoMinggu').innerHTML = h;
+}
+function bar(t, v){ return '<div class="sk"><b>'+esc(t)+'</b><div>'+esc(v)+'</div></div>'; }
+
+/* ===== 5. JANA RPH ===== */
+function setTarikhDariHari(){
+  var w = mgg($('jMinggu').value);
+  if (!w) return;
+  var i = HARI.indexOf($('jHari').value);
+  var d = new Date(w.tarikh_mula + 'T00:00:00');
+  d.setDate(d.getDate() + (i < 0 ? 0 : i));
+  $('jTarikh').value = d.toISOString().slice(0,10);
+}
+
+function jana(){
+  var w = mgg($('jMinggu').value);
+  if (!w) return lapor('Minggu tidak sah.', 'err');
+  if (w.status !== 'PDP')
+    return lapor('Minggu '+w.minggu+' ialah '+namaStatus(w.status)+'. Tiada Standard Pembelajaran untuk dijana. Sila pilih minggu PdP.', 'err');
+  if (!$('jKelas').value) return lapor('Sila pilih kelas dahulu.', 'err');
+
+  var fokus = $('jFokus').value, sokong = $('jSokong').value;
+  var kodF = w['sp_' + fokus.toLowerCase()];
+  var F = spInfo(kodF);
+  if (!F) return lapor('Tiada Standard Pembelajaran '+fokus+' bagi minggu ini.', 'err');
+  var S = (sokong && sokong !== fokus) ? spInfo(w['sp_' + sokong.toLowerCase()]) : null;
+  var u = unitInfo(w.unit) || {};
+  lapor('');
+
+  var sk = F.standard_kandungan, sp = F.kod + ' ' + F.standard_pembelajaran;
+  var kem = fokus;
+  if (S){
+    sk += '\n' + S.standard_kandungan;
+    sp += '\n' + S.kod + ' ' + S.standard_pembelajaran;
+    kem += ' + ' + sokong;
+  }
+
+  var ob = F.objektif.split('\n').map(function(x,i){ return (i+1)+'. '+x; }).join('\n');
+  var objektif = 'Pada akhir PdP, murid dapat:\n' + ob;
+
+  var ak = [];
+  ak.push('SET INDUKSI (5 minit)');
+  F.set_induksi.split('\n').forEach(function(x,i){ ak.push('  '+(i+1)+'. '+x); });
+  ak.push('');
+  ak.push('LANGKAH PENGAJARAN (45 minit)');
+  F.langkah.split('\n').forEach(function(x,i){ ak.push('  Langkah '+(i+1)+': '+x); });
+  if (S){
+    ak.push('  Langkah 4 ('+sokong+'): ' + S.langkah.split('\n')[0]);
+  }
+  ak.push('');
+  ak.push('PENUTUP (10 minit)');
+  F.penutup.split('\n').forEach(function(x,i){ ak.push('  '+(i+1)+'. '+x); });
+
+  var pbd = 'TP1 ' + F.tp1 + '\nTP2 ' + F.tp2 + '\nTP3 ' + F.tp3
+          + '\n\nKaedah PBD: pemerhatian, lisan dan hasil kerja murid.';
+
+  RPH = {
+    minggu: w.minggu, hari: $('jHari').value, tarikh: $('jTarikh').value,
+    masa: $('jMasa').value || '0800 - 0900',
+    kelas: $('jKelas').value, bil_murid: $('jBil').value,
+    unit: u.no ? ('Unit '+u.no+': '+u.tajuk) : '-',
+    tajuk: u.tema || '-',
+    kemahiran: kem, standard_kandungan: sk, standard_pembelajaran: sp,
+    objektif: objektif,
+    kriteria_kejayaan: F.kriteria_kejayaan.split('\n').map(function(x){ return '• '+x; }).join('\n'),
+    aktiviti: ak.join('\n'),
+    bbm: F.bbm + (u.muka_surat ? ' · Buku teks Bright Minds m/s ' + u.muka_surat : ''),
+    emk: F.emk, nilai: F.nilai, kbat: F.kbat, pbd: pbd, refleksi: '',
+    guru: $('tGuru').value || LOKAL.guru || ''
+  };
+
+  $('eObjektif').value = RPH.objektif;
+  $('eKriteria').value = RPH.kriteria_kejayaan;
+  $('eAktiviti').value = RPH.aktiviti;
+  $('eBbm').value      = RPH.bbm;
+  $('eEmk').value      = RPH.emk;
+  $('eNilai').value    = RPH.nilai;
+  $('eKbat').value     = RPH.kbat;
+  $('ePbd').value      = RPH.pbd;
+  $('eRefleksi').value = '';
+  $('hasil').classList.remove('hide');
+  lukis();
+  $('hasil').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function ambilSuntingan(){
+  if (!RPH) return;
+  RPH.objektif = $('eObjektif').value;
+  RPH.kriteria_kejayaan = $('eKriteria').value;
+  RPH.aktiviti = $('eAktiviti').value;
+  RPH.bbm = $('eBbm').value;
+  RPH.emk = $('eEmk').value;
+  RPH.nilai = $('eNilai').value;
+  RPH.kbat = $('eKbat').value;
+  RPH.pbd = $('ePbd').value;
+  RPH.refleksi = $('eRefleksi').value;
+  RPH.guru = $('tGuru').value || RPH.guru;
+}
+
+function lukis(){
+  ambilSuntingan();
+  if (!RPH) return;
+  function b(k, v, pre){
+    return '<tr><td class="k">'+esc(k)+'</td><td'+(pre?' class="ml"':'')+'>'+esc(v || '-')+'</td></tr>';
+  }
+  var sekolah = $('tSekolah').value || DB.tetapan.nama_sekolah || '';
+  var h = '<h4>RANCANGAN PENGAJARAN HARIAN</h4>'
+        + '<div class="sub">'+esc(sekolah)+' · Bahasa Inggeris Tahun 1 · Kurikulum Persekolahan 2027</div>'
+        + '<table>'
+        + b('Minggu / Hari / Tarikh', 'Minggu '+RPH.minggu+' · '+RPH.hari+' · '+RPH.tarikh)
+        + b('Masa', RPH.masa)
+        + b('Kelas / Bilangan murid', RPH.kelas + ' · ' + RPH.bil_murid + ' orang')
+        + b('Mata pelajaran', 'Bahasa Inggeris')
+        + b('Tema / Unit', RPH.unit + (RPH.tajuk && RPH.tajuk !== '-' ? ' (' + RPH.tajuk + ')' : ''))
+        + b('Kemahiran', RPH.kemahiran)
+        + b('Standard Kandungan', RPH.standard_kandungan, 1)
+        + b('Standard Pembelajaran', RPH.standard_pembelajaran, 1)
+        + b('Objektif Pembelajaran', RPH.objektif, 1)
+        + b('Kriteria Kejayaan', RPH.kriteria_kejayaan, 1)
+        + b('Aktiviti PdP', RPH.aktiviti, 1)
+        + b('Bahan Bantu Mengajar', RPH.bbm, 1)
+        + b('EMK', RPH.emk)
+        + b('Nilai Murni', RPH.nilai)
+        + b('KBAT', RPH.kbat)
+        + b('Pentaksiran Bilik Darjah (PBD)', RPH.pbd, 1)
+        + b('Refleksi', RPH.refleksi || '______________________________________________', 1)
+        + b('Guru', RPH.guru)
+        + '</table>';
+  $('cetak').innerHTML = h;
+}
+
+function simpan(){
+  ambilSuntingan();
+  if (!RPH) return;
+  var btn = $('btnSimpan');
+  sibuk(btn, true, 'Menyimpan...');
+  apiPost({action:'saveRPH', rph: RPH}).then(function(d){
+    RPH.id = d.id;
+    sibuk(btn, false);
+    lapor('RPH disimpan dalam Google Sheet.', 'ok');
+  }).catch(function(e){
+    sibuk(btn, false);
+    lapor('Gagal menyimpan: ' + e.message, 'err');
+  });
+}
+
+/* ===== 6. ARKIB ===== */
+function muatArkib(){
+  var btn = $('btnMuat');
+  sibuk(btn, true, 'Memuatkan...');
+  var p = {action:'listRPH'};
+  if ($('aKelas').value) p.kelas = $('aKelas').value;
+  api(p).then(function(list){
+    sibuk(btn, false);
+    if (!list.length){ $('senarai').innerHTML = '<div class="card"><p class="muted">Belum ada RPH disimpan.</p></div>'; return; }
+    $('senarai').innerHTML = list.map(function(r){
+      return '<button class="item" data-id="'+esc(r.id)+'">'
+        + '<b>'+esc(r.tarikh)+' · '+esc(r.kelas)+'</b>'
+        + '<small>Minggu '+esc(r.minggu)+' · '+esc(r.hari)+' · '+esc(r.kemahiran)+'<br>'+esc(r.unit)+'</small></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#senarai .item'), function(el){
+      el.onclick = function(){ bukaRPH(el.dataset.id); };
+    });
+  }).catch(function(e){ sibuk(btn, false); lapor(e.message, 'err'); });
+}
+
+function bukaRPH(id){
+  api({action:'getRPH', id:id}).then(function(r){
+    RPH = r;
+    $('eObjektif').value = r.objektif; $('eKriteria').value = r.kriteria_kejayaan;
+    $('eAktiviti').value = r.aktiviti; $('eBbm').value = r.bbm;
+    $('eEmk').value = r.emk; $('eNilai').value = r.nilai; $('eKbat').value = r.kbat;
+    $('ePbd').value = r.pbd; $('eRefleksi').value = r.refleksi;
+    $('hasil').classList.remove('hide');
+    tukarSkrin('jana'); lukis();
+    lapor('RPH dibuka. Anda boleh sunting dan simpan semula.', 'ok');
+  }).catch(function(e){ lapor(e.message, 'err'); });
+}
+
+/* ===== 7. TETAPAN ===== */
+function simpanTetapanLokal(){
+  LOKAL = {sekolah:$('tSekolah').value, guru:$('tGuru').value, masa:$('tMasa').value};
+  localStorage.setItem('erph_lokal', JSON.stringify(LOKAL));
+  $('jMasa').value = LOKAL.masa;
+  $('hSub').textContent = (LOKAL.sekolah || 'SK (FELDA) Jengka 24') + ' · Tahun 1 KP2027';
+  lapor('Maklumat disimpan dalam telefon ini.', 'ok');
+}
+function simpanApi(){
+  var v = $('tApi').value.trim();
+  if (v && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(v))
+    return lapor('URL mesti bermula https://script.google.com/macros/s/ dan berakhir dengan /exec', 'err');
+  localStorage.setItem('erph_api', v); API_URL = v;
+  lapor('URL disimpan. Memuatkan data...', 'ok');
+  mula();
+}
+function tukarPass(){
+  var btn = $('btnTukarPass');
+  if (!$('tBaru').value || $('tBaru').value.length < 4) return lapor('Kata laluan baharu mesti 4 aksara ke atas.', 'err');
+  sibuk(btn, true, 'Menukar...');
+  apiPost({action:'tukarPass', pass:$('tLama').value, baru:$('tBaru').value}).then(function(){
+    sibuk(btn, false); $('tLama').value = ''; $('tBaru').value = '';
+    lapor('Kata laluan admin ditukar.', 'ok');
+  }).catch(function(e){ sibuk(btn, false); lapor(e.message, 'err'); });
+}
+
+/* ===== 8. NAVIGASI ===== */
+function tukarSkrin(nama){
+  ['minggu','jana','arkib','tetapan'].forEach(function(s){
+    $('s-'+s).classList.toggle('hide', s !== nama);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'), function(b){
+    b.classList.toggle('on', b.dataset.s === nama);
+  });
+  if (nama === 'arkib' && !$('senarai').innerHTML) muatArkib();
+  window.scrollTo(0,0);
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('nav button'), function(b){
+  b.onclick = function(){ tukarSkrin(b.dataset.s); };
+});
+$('pilihMinggu').onchange = papar;
+$('jMinggu').onchange = setTarikhDariHari;
+$('jHari').onchange = setTarikhDariHari;
+$('jKelas').onchange = padanBil;
+$('btnJana').onclick = jana;
+$('btnSimpan').onclick = simpan;
+$('btnCetak').onclick = function(){ lukis(); setTimeout(function(){ window.print(); }, 120); };
+$('btnMuat').onclick = muatArkib;
+$('aKelas').onchange = muatArkib;
+$('btnSimpanTetapan').onclick = simpanTetapanLokal;
+$('btnSimpanApi').onclick = simpanApi;
+$('btnTukarPass').onclick = tukarPass;
+['eObjektif','eKriteria','eAktiviti','eBbm','eEmk','eNilai','eKbat','ePbd','eRefleksi'].forEach(function(id){
+  $(id).addEventListener('input', lukis);
+});
+
+if ('serviceWorker' in navigator)
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+
+mula();
+</script>
+</body>
+</html>
