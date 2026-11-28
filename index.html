@@ -209,6 +209,13 @@ nav button.on span.i{transform:translateY(-1px)}
   <!-- ============ SKRIN: TETAPAN ============ -->
   <section id="s-tetapan" class="hide">
     <div class="card">
+      <h2>Versi Aplikasi</h2>
+      <p style="margin:0 0 10px;font-size:1.05rem"><b id="tVersi"></b></p>
+      <p class="muted" style="margin:0 0 12px">Jika kotak <b>Logo Sekolah</b> di bawah tidak kelihatan, atau RPH masih keluar 2 muka surat, app di telefon ini masih versi lama. Tekan butang di bawah.</p>
+      <button class="btn" id="btnKemasApp">Kemas kini app sekarang</button>
+    </div>
+
+    <div class="card">
       <h2>Maklumat Guru &amp; Sekolah</h2>
       <label for="tSekolah">Nama sekolah</label><input type="text" id="tSekolah">
       <label for="tGuru">Nama guru</label><input type="text" id="tGuru">
@@ -263,6 +270,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
+var VERSI_APP = '3.1';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -304,6 +312,7 @@ function sibuk(btn, on, teks){
 
 /* ===== 3. MULA ===== */
 function mula(){
+  $('tVersi').textContent = 'Versi ' + VERSI_APP;
   $('infoMinggu').innerHTML = '<div class="card"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>';
   api({action:'bootstrap'}).then(function(d){
     DB = d;
@@ -434,7 +443,8 @@ function isiTetapan(){
   $('tMasa').value    = LOKAL.masa    || '0800 - 0900';
   $('tApi').value     = API_URL;
   $('jMasa').value    = LOKAL.masa    || '0800 - 0900';
-  $('hSub').textContent = (LOKAL.sekolah || DB.tetapan.nama_sekolah || 'SK (FELDA) Jengka 24') + ' · Tahun 1 KP2027';
+  $('hSub').textContent = (LOKAL.sekolah || DB.tetapan.nama_sekolah || 'SK (FELDA) Jengka 24') + ' · Tahun 1 KP2027 · v' + VERSI_APP;
+  $('tVersi').textContent = 'Versi ' + VERSI_APP;
 }
 function pilihMingguSemasa(){
   var ini = ymd(new Date());
@@ -708,7 +718,7 @@ function simpanTetapanLokal(){
   LOKAL = {sekolah:$('tSekolah').value, guru:$('tGuru').value, masa:$('tMasa').value};
   localStorage.setItem('erph_lokal', JSON.stringify(LOKAL));
   $('jMasa').value = LOKAL.masa;
-  $('hSub').textContent = (LOKAL.sekolah || 'SK (FELDA) Jengka 24') + ' · Tahun 1 KP2027';
+  $('hSub').textContent = (LOKAL.sekolah || 'SK (FELDA) Jengka 24') + ' · Tahun 1 KP2027 · v' + VERSI_APP;
   lapor('Maklumat disimpan dalam telefon ini.', 'ok');
 }
 function simpanApi(){
@@ -727,6 +737,26 @@ function tukarPass(){
     sibuk(btn, false); $('tLama').value = ''; $('tBaru').value = '';
     lapor('Kata laluan admin ditukar.', 'ok');
   }).catch(function(e){ sibuk(btn, false); lapor(e.message, 'err'); });
+}
+
+/* ===== 7b. KEMAS KINI PAKSA =====
+   Buang semua salinan lama dalam telefon dan muat semula dari internet. */
+function kemasApp(){
+  var btn = $('btnKemasApp');
+  sibuk(btn, true, 'Mengemas kini...');
+  var kerja = [];
+  if (window.caches && caches.keys)
+    kerja.push(caches.keys().then(function(ks){
+      return Promise.all(ks.map(function(k){ return caches.delete(k); }));
+    }).catch(function(){}));
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations)
+    kerja.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+      return Promise.all(rs.map(function(r){ return r.unregister(); }));
+    }).catch(function(){}));
+  Promise.all(kerja).then(function(){
+    var u = location.href.split('#')[0].split('?')[0];
+    location.replace(u + '?v=' + Date.now());
+  }).catch(function(){ location.reload(true); });
 }
 
 /* ===== 8. NAVIGASI ===== */
@@ -756,6 +786,7 @@ $('aKelas').onchange = muatArkib;
 $('btnSimpanTetapan').onclick = simpanTetapanLokal;
 $('btnSimpanApi').onclick = simpanApi;
 $('btnTukarPass').onclick = tukarPass;
+$('btnKemasApp').onclick = kemasApp;
 $('btnTambahRef').onclick = tambahRefleksi;
 $('fLogo').onchange = function(){ prosesLogo(this.files && this.files[0]); };
 $('btnLogoSemua').onclick = simpanLogoServer;

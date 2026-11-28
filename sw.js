@@ -1,11 +1,17 @@
 /* e-RPH Bright Minds — service worker
-   Tukar VERSI setiap kali fail dikemas kini supaya telefon ambil versi baharu. */
-var VERSI = 'erph-v3';
+   Strategi:
+   - index.html / navigasi  -> AMBIL DARI INTERNET DULU (supaya versi baharu terus masuk)
+   - ikon & manifest        -> ambil dari simpanan dulu (laju)
+   - panggilan Apps Script  -> tidak pernah disimpan (data mesti terkini)
+   Tukar VERSI setiap kali fail dikemas kini. */
+var VERSI = 'erph-v4';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){
   self.skipWaiting();
-  e.waitUntil(caches.open(VERSI).then(function(c){ return c.addAll(SHELL); }));
+  e.waitUntil(caches.open(VERSI).then(function(c){
+    return Promise.all(SHELL.map(function(u){ return c.add(u).catch(function(){}); }));
+  }));
 });
 
 self.addEventListener('activate', function(e){
@@ -14,19 +20,42 @@ self.addEventListener('activate', function(e){
   }).then(function(){ return self.clients.claim(); }));
 });
 
+// Halaman boleh suruh service worker ini berundur serta-merta.
+self.addEventListener('message', function(e){
+  if (e.data === 'kemaskini') self.skipWaiting();
+});
+
 self.addEventListener('fetch', function(e){
-  var u = e.request.url;
-  // Jangan sekali-kali cache panggilan ke Apps Script — data mesti sentiasa terkini.
-  if (u.indexOf('script.google.com') > -1 || e.request.method !== 'GET') return;
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  if (req.url.indexOf('script.google.com') > -1) return;   // data API: jangan sentuh
+
+  var htmlKah = req.mode === 'navigate' ||
+                (req.headers.get('accept') || '').indexOf('text/html') > -1;
+
+  if (htmlKah) {
+    // Internet dulu. Kalau tiada talian, baru guna salinan lama.
+    e.respondWith(
+      fetch(req).then(function(res){
+        var salin = res.clone();
+        caches.open(VERSI).then(function(c){ c.put('./index.html', salin); });
+        return res;
+      }).catch(function(){
+        return caches.match('./index.html').then(function(r){ return r || caches.match('./'); });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(e.request).then(function(r){
-      return r || fetch(e.request).then(function(res){
+    caches.match(req).then(function(r){
+      return r || fetch(req).then(function(res){
         if (res && res.status === 200 && res.type === 'basic'){
-          var copy = res.clone();
-          caches.open(VERSI).then(function(c){ c.put(e.request, copy); });
+          var salin = res.clone();
+          caches.open(VERSI).then(function(c){ c.put(req, salin); });
         }
         return res;
-      }).catch(function(){ return caches.match('./index.html'); });
+      });
     })
   );
 });
