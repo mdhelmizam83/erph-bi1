@@ -1,6 +1,6 @@
 /* e-RPH Bright Minds — service worker
    Tukar VERSI setiap kali fail dikemas kini supaya telefon ambil versi baharu. */
-var VERSI = 'erph-v1';
+var VERSI = 'erph-v3';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){

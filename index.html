@@ -75,22 +75,38 @@ nav button.on span.i{transform:translateY(-1px)}
 .skel{height:14px;background:linear-gradient(90deg,#e8eef2,#f4f8fa,#e8eef2);background-size:200% 100%;animation:k 1.2s infinite;border-radius:6px;margin:8px 0}
 @keyframes k{to{background-position:-200% 0}}
 
-/* ---- Pratonton & cetak RPH ---- */
-#cetak{background:#fff;color:#000;padding:16px;border:1px solid var(--line);border-radius:var(--r);font-size:.84rem}
-#cetak h4{text-align:center;margin:0 0 3px;font-size:1rem}
-#cetak .sub{text-align:center;font-size:.76rem;color:#444;margin-bottom:10px}
-#cetak table{width:100%;border-collapse:collapse}
-#cetak td{border:1px solid #9aa6b2;padding:6px 8px;vertical-align:top;font-size:.82rem}
-#cetak td.k{width:34%;font-weight:700;background:#f1f5f8;white-space:normal}
-#cetak .ml{white-space:pre-wrap}
+/* ---- Pratonton & cetak RPH ----
+   Lebar 718px = lebar sebenar kertas A4 tolak margin (190mm).
+   Apa yang nampak dalam pratonton = apa yang keluar dari pencetak. */
+#cetakWrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:10px;overflow:hidden;box-shadow:var(--sh)}
+#cetakIsi{width:718px;transform-origin:top left;background:#fff;color:#000;
+  font-size:12px;line-height:1.3}
+#cetakIsi .hdr{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;
+  padding-bottom:6px;margin-bottom:7px}
+#cetakIsi .hdr img{height:52px;width:auto;max-width:72px;object-fit:contain;flex:0 0 auto}
+#cetakIsi .ttl{flex:1;text-align:center}
+#cetakIsi .sek{font-size:13px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+#cetakIsi .rph{font-size:14px;font-weight:700;margin-top:1px}
+#cetakIsi .sub{font-size:10.5px;color:#333;margin-top:1px}
+#cetakIsi table{width:100%;border-collapse:collapse;table-layout:fixed}
+#cetakIsi td{border:1px solid #555;padding:3px 6px;vertical-align:top;font-size:11.5px;
+  word-wrap:break-word;overflow-wrap:break-word}
+#cetakIsi tr{page-break-inside:avoid;break-inside:avoid}
+#cetakIsi td.k{font-weight:700;background:#eef2f5;width:19%}
+#cetakIsi td.v{width:31%}
+#cetakIsi .ml{white-space:pre-wrap;line-height:1.28}
+#cetakIsi .akt{white-space:pre-wrap;line-height:1.22;font-size:11px}
+#cetakIsi .sain{margin-top:8px;display:flex;justify-content:space-between;font-size:10.5px}
+#cetakIsi .sain div{width:46%;border-top:1px dotted #555;padding-top:3px}
 @media print{
-  body{background:#fff;padding:0}
+  html,body{background:#fff;padding:0;margin:0}
   header,nav,.noprint{display:none!important}
-  main{padding:0;max-width:none}
+  main{padding:0;max-width:none;margin:0}
   .card{border:0;box-shadow:none;padding:0;margin:0}
-  #cetak{border:0;padding:0;font-size:11.5pt}
-  #cetak td{font-size:11pt;padding:5px 7px}
-  @page{size:A4;margin:14mm}
+  #cetakWrap{border:0;box-shadow:none;padding:0;overflow:visible}
+  #cetakIsi{width:718px}
+  @page{size:A4 portrait;margin:10mm}
 }
 </style>
 </head>
@@ -162,14 +178,20 @@ nav button.on span.i{transform:translateY(-1px)}
         </div>
         <label for="eKbat">KBAT</label><input type="text" id="eKbat">
         <label for="ePbd">PBD / Tahap Penguasaan</label><textarea id="ePbd" style="min-height:76px"></textarea>
-        <label for="eRefleksi">Refleksi</label><textarea id="eRefleksi" style="min-height:70px"
-          placeholder="Contoh: ___ / ___ murid mencapai objektif. Murid yang belum menguasai diberi bimbingan."></textarea>
+        <label for="pRefleksi">Cadangan refleksi (pilih, boleh tambah lebih satu)</label>
+        <select id="pRefleksi"></select>
+        <div class="btns" style="margin-top:8px">
+          <button class="btn2" id="btnTambahRef" type="button">+ Tambah ke refleksi</button>
+          <button class="btn3" id="btnKosongRef" type="button">Kosongkan</button>
+        </div>
+        <label for="eRefleksi">Reflection</label><textarea id="eRefleksi" style="min-height:92px"
+          placeholder="Pilih cadangan di atas, atau taip sendiri."></textarea>
         <div class="btns">
           <button class="btn2" id="btnCetak">Cetak / PDF</button>
           <button class="btn" id="btnSimpan">Simpan</button>
         </div>
       </div>
-      <div id="cetak"></div>
+      <div id="cetakWrap"><div id="cetakIsi"></div></div>
     </div>
   </section>
 
@@ -194,6 +216,18 @@ nav button.on span.i{transform:translateY(-1px)}
       <p class="muted" style="margin-top:10px">Nama guru dan masa lalai disimpan dalam telefon ini sahaja.</p>
       <button class="btn" id="btnSimpanTetapan" style="margin-top:6px">Simpan dalam telefon</button>
     </div>
+    <div class="card">
+      <h2>Logo Sekolah</h2>
+      <div id="logoPrabau" style="text-align:center;padding:6px 0 2px"></div>
+      <label for="fLogo">Pilih fail logo (PNG atau JPG)</label>
+      <input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp">
+      <div class="btns">
+        <button class="btn2" id="btnLogoSemua" type="button">Simpan untuk semua peranti</button>
+        <button class="btn3" id="btnLogoBuang" type="button">Buang logo</button>
+      </div>
+      <p class="muted" style="margin-top:10px">Logo dikecilkan automatik supaya fail kecil. Selepas dipilih, ia terus masuk dalam RPH di telefon ini. Tekan <b>Simpan untuk semua peranti</b> (perlu kata laluan admin) jika mahu logo sama keluar di komputer sekolah.</p>
+    </div>
+
     <div class="card">
       <h2>Pautan Google Apps Script</h2>
       <label for="tApi">URL web app (berakhir dengan /exec)</label>
@@ -224,11 +258,24 @@ var API_URL = '';
 
 API_URL = localStorage.getItem('erph_api') || API_URL;
 
-var DB = {rpt:[], sp:[], unit:[], kelas:[], tetapan:{}};
+var DB = {rpt:[], sp:[], unit:[], kelas:[], refleksi:[], tetapan:{}};
 var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
+var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
 var $ = function(id){ return document.getElementById(id); };
+/* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
+   satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
+function ymd(d){
+  var b = (d.getMonth()+1), h = d.getDate();
+  return d.getFullYear() + '-' + (b<10?'0':'') + b + '-' + (h<10?'0':'') + h;
+}
+var BULAN_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function tarikhPanjang(iso){
+  var x = String(iso).split('-');
+  if (x.length !== 3) return iso;
+  return (+x[2]) + ' ' + (BULAN_EN[(+x[1])-1] || x[1]) + ' ' + x[0];
+}
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
@@ -261,7 +308,7 @@ function mula(){
   api({action:'bootstrap'}).then(function(d){
     DB = d;
     lapor('');
-    isiMinggu(); isiKelas(); isiTetapan();
+    isiMinggu(); isiKelas(); isiTetapan(); isiRefleksi(); papartLogo(); ambilLogoServer();
     pilihMingguSemasa();
     papar();
   }).catch(function(e){
@@ -299,6 +346,88 @@ function padanBil(){
   var k = DB.kelas.filter(function(x){ return x.kelas === $('jKelas').value; })[0];
   if (k) $('jBil').value = k.bil_murid;
 }
+function papartLogo(){
+  $('logoPrabau').innerHTML = LOGO
+    ? '<img src="'+LOGO+'" alt="Logo sekolah" style="max-height:88px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff">'
+    : '<p class="muted" style="margin:0">Belum ada logo. RPH akan dicetak tanpa logo.</p>';
+}
+
+function ambilLogoServer(){
+  if (LOGO) return;
+  api({action:'getLogo'}).then(function(d){
+    if (d && String(d).indexOf('data:image') === 0){
+      LOGO = d; localStorage.setItem('erph_logo', LOGO); papartLogo(); if (RPH) lukis();
+    }
+  }).catch(function(){});
+}
+
+/* Kecilkan logo kepada tinggi maksimum 200px supaya fail kecil dan cepat. */
+function prosesLogo(fail){
+  if (!fail) return;
+  if (fail.size > 6 * 1024 * 1024) return lapor('Fail logo terlalu besar (maksimum 6 MB).', 'err');
+  var baca = new FileReader();
+  baca.onload = function(ev){
+    var img = new Image();
+    img.onload = function(){
+      var maxT = 200;
+      var nisbah = Math.min(1, maxT / img.height);
+      var w = Math.max(1, Math.round(img.width * nisbah));
+      var hgt = Math.max(1, Math.round(img.height * nisbah));
+      var c = document.createElement('canvas');
+      c.width = w; c.height = hgt;
+      c.getContext('2d').drawImage(img, 0, 0, w, hgt);
+      try { LOGO = c.toDataURL('image/png'); }
+      catch(e){ return lapor('Gagal memproses fail logo.', 'err'); }
+      try { localStorage.setItem('erph_logo', LOGO); }
+      catch(e){ lapor('Logo digunakan tetapi tidak dapat disimpan dalam telefon (ruang penuh).', 'note'); }
+      papartLogo();
+      if (RPH) lukis();
+      lapor('Logo dimasukkan. Ia akan keluar di bahagian atas RPH.', 'ok');
+    };
+    img.onerror = function(){ lapor('Fail itu bukan gambar yang sah.', 'err'); };
+    img.src = ev.target.result;
+  };
+  baca.readAsDataURL(fail);
+}
+
+function simpanLogoServer(){
+  if (!LOGO) return lapor('Pilih fail logo dahulu.', 'err');
+  var kl = window.prompt('Masukkan kata laluan admin:');
+  if (!kl) return;
+  var btn = $('btnLogoSemua');
+  sibuk(btn, true, 'Menyimpan...');
+  apiPost({action:'saveLogo', pass:kl, logo:LOGO}).then(function(){
+    sibuk(btn, false);
+    lapor('Logo disimpan dalam Google Sheet. Semua peranti akan dapat logo ini.', 'ok');
+  }).catch(function(e){ sibuk(btn, false); lapor(e.message, 'err'); });
+}
+
+function buangLogo(){
+  LOGO = ''; localStorage.removeItem('erph_logo');
+  $('fLogo').value = ''; papartLogo();
+  if (RPH) lukis();
+  lapor('Logo dibuang dari telefon ini.', 'ok');
+}
+
+function isiRefleksi(){
+  var l = DB.refleksi || [];
+  $('pRefleksi').innerHTML = '<option value="">— Pilih cadangan refleksi —</option>' +
+    l.map(function(t,i){
+      var pendek = t.length > 68 ? t.slice(0,66) + '...' : t;
+      return '<option value="'+i+'">'+(i+1)+'. '+esc(pendek)+'</option>';
+    }).join('');
+}
+function tambahRefleksi(){
+  var i = $('pRefleksi').value;
+  if (i === '') return;
+  var bil = $('jBil').value || '30';
+  var teks = String(DB.refleksi[i]).split('{n}').join(bil);
+  var kini = $('eRefleksi').value.trim();
+  $('eRefleksi').value = kini ? kini + '\n' + teks : teks;
+  $('pRefleksi').value = '';
+  lukis();
+}
+
 function isiTetapan(){
   $('tSekolah').value = LOKAL.sekolah || DB.tetapan.nama_sekolah || '';
   $('tGuru').value    = LOKAL.guru    || DB.tetapan.nama_guru || '';
@@ -308,7 +437,7 @@ function isiTetapan(){
   $('hSub').textContent = (LOKAL.sekolah || DB.tetapan.nama_sekolah || 'SK (FELDA) Jengka 24') + ' · Tahun 1 KP2027';
 }
 function pilihMingguSemasa(){
-  var ini = new Date().toISOString().slice(0,10);
+  var ini = ymd(new Date());
   var w = DB.rpt.filter(function(x){ return x.tarikh_tamat >= ini; })[0] || DB.rpt[DB.rpt.length-1];
   $('pilihMinggu').value = w.minggu;
   $('jMinggu').value = w.minggu;
@@ -364,9 +493,10 @@ function setTarikhDariHari(){
   var w = mgg($('jMinggu').value);
   if (!w) return;
   var i = HARI.indexOf($('jHari').value);
-  var d = new Date(w.tarikh_mula + 'T00:00:00');
+  var x = String(w.tarikh_mula).split('-');
+  var d = new Date(+x[0], (+x[1]) - 1, +x[2]);
   d.setDate(d.getDate() + (i < 0 ? 0 : i));
-  $('jTarikh').value = d.toISOString().slice(0,10);
+  $('jTarikh').value = ymd(d);
 }
 
 function jana(){
@@ -393,23 +523,23 @@ function jana(){
   }
 
   var ob = F.objektif.split('\n').map(function(x,i){ return (i+1)+'. '+x; }).join('\n');
-  var objektif = 'Pada akhir PdP, murid dapat:\n' + ob;
+  var objektif = 'By the end of the lesson, pupils will be able to:\n' + ob;
 
   var ak = [];
-  ak.push('SET INDUKSI (5 minit)');
+  ak.push('SET INDUCTION (5 minutes)');
   F.set_induksi.split('\n').forEach(function(x,i){ ak.push('  '+(i+1)+'. '+x); });
   ak.push('');
-  ak.push('LANGKAH PENGAJARAN (45 minit)');
-  F.langkah.split('\n').forEach(function(x,i){ ak.push('  Langkah '+(i+1)+': '+x); });
+  ak.push('LESSON DEVELOPMENT (45 minutes)');
+  F.langkah.split('\n').forEach(function(x,i){ ak.push('  Step '+(i+1)+': '+x); });
   if (S){
-    ak.push('  Langkah 4 ('+sokong+'): ' + S.langkah.split('\n')[0]);
+    ak.push('  Step 4 ('+sokong+'): ' + S.langkah.split('\n')[0]);
   }
   ak.push('');
-  ak.push('PENUTUP (10 minit)');
+  ak.push('CLOSURE (10 minutes)');
   F.penutup.split('\n').forEach(function(x,i){ ak.push('  '+(i+1)+'. '+x); });
 
   var pbd = 'TP1 ' + F.tp1 + '\nTP2 ' + F.tp2 + '\nTP3 ' + F.tp3
-          + '\n\nKaedah PBD: pemerhatian, lisan dan hasil kerja murid.';
+          + '\n\nAssessment methods: observation, oral response and pupils\u2019 written work.';
 
   RPH = {
     minggu: w.minggu, hari: $('jHari').value, tarikh: $('jTarikh').value,
@@ -421,7 +551,7 @@ function jana(){
     objektif: objektif,
     kriteria_kejayaan: F.kriteria_kejayaan.split('\n').map(function(x){ return '• '+x; }).join('\n'),
     aktiviti: ak.join('\n'),
-    bbm: F.bbm + (u.muka_surat ? ' · Buku teks Bright Minds m/s ' + u.muka_surat : ''),
+    bbm: F.bbm + (u.muka_surat ? ' \u00b7 Bright Minds textbook pp. ' + u.muka_surat : ''),
     emk: F.emk, nilai: F.nilai, kbat: F.kbat, pbd: pbd, refleksi: '',
     guru: $('tGuru').value || LOKAL.guru || ''
   };
@@ -457,34 +587,73 @@ function ambilSuntingan(){
 function lukis(){
   ambilSuntingan();
   if (!RPH) return;
-  function b(k, v, pre){
-    return '<tr><td class="k">'+esc(k)+'</td><td'+(pre?' class="ml"':'')+'>'+esc(v || '-')+'</td></tr>';
-  }
+  var EN_HARI = {Isnin:'Monday', Selasa:'Tuesday', Rabu:'Wednesday', Khamis:'Thursday', Jumaat:'Friday'};
   var sekolah = $('tSekolah').value || DB.tetapan.nama_sekolah || '';
-  var h = '<h4>RANCANGAN PENGAJARAN HARIAN</h4>'
-        + '<div class="sub">'+esc(sekolah)+' · Bahasa Inggeris Tahun 1 · Kurikulum Persekolahan 2027</div>'
-        + '<table>'
-        + b('Minggu / Hari / Tarikh', 'Minggu '+RPH.minggu+' · '+RPH.hari+' · '+RPH.tarikh)
-        + b('Masa', RPH.masa)
-        + b('Kelas / Bilangan murid', RPH.kelas + ' · ' + RPH.bil_murid + ' orang')
-        + b('Mata pelajaran', 'Bahasa Inggeris')
-        + b('Tema / Unit', RPH.unit + (RPH.tajuk && RPH.tajuk !== '-' ? ' (' + RPH.tajuk + ')' : ''))
-        + b('Kemahiran', RPH.kemahiran)
-        + b('Standard Kandungan', RPH.standard_kandungan, 1)
-        + b('Standard Pembelajaran', RPH.standard_pembelajaran, 1)
-        + b('Objektif Pembelajaran', RPH.objektif, 1)
-        + b('Kriteria Kejayaan', RPH.kriteria_kejayaan, 1)
-        + b('Aktiviti PdP', RPH.aktiviti, 1)
-        + b('Bahan Bantu Mengajar', RPH.bbm, 1)
-        + b('EMK', RPH.emk)
-        + b('Nilai Murni', RPH.nilai)
-        + b('KBAT', RPH.kbat)
-        + b('Pentaksiran Bilik Darjah (PBD)', RPH.pbd, 1)
-        + b('Refleksi', RPH.refleksi || '______________________________________________', 1)
-        + b('Guru', RPH.guru)
-        + '</table>';
-  $('cetak').innerHTML = h;
+
+  function p2(k1,v1,k2,v2){
+    return '<tr><td class="k">'+esc(k1)+'</td><td class="v">'+esc(v1||'-')+'</td>'
+         + '<td class="k">'+esc(k2)+'</td><td class="v">'+esc(v2||'-')+'</td></tr>';
+  }
+  function p1(k,v,kelas){
+    return '<tr><td class="k">'+esc(k)+'</td>'
+         + '<td colspan="3"'+(kelas?' class="'+kelas+'"':'')+'>'+esc(v||'-')+'</td></tr>';
+  }
+
+  var h = '<div class="hdr">';
+  if (LOGO) h += '<img src="'+LOGO+'" alt="Logo sekolah">';
+  h += '<div class="ttl">'
+     + '<div class="sek">'+esc(sekolah)+'</div>'
+     + '<div class="rph">DAILY LESSON PLAN &middot; RANCANGAN PENGAJARAN HARIAN</div>'
+     + '<div class="sub">English Year 1 &middot; School Curriculum 2027 (KP2027)</div>'
+     + '</div>';
+  if (LOGO) h += '<img src="'+LOGO+'" alt="" style="visibility:hidden">';
+  h += '</div>';
+
+  h += '<table>'
+     + p2('Week', 'Week ' + RPH.minggu, 'Day / Date', (EN_HARI[RPH.hari]||RPH.hari) + ' \u00b7 ' + tarikhPanjang(RPH.tarikh))
+     + p2('Time', RPH.masa, 'Subject', 'English')
+     + p2('Class', RPH.kelas, 'No. of pupils', RPH.bil_murid + ' pupils')
+     + p2('Theme / Unit', RPH.unit, 'Focus Skill', RPH.kemahiran)
+     + p1('Content Standard', RPH.standard_kandungan, 'ml')
+     + p1('Learning Standard', RPH.standard_pembelajaran, 'ml')
+     + p1('Learning Objectives', RPH.objektif, 'ml')
+     + p1('Success Criteria', RPH.kriteria_kejayaan, 'ml')
+     + p1('Lesson Activities', RPH.aktiviti, 'akt')
+     + p1('Teaching Aids', RPH.bbm, 'ml')
+     + p2('Moral Values', RPH.nilai, 'EMK', RPH.emk)
+     + p1('HOTS', RPH.kbat)
+     + p1('Assessment (PBD)', RPH.pbd, 'ml')
+     + p1('Reflection', RPH.refleksi || '\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026', 'ml')
+     + '</table>'
+     + '<div class="sain"><div>Prepared by: '+esc(RPH.guru || '')+'</div>'
+     + '<div style="text-align:right">Verified by: ______________________</div></div>';
+
+  $('cetakIsi').innerHTML = h;
+  muatkanSkala();
 }
+
+/* ---- Kecilkan RPH automatik supaya muat SATU muka surat A4 ----
+   718px = lebar A4 tolak margin. 1040px = tinggi A4 tolak margin. */
+var A4_L = 718, A4_T = 1040, skalaCetak = 1;
+function muatkanSkala(){
+  var isi = $('cetakIsi');
+  isi.style.transform = 'none';
+  var tinggi = isi.scrollHeight;
+  skalaCetak = tinggi > A4_T ? Math.max(0.55, A4_T / tinggi) : 1;
+  var lebar = $('cetakWrap').clientWidth - 20;
+  var skalaSkrin = Math.min(1, lebar / A4_L);
+  isi.style.transform = 'scale(' + skalaSkrin + ')';
+  $('cetakWrap').style.height = (tinggi * skalaSkrin + 4) + 'px';
+}
+function sebelumCetak(){
+  var isi = $('cetakIsi');
+  isi.style.transform = skalaCetak < 1 ? 'scale(' + skalaCetak + ')' : 'none';
+  $('cetakWrap').style.height = 'auto';
+}
+function selepasCetak(){ muatkanSkala(); }
+window.addEventListener('beforeprint', sebelumCetak);
+window.addEventListener('afterprint', selepasCetak);
+window.addEventListener('resize', function(){ if (RPH) muatkanSkala(); });
 
 function simpan(){
   ambilSuntingan();
@@ -587,6 +756,11 @@ $('aKelas').onchange = muatArkib;
 $('btnSimpanTetapan').onclick = simpanTetapanLokal;
 $('btnSimpanApi').onclick = simpanApi;
 $('btnTukarPass').onclick = tukarPass;
+$('btnTambahRef').onclick = tambahRefleksi;
+$('fLogo').onchange = function(){ prosesLogo(this.files && this.files[0]); };
+$('btnLogoSemua').onclick = simpanLogoServer;
+$('btnLogoBuang').onclick = buangLogo;
+$('btnKosongRef').onclick = function(){ $('eRefleksi').value = ''; lukis(); };
 ['eObjektif','eKriteria','eAktiviti','eBbm','eEmk','eNilai','eKbat','ePbd','eRefleksi'].forEach(function(id){
   $(id).addEventListener('input', lukis);
 });
