@@ -4,7 +4,7 @@
    - ikon & manifest        -> ambil dari simpanan dulu (laju)
    - panggilan Apps Script  -> tidak pernah disimpan (data mesti terkini)
    Tukar VERSI setiap kali fail dikemas kini. */
-var VERSI = 'erph-v8';
+var VERSI = 'erph-v9';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){

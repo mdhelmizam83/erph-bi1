@@ -296,6 +296,35 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
 #wsIsi .bgmb{font-size:48px;line-height:1.1}
 #wsIsi .bnm{font-size:19px;font-weight:700}
 #wsIsi .guru{margin-top:12px;border:1px dashed #8a949c;border-radius:7px;padding:7px 10px;font-size:12px;color:#444;background:#fafbfc}
+#wsIsi .gmbJ{font-size:46px;line-height:1.05}
+#wsIsi .gmbKecil{font-size:26px;line-height:1.1;margin:1px}
+#wsIsi .grKecil{border-bottom:1.5px solid #888;height:26px;width:88%;margin:7px auto 2px}
+#wsIsi .sel.warna{border:2px solid #9aa6b2;border-radius:10px;padding:12px 6px}
+#wsIsi .sel.ml2{padding:12px 6px}
+#wsIsi .hrfB{display:flex;align-items:center;justify-content:center;gap:7px}
+#wsIsi .hrf{font-size:30px;font-weight:700}
+#wsIsi .bxKecil{border:1.5px solid #566;width:38px;height:42px;border-radius:5px;display:inline-block}
+#wsIsi .pil.tegak{flex-direction:column;gap:6px;width:100%;margin-top:6px}
+#wsIsi .bulW.kecil{padding:7px 0;font-size:16px;width:100%}
+#wsIsi .ejaSel{flex-direction:row;align-items:center;gap:11px}
+#wsIsi .ejaPil{flex:1;display:flex;flex-direction:column;gap:5px}
+#wsIsi .ejaBrs{display:flex;align-items:center;gap:8px;font-size:16px}
+#wsIsi .ganjil{border:1.5px solid #9aa6b2;border-radius:9px;padding:7px 9px;margin:8px 0}
+#wsIsi .gjT{font-size:13px;font-weight:700;color:#334;margin-bottom:4px}
+#wsIsi .gjB{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#wsIsi .gjK{border:1.5px solid #c3ccd4;border-radius:8px;padding:6px 2px;text-align:center}
+#wsIsi .nmK{font-size:13px;font-weight:600;margin-top:2px}
+#wsIsi .sel.kira{flex-direction:row;align-items:center;gap:10px;padding:8px 10px}
+#wsIsi .kiraG{flex:1;display:flex;flex-wrap:wrap;align-items:center}
+#wsIsi .cari{border-collapse:collapse;margin:8px auto 0}
+#wsIsi .cari td{border:1px solid #9aa6b2;width:40px;height:40px;text-align:center;
+  font-size:19px;font-weight:600;text-transform:uppercase}
+#wsIsi .kadG.tiga{grid-template-columns:repeat(3,1fr);gap:0}
+#wsIsi .kadF{border:1.5px dashed #566;padding:12px 4px;text-align:center}
+#wsIsi .kfG{font-size:52px;line-height:1.1}
+#wsIsi .kfT{font-size:18px;font-weight:700;margin-top:3px}
+#wsIsi .bacaLukis{margin:9px 0}
+#wsIsi .blT{font-size:18px;font-weight:600;border-left:4px solid #566;padding-left:9px;margin-bottom:5px}
 #wsIsi .pbd{margin-top:10px;border:1.5px solid #566;border-radius:8px;overflow:hidden}
 #wsIsi .pbdT{background:#eef2f5;border-bottom:1.5px solid #566;padding:4px 8px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between}
 #wsIsi .pbdR{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px dotted #b9c3cb;font-size:10.5px}
@@ -505,7 +534,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '5.0';
+var VERSI_APP = '5.1';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -1040,80 +1069,183 @@ function kemasApp(){
 }
 
 /* ===== FASA 2 — BANK WORKSHEET ===== */
-/* Kosa kata, fonik dan ayat bagi setiap unit Bright Minds.
-   g = gambar (emoji) supaya worksheet sesuai untuk murid Tahun 1. */
+/* Bank kosa kata, fonik dan ayat bagi setiap unit Bright Minds.
+   Setiap bank sengaja lebih besar daripada keperluan satu worksheet,
+   supaya butang "Tukar soalan" benar-benar mengeluarkan soalan baharu. */
 var UNIT_KATA = {
- 1:{fonik:['s','a','t','p'], cvc:['sat','pat','tap','sap'],
-    kata:[['hello','👋'],['boy','👦'],['girl','👧'],['red','🟥'],['blue','🟦'],['yellow','🟨'],['star','⭐'],['one','1️⃣'],['two','2️⃣'],['three','3️⃣'],['four','4️⃣'],['five','5️⃣']],
-    kump:[['Colours',['red','blue','yellow','green']],['Numbers',['one','two','three','four']]],
-    ayat:['I am Ali.','My name is Siti.','I am six years old.'],
-    lazim:['I','am','my','is','you','we']},
- 2:{fonik:['i','n','m','d'], cvc:['pin','tin','man','mad','dip','nap'],
-    kata:[['desk','🪑'],['book','📕'],['bag','🎒'],['pencil','✏️'],['ruler','📏'],['clock','🕐'],['door','🚪'],['window','🪟'],['chair','💺'],['pen','🖊️']],
-    kump:[['In my bag',['book','pencil','ruler','pen']],['In my class',['desk','door','window','chair']]],
-    ayat:['This is my book.','The bag is on the desk.','Open your book.'],
-    lazim:['this','that','in','on','under','the']},
- 3:{fonik:['g','o','c','k','ck'], cvc:['got','cot','dog','kid','sock','duck'],
-    kata:[['ball','⚽'],['doll','🪆'],['car','🚗'],['kite','🪁'],['robot','🤖'],['blocks','🧱'],['teddy','🧸'],['drum','🥁'],['money','💰'],['bike','🚲']],
-    kump:[['Big toys',['bike','car','drum','ball']],['Small toys',['doll','blocks','teddy','kite']]],
-    ayat:['My favourite toy is a kite.','I have got a big ball.','This is her doll.'],
-    lazim:['big','small','new','old','his','her']},
- 4:{fonik:['e','u','r','ck'], cvc:['red','run','rug','bed','cup','bus'],
-    kata:[['wake up','⏰'],['eat','🍽️'],['play','🎮'],['read','📖'],['bath','🛁'],['sleep','😴'],['school','🏫'],['night','🌙'],['sun','☀️'],['clock','🕐']],
-    kump:[['Morning',['wake up','bath','eat','school']],['Night',['read','bath','sleep','night']]],
-    ayat:['I wake up at seven.','On Monday I go to school.','I sleep at nine.'],
-    lazim:['go','do','day','and','at','on']},
- 5:{fonik:['h','b','f','ff','l','ll','ss'], cvc:['hen','bat','fan','leg','bell','lip'],
-    kata:[['lion','🦁'],['tiger','🐯'],['monkey','🐵'],['elephant','🐘'],['cat','🐱'],['dog','🐶'],['fish','🐟'],['bird','🐦'],['rabbit','🐰'],['duck','🦆']],
-    kump:[['Zoo animals',['lion','tiger','monkey','elephant']],['Pet animals',['cat','dog','fish','rabbit']]],
-    ayat:['There is a lion.','Are there any fish?','The monkey is small.'],
-    lazim:['there','is','are','any','a','it']},
- 6:{fonik:['j','v','w','x'], cvc:['jam','van','wet','win','box','fix'],
-    kata:[['apple','🍎'],['banana','🍌'],['rice','🍚'],['bread','🍞'],['milk','🥛'],['egg','🥚'],['carrot','🥕'],['fish','🐟'],['water','💧'],['cake','🍰']],
-    kump:[['Fruits',['apple','banana','orange','grapes']],['Drinks',['milk','water','juice','tea']]],
-    ayat:['I like apples.','I do not like carrots.','Have you got milk?'],
-    lazim:['like','have','got','not','want','eat']},
- 7:{fonik:['y','z','zz','qu'], cvc:['yes','yam','zip','buzz','quiz','zap'],
-    kata:[['eye','👁️'],['ear','👂'],['nose','👃'],['mouth','👄'],['hand','✋'],['foot','🦶'],['arm','💪'],['leg','🦵'],['tooth','🦷'],['hair','💇']],
-    kump:[['On my face',['eye','ear','nose','mouth']],['I can move',['hand','foot','arm','leg']]],
-    ayat:['I can run.','Can you jump?','This is my hand.'],
-    lazim:['can','jump','run','here','me','special']},
- 8:{fonik:['ch','sh','th','ng'], cvc:['chip','shop','this','ring','ship','chin'],
-    kata:[['T-shirt','👕'],['skirt','👗'],['shorts','🩳'],['trousers','👖'],['shoes','👟'],['socks','🧦'],['cap','🧢'],['dress','👚'],['jacket','🧥'],['hat','👒']],
-    kump:[['On my head',['cap','hat','ribbon','scarf']],['On my feet',['shoes','socks','sandals','boots']]],
-    ayat:['I am wearing a cap.','Do you like my shoes?','She has a red dress.'],
-    lazim:['wear','wearing','she','he','they','new']},
- 9:{fonik:['ai','ee','igh','oa','oo'], cvc:['rain','feet','light','boat','moon','train'],
-    kata:[['bus','🚌'],['car','🚗'],['van','🚐'],['bicycle','🚲'],['boat','⛵'],['happy','😀'],['sad','😢'],['angry','😠'],['scared','😨'],['tired','😴']],
-    kump:[['Transport',['bus','car','van','bicycle']],['Feelings',['happy','sad','angry','tired']]],
-    ayat:['I go to school by bus.','I am happy today.','Stop, look and listen.'],
-    lazim:['go','by','stop','look','feel','safe']},
- 10:{fonik:['or','ur','ow','oi'], cvc:['fork','surf','cow','coin','corn','down'],
-    kata:[['sand','🏖️'],['shell','🐚'],['crab','🦀'],['sea','🌊'],['sun','☀️'],['towel','🧺'],['bin','🗑️'],['fish','🐟'],['boat','⛵'],['bottle','🍾']],
-    kump:[['At the beach',['sand','shell','crab','sea']],['We recycle',['bottle','bin','paper','can']]],
-    ayat:['Let us clean the beach.','Where is my towel?','It is in the bin.'],
-    lazim:['let','where','clean','help','our','in']}
+ 1:{fonik:['s','a','t','p'],
+    cvc:['sat','pat','tap','sap','mat','map','cat','bat','pan','man'],
+    kata:[['hello','👋'],['boy','👦'],['girl','👧'],['friend','🤝'],['teacher','👩‍🏫'],['school','🏫'],
+          ['red','🟥'],['blue','🟦'],['yellow','🟨'],['green','🟩'],['star','⭐'],['sun','☀️'],
+          ['one','1️⃣'],['two','2️⃣'],['three','3️⃣'],['four','4️⃣'],['five','5️⃣'],['six','6️⃣']],
+    kump:[['Colours',['red','blue','yellow','green']],['Numbers',['one','two','three','four']],
+          ['People',['boy','girl','friend','teacher']]],
+    ayat:['I am Ali.','My name is Siti.','I am six years old.','This is my friend.',
+          'Hello, how are you?','I like my school.'],
+    lazim:['I','am','my','is','you','we','he','she','it','and']},
+
+ 2:{fonik:['i','n','m','d'],
+    cvc:['pin','tin','man','mad','dip','nap','din','mat','nip','dim'],
+    kata:[['desk','🪑'],['chair','💺'],['book','📕'],['bag','🎒'],['pencil','✏️'],['pen','🖊️'],
+          ['ruler','📏'],['rubber','🧽'],['marker','🖍️'],['clock','🕐'],['door','🚪'],['window','🪟'],
+          ['board','📋'],['scissors','✂️'],['glue','🧴'],['paper','📄'],['lamp','💡'],['basket','🧺']],
+    kump:[['In my bag',['book','pencil','ruler','pen']],['In my class',['desk','door','window','chair']],
+          ['I write with',['pencil','pen','marker','crayon']]],
+    ayat:['This is my book.','The bag is on the desk.','Open your book.','Is it a pencil?',
+          'The clock is on the wall.','I sit on the chair.'],
+    lazim:['this','that','in','on','under','the','a','is','it','my']},
+
+ 3:{fonik:['g','o','c','k','ck'],
+    cvc:['got','cot','dog','kid','sock','duck','cop','kit','rock','lock'],
+    kata:[['ball','⚽'],['doll','🪆'],['car','🚗'],['kite','🪁'],['robot','🤖'],['blocks','🧱'],
+          ['teddy','🧸'],['drum','🥁'],['money','💰'],['bike','🚲'],['puzzle','🧩'],['train','🚂'],
+          ['plane','✈️'],['boat','⛵'],['balloon','🎈'],['top','🪀'],['marble','🔮'],['game','🎮']],
+    kump:[['Big toys',['bike','car','drum','ball']],['Small toys',['doll','blocks','teddy','marble']],
+          ['Toys that move',['car','train','plane','boat']]],
+    ayat:['My favourite toy is a kite.','I have got a big ball.','This is her doll.',
+          'He has a new bike.','The robot is small.','Can I play with you?'],
+    lazim:['big','small','new','old','his','her','have','got','can','play']},
+
+ 4:{fonik:['e','u','r','ck'],
+    cvc:['red','run','rug','bed','cup','bus','net','pen','nut','cut'],
+    kata:[['wake up','⏰'],['bath','🛁'],['eat','🍽️'],['brush','🪥'],['school','🏫'],['read','📖'],
+          ['write','✏️'],['play','🎮'],['run','🏃'],['sleep','😴'],['night','🌙'],['sun','☀️'],
+          ['bus','🚌'],['clock','🕐'],['milk','🥛'],['bed','🛏️'],['homework','📝'],['dinner','🍛']],
+    kump:[['Morning',['wake up','bath','eat','school']],['Night',['read','bath','sleep','night']],
+          ['At school',['read','write','play','homework']]],
+    ayat:['I wake up at seven.','On Monday I go to school.','I sleep at nine.',
+          'I eat my breakfast.','Do you read at night?','She runs to school.'],
+    lazim:['go','do','day','and','at','on','every','when','then','after']},
+
+ 5:{fonik:['h','b','f','ff','l','ll','ss'],
+    cvc:['hen','bat','fan','leg','bell','lip','hat','fin','hill','bus'],
+    kata:[['lion','🦁'],['tiger','🐯'],['monkey','🐵'],['elephant','🐘'],['cat','🐱'],['dog','🐶'],
+          ['fish','🐟'],['bird','🐦'],['rabbit','🐰'],['duck','🦆'],['cow','🐄'],['horse','🐴'],
+          ['frog','🐸'],['bee','🐝'],['snake','🐍'],['hen','🐔'],['goat','🐐'],['turtle','🐢']],
+    kump:[['Zoo animals',['lion','tiger','monkey','elephant']],['Pet animals',['cat','dog','fish','rabbit']],
+          ['Farm animals',['cow','horse','duck','hen']]],
+    ayat:['There is a lion.','Are there any fish?','The monkey is small.','I have a pet cat.',
+          'The bird can fly.','Is there a frog?'],
+    lazim:['there','is','are','any','has','have','big','small','can','pet']},
+
+ 6:{fonik:['j','v','w','x'],
+    cvc:['jam','van','wet','win','box','fix','jet','wig','web','six'],
+    kata:[['apple','🍎'],['banana','🍌'],['orange','🍊'],['grapes','🍇'],['rice','🍚'],['bread','🍞'],
+          ['milk','🥛'],['egg','🥚'],['carrot','🥕'],['fish','🐟'],['water','💧'],['cake','🍰'],
+          ['chicken','🍗'],['noodles','🍜'],['corn','🌽'],['tomato','🍅'],['juice','🧃'],['cheese','🧀']],
+    kump:[['Fruits',['apple','banana','orange','grapes']],['Drinks',['milk','water','juice','tea']],
+          ['Vegetables',['carrot','corn','tomato','onion']]],
+    ayat:['I like apples.','I do not like carrots.','Have you got milk?','We have rice and fish.',
+          'She likes cake.','Do you want water?'],
+    lazim:['like','have','got','not','want','eat','drink','some','yes','no']},
+
+ 7:{fonik:['y','z','zz','qu'],
+    cvc:['yes','yam','zip','buzz','quiz','zap','yet','jazz','quit','zoo'],
+    kata:[['eye','👁️'],['ear','👂'],['nose','👃'],['mouth','👄'],['hand','✋'],['foot','🦶'],
+          ['arm','💪'],['leg','🦵'],['tooth','🦷'],['hair','💇'],['face','😊'],['finger','👆'],
+          ['run','🏃'],['jump','🤸'],['clap','👏'],['circle','⚪'],['square','🟦'],['triangle','🔺']],
+    kump:[['On my face',['eye','ear','nose','mouth']],['I can move',['hand','foot','arm','leg']],
+          ['Shapes',['circle','square','triangle','star']]],
+    ayat:['I can run.','Can you jump?','This is my hand.','I have two eyes.',
+          'She can clap her hands.','I cannot swim.'],
+    lazim:['can','cannot','jump','run','here','me','two','with','my','look']},
+
+ 8:{fonik:['ch','sh','th','ng'],
+    cvc:['chip','shop','this','ring','ship','chin','shell','thin','king','chop'],
+    kata:[['T-shirt','👕'],['skirt','👗'],['shorts','🩳'],['trousers','👖'],['shoes','👟'],['socks','🧦'],
+          ['cap','🧢'],['dress','👚'],['jacket','🧥'],['hat','👒'],['scarf','🧣'],['gloves','🧤'],
+          ['boots','🥾'],['sandals','🩴'],['ring','💍'],['bag','👜'],['tie','👔'],['glasses','👓']],
+    kump:[['On my head',['cap','hat','scarf','glasses']],['On my feet',['shoes','socks','boots','sandals']],
+          ['For rain',['jacket','boots','cap','umbrella']]],
+    ayat:['I am wearing a cap.','Do you like my shoes?','She has a red dress.',
+          'He is wearing shorts.','My socks are blue.','This is a new jacket.'],
+    lazim:['wear','she','he','they','new','this','are','like','red','blue']},
+
+ 9:{fonik:['ai','ee','igh','oa','oo'],
+    cvc:['rain','feet','light','boat','moon','train','tree','road','night','food'],
+    kata:[['bus','🚌'],['car','🚗'],['van','🚐'],['bicycle','🚲'],['boat','⛵'],['train','🚂'],
+          ['plane','✈️'],['happy','😀'],['sad','😢'],['angry','😠'],['scared','😨'],['tired','😴'],
+          ['light','🚦'],['road','🛣️'],['rain','🌧️'],['moon','🌙'],['tree','🌳'],['bee','🐝']],
+    kump:[['Transport',['bus','car','van','bicycle']],['Feelings',['happy','sad','angry','tired']],
+          ['Road safety',['light','road','stop','look']]],
+    ayat:['I go to school by bus.','I am happy today.','Stop, look and listen.',
+          'The light is red.','She feels sad.','We cross the road.'],
+    lazim:['go','by','stop','look','feel','safe','cross','red','green','today']},
+
+ 10:{fonik:['or','ur','ow','oi'],
+    cvc:['fork','surf','cow','coin','corn','turn','down','soil','horn','burn'],
+    kata:[['sand','🏖️'],['shell','🐚'],['crab','🦀'],['sea','🌊'],['sun','☀️'],['towel','🧺'],
+          ['bin','🗑️'],['fish','🐟'],['boat','⛵'],['bottle','🍾'],['starfish','⭐'],['bucket','🪣'],
+          ['umbrella','☂️'],['hat','👒'],['bird','🐦'],['wave','🌊'],['can','🥫'],['paper','📄']],
+    kump:[['At the beach',['sand','shell','crab','sea']],['We recycle',['bottle','paper','can','bin']],
+          ['I bring',['towel','hat','bucket','umbrella']]],
+    ayat:['Let us clean the beach.','Where is my towel?','It is in the bin.',
+          'I can see a crab.','We put paper in the bin.','The sea is blue.'],
+    lazim:['let','where','clean','help','our','in','see','put','can','it']}
 };
+
+/* Poster dan kad jemputan — beberapa versi supaya "Tukar soalan" menukar isinya. */
+var POSTER_SET = [
+ {t:'SCHOOL FUN DAY', e:'🎉', b:[['Place','School Hall'],['Day','Saturday'],['Time','8.00 a.m.'],['Ticket','RM 2']],
+  s:['Where is the Fun Day?','What day is it?','How much is a ticket?']},
+ {t:'BOOK FAIR', e:'📚', b:[['Place','School Library'],['Day','Monday'],['Time','10.00 a.m.'],['Book','RM 5']],
+  s:['Where is the Book Fair?','What time does it start?','How much is a book?']},
+ {t:'SPORTS DAY', e:'🏃', b:[['Place','School Field'],['Day','Friday'],['Time','7.30 a.m.'],['Drink','RM 1']],
+  s:['Where is Sports Day?','What day is it?','How much is a drink?']},
+ {t:'CLASS PICNIC', e:'🧺', b:[['Place','Town Park'],['Day','Sunday'],['Time','9.00 a.m.'],['Food','RM 3']],
+  s:['Where is the picnic?','What time does it start?','How much is the food?']}
+];
+var JEMPUTAN_SET = [
+ {t:'You are invited!', e:'🎂', a:'birthday party', d:'Sunday', m:'3.00 p.m.', p:'No. 12, Jalan Melur', n:'Aina'},
+ {t:'Come and join us!', e:'🍽️', a:'class party', d:'Thursday', m:'11.00 a.m.', p:'Classroom 1 Amanah', n:'Cikgu Lina'},
+ {t:'Please come!', e:'🏡', a:'open house', d:'Saturday', m:'12.00 p.m.', p:'No. 5, Jalan Mawar', n:'Hafiz'},
+ {t:'You are invited!', e:'🌳', a:'tree planting day', d:'Wednesday', m:'8.00 a.m.', p:'School Garden', n:'Mrs Tan'}
+];
+var ARAHAN_SET = [
+ ['Stand up.','🧍'],['Sit down.','🪑'],['Open your book.','📖'],['Close your book.','📕'],
+ ['Put up your hand.','✋'],['Look at the board.','📋'],['Line up, please.','🚶'],
+ ['Take your pencil.','✏️'],['Clap your hands.','👏'],['Listen to me.','👂']
+];
+var SITUASI_SET = [
+ ['You meet your teacher in the morning.','🌅'],['Your friend gives you a pencil.','✏️'],
+ ['You step on your friend’s foot.','😣'],['You go home after school.','🚪'],
+ ['You do not understand the teacher.','🤔'],['You meet a new friend.','👋'],
+ ['Your friend helps you carry your bag.','🎒'],['You come late to class.','⏰']
+];
+var CARI_SET = [
+ 'likes rice','has a pet','can swim','goes to school by bus','likes the colour blue',
+ 'has a brother','likes to sing','can ride a bicycle','likes fruit','has a sister'
+];
 
 /* ---- alat bantu ---- */
 function acak(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function ambil(a,n){ return acak(a).slice(0,n); }
+function satu(a){ return a[Math.floor(Math.random()*a.length)]; }
 function garis(n,gaya){ var h=''; for(var i=0;i<(n||1);i++) h+='<div class="gr" style="'+(gaya||'')+'"></div>'; return h; }
-function kotakJwp(n){ var h=''; for(var i=0;i<n;i++) h+='<span class="kt"></span>'; return h; }
 function surih(t){ return '<span class="sr">'+esc(t)+'</span>'; }
 function kadGuru(t){ return '<div class="guru"><b>Teacher’s key:</b> '+esc(t)+'</div>'; }
+/* cari gambar bagi sesuatu perkataan dalam bank unit */
+function gambarKata(u, perkataan){
+  var f = u.kata.filter(function(k){ return k[0].toLowerCase() === String(perkataan).toLowerCase(); })[0];
+  return f ? f[1] : '';
+}
+var HURUF = 'abcdefghijklmnoprstuvwy'.split('');
 
-/* ---- 19 templat worksheet ---- */
 var WS_TPL = {
 
+/* ============ MENULIS / PRAMENULIS ============ */
 trace_pattern: {nama:'Surih corak (pramenulis)', fn:function(u){
-  var p = [
-    'M0 22 H640','M0 22 q20 -16 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0',
+  var semua = [
+    'M0 22 H640',
+    'M0 22 q20 -16 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0',
     'M0 38 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28',
     'M0 34 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0',
     'M0 40 q24 -36 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0',
-    'M0 40 L24 10 L48 40 M60 40 L84 10 L108 40 M120 40 L144 10 L168 40 M180 40 L204 10 L228 40 M240 40 L264 10 L288 40 M300 40 L324 10 L348 40 M360 40 L384 10 L408 40 M420 40 L444 10 L468 40'
+    'M0 40 L24 10 L48 40 M60 40 L84 10 L108 40 M120 40 L144 10 L168 40 M180 40 L204 10 L228 40 M240 40 L264 10 L288 40 M300 40 L324 10 L348 40 M360 40 L384 10 L408 40 M420 40 L444 10 L468 40',
+    'M0 24 h30 m16 0 h30 m16 0 h30 m16 0 h30 m16 0 h30 m16 0 h30 m16 0 h30 m16 0 h30 m16 0 h30 m16 0 h30 m16 0 h30',
+    'M0 40 c16 -34 32 -34 48 0 c16 34 32 34 48 0 c16 -34 32 -34 48 0 c16 34 32 34 48 0 c16 -34 32 -34 48 0 c16 34 32 34 48 0 c16 -34 32 -34 48 0'
   ];
+  var p = ambil(semua, 6);
   var h = '<p class="ara2">Start at the dot. Trace each line with your pencil.</p>';
   p.forEach(function(d){
     h += '<div class="brs"><svg viewBox="0 0 660 48" width="660" height="48">'
@@ -1125,14 +1257,18 @@ trace_pattern: {nama:'Surih corak (pramenulis)', fn:function(u){
 }},
 
 trace_letter: {nama:'Surih & tulis huruf fonik', fn:function(u){
+  var f = u.fonik.length > 4 ? ambil(u.fonik, 4) : u.fonik.slice(0,4);
   var h = '<p class="ara2">Trace the letters. Then write them on your own.</p>';
-  u.fonik.slice(0,4).forEach(function(l){
+  f.forEach(function(l){
+    var kk = u.cvc.filter(function(x){ return x.indexOf(l) === 0; })[0] || '';
+    var g = kk ? gambarKata(u, kk) : '';
     h += '<div class="lrs"><div class="lbesar">'+esc(l)+'</div><div class="lgaris">'
-       + '<div class="gr4">' + surih(l)+surih(l)+surih(l) + '<span class="kosong"></span><span class="kosong"></span><span class="kosong"></span>'
-       + '</div></div></div>';
+       + '<div class="gr4">' + surih(l)+surih(l)+surih(l)
+       + '<span class="kosong"></span><span class="kosong"></span><span class="kosong"></span>'
+       + '</div></div>' + (g ? '<span class="gmbB">'+g+'</span>' : '') + '</div>';
   });
-  h += '<p class="ara2" style="margin-top:8px">Write one word for each sound.</p>'
-     + '<div class="gr4 wkata">' + u.fonik.slice(0,4).map(function(l){
+  h += '<p class="ara2">Write one word that begins with each sound.</p>'
+     + '<div class="gr4 wkata">' + f.map(function(l){
          return '<span class="kotakK"><b>'+esc(l)+'</b></span>'; }).join('') + '</div>';
   return h;
 }},
@@ -1147,14 +1283,71 @@ copy_words: {nama:'Salin perkataan', fn:function(u){
   return h;
 }},
 
-match_case: {nama:'Padan huruf besar & huruf kecil', fn:function(u){
-  var hrf = ambil(['A','B','C','D','E','F','G','H','I','M','N','P','R','S','T'], 8);
-  var kcl = acak(hrf.map(function(x){ return x.toLowerCase(); }));
-  var h = '<p class="ara2">Draw a line to match the big letter to the small letter.</p><div class="dua">'
-        + '<div class="lajur">' + hrf.map(function(x){ return '<div class="bul">'+x+'</div>'; }).join('') + '</div>'
-        + '<div class="lajur kanan">' + kcl.map(function(x){ return '<div class="bul">'+x+'</div>'; }).join('') + '</div>'
-        + '</div>';
+label_picture: {nama:'Tulis nama gambar', fn:function(u){
+  var w = ambil(u.kata, 6);
+  var h = '<p class="ara2">Look at each picture. Write its name on the line.</p><div class="grid3">';
+  w.forEach(function(k){
+    h += '<div class="sel"><div class="gmbJ">'+k[1]+'</div><div class="grKecil"></div></div>';
+  });
+  h += '</div><div class="bank">' + acak(w).map(function(k){
+    return '<span class="bkata">'+esc(k[0])+'</span>'; }).join('') + '</div>';
   return h;
+}},
+
+capital_fix: {nama:'Betulkan huruf besar', fn:function(u){
+  var semua = ['my name is ahmad.','i live in pahang.','siti goes to school.','we play in kuantan.',
+    'my friend is lina.','i study at sk jengka.','ali and i are friends.','we go to penang on monday.',
+    'my teacher is mrs tan.','i was born in johor.'];
+  var h = '<p class="ara2">Rewrite each sentence. Use a capital letter for names and places.</p><ol class="soal">';
+  ambil(semua, 6).forEach(function(x){ h += '<li><span class="sal">'+esc(x)+'</span>'+garis(1)+'</li>'; });
+  return h + '</ol>';
+}},
+
+spell_grid: {nama:'Latihan ejaan (Look Say Cover Write Check)', fn:function(u){
+  var w = ambil(u.lazim, 6);
+  var h = '<p class="ara2">Look at the word. Say it. Cover it. Write it. Then check.</p>'
+    + '<table class="ejaan"><tr><th>Word</th><th>Write 1</th><th>Write 2</th><th>Check &#10003;</th></tr>'
+    + w.map(function(x){ return '<tr><td class="ew">'+esc(x)+'</td><td></td><td></td><td></td></tr>'; }).join('')
+    + '</table>'
+    + '<p class="ara2">Teacher reads. Write the words you hear.</p>'
+    + '<div class="gr4 wkata">' + [1,2,3,4].map(function(n){ return '<span class="kotakK"><b>'+n+'.</b></span>'; }).join('') + '</div>'
+    + kadGuru('Baca empat perkataan daripada senarai di atas.');
+  return h;
+}},
+
+sentence_build: {nama:'Bina ayat', fn:function(u){
+  var ay = ambil(u.ayat, 4);
+  var h = '<p class="ara2">Put the words in order. Write the sentence.</p><ol class="soal">';
+  ay.forEach(function(a){
+    var kata = acak(a.replace('.','').split(' '));
+    var g = '';
+    a.toLowerCase().replace(/[.,]/g,'').split(' ').some(function(p){ var x = gambarKata(u,p); if(x){ g = x; return true; } });
+    h += '<li>' + (g ? '<span class="gmb">'+g+'</span> ' : '')
+       + '<div class="bank kecil">' + kata.map(function(x){ return '<span class="bkata">'+esc(x)+'</span>'; }).join('') + '</div>'
+       + garis(1) + '</li>';
+  });
+  return h + '</ol>';
+}},
+
+about_me: {nama:'Profil All About Me', fn:function(u){
+  var pilihan = ['I like','I can','My favourite colour is','My best friend is',
+                 'My favourite food is','I go to school by','At home I like to'];
+  var tambah = ambil(pilihan, 3);
+  var h = '<p class="ara2">Fill in the form. Then read it to a friend.</p><div class="profil">'
+    + '<div class="pb"><span class="pl">My name is</span>' + garis(1) + '</div>'
+    + '<div class="pb"><span class="pl">I am</span><span class="kkecil"></span><span class="pl">years old.</span></div>'
+    + '<div class="pb"><span class="pl">My class is</span>' + garis(1) + '</div>';
+  tambah.forEach(function(t){ h += '<div class="pb"><span class="pl">'+esc(t)+'</span>' + garis(1) + '</div>'; });
+  return h + '</div><p class="ara2">Draw a picture of yourself.</p><div class="lukis besar"></div>';
+}},
+
+/* ============ MEMBACA / FONIK ============ */
+match_case: {nama:'Padan huruf besar & huruf kecil', fn:function(u){
+  var hrf = ambil('ABCDEFGHIJKLMNOPRSTUVWY'.split(''), 8);
+  var kcl = acak(hrf.map(function(x){ return x.toLowerCase(); }));
+  return '<p class="ara2">Draw a line to match the big letter to the small letter.</p><div class="dua">'
+       + '<div class="lajur">' + hrf.map(function(x){ return '<div class="bul">'+x+'</div>'; }).join('') + '</div>'
+       + '<div class="lajur kanan">' + kcl.map(function(x){ return '<div class="bul">'+x+'</div>'; }).join('') + '</div></div>';
 }},
 
 circle_sound: {nama:'Bulatkan bunyi awal', fn:function(u){
@@ -1162,12 +1355,36 @@ circle_sound: {nama:'Bulatkan bunyi awal', fn:function(u){
   var h = '<p class="ara2">Say the word. Circle the letter that begins the word.</p><div class="grid3">';
   w.forEach(function(k){
     var betul = k[0][0].toLowerCase();
-    var lain = acak(['b','m','s','t','p','d','k','f','n','r'].filter(function(x){ return x !== betul; })).slice(0,2);
-    var pil = acak([betul].concat(lain));
-    h += '<div class="sel"><div class="gmbB">'+k[1]+'</div><div class="nm">'+esc(k[0])+'</div>'
-       + '<div class="pil">' + pil.map(function(x){ return '<span class="bulP">'+x+'</span>'; }).join('') + '</div></div>';
+    var lain = ambil(HURUF.filter(function(x){ return x !== betul; }), 2);
+    h += '<div class="sel"><div class="gmbJ">'+k[1]+'</div><div class="nm">'+esc(k[0])+'</div>'
+       + '<div class="pil">' + acak([betul].concat(lain)).map(function(x){ return '<span class="bulP">'+x+'</span>'; }).join('') + '</div></div>';
   });
   return h + '</div>';
+}},
+
+colour_sound: {nama:'Warnakan bunyi sasaran', fn:function(u){
+  var bunyi = satu(u.fonik);
+  var padan = u.kata.filter(function(k){ return k[0].toLowerCase().indexOf(bunyi) === 0; });
+  var lain = u.kata.filter(function(k){ return k[0].toLowerCase().indexOf(bunyi) !== 0; });
+  if (!padan.length){ padan = ambil(u.kata, 3); lain = u.kata.filter(function(k){ return padan.indexOf(k) < 0; }); }
+  var pilih = acak(padan.slice(0,4).concat(ambil(lain, 9 - Math.min(4, padan.length))));
+  var h = '<p class="ara2">Colour every picture whose name begins with <b>'+esc(bunyi)+'</b>.</p><div class="grid3">';
+  pilih.forEach(function(k){
+    h += '<div class="sel warna"><div class="gmbJ">'+k[1]+'</div><div class="nm">'+esc(k[0])+'</div></div>';
+  });
+  return h + '</div>' + kadGuru('Bunyi sasaran: /' + bunyi + '/');
+}},
+
+missing_letter: {nama:'Huruf yang hilang', fn:function(u){
+  var w = ambil(u.cvc, 6);
+  var h = '<p class="ara2">Say the word. Write the missing letter in the box.</p><div class="grid2">';
+  w.forEach(function(x){
+    var i = Math.floor(Math.random()*x.length);
+    var papar = x.split('').map(function(c,n){
+      return n === i ? '<span class="bxKecil"></span>' : '<span class="hrf">'+esc(c)+'</span>'; }).join('');
+    h += '<div class="sel ml2"><div class="hrfB">'+papar+'</div></div>';
+  });
+  return h + '</div>' + kadGuru(w.join(', '));
 }},
 
 blend: {nama:'Gabung bunyi (blending CVC)', fn:function(u){
@@ -1185,19 +1402,188 @@ soundbox: {nama:'Kotak bunyi (segmenting)', fn:function(u){
   var w = ambil(u.cvc, 6);
   var h = '<p class="ara2">Say the word slowly. Write one sound in each box.</p>';
   w.forEach(function(x){
-    h += '<div class="sbr"><span class="prk">'+esc(x)+'</span>'
-       + '<span class="bxs">' + x.split('').map(function(){ return '<span class="bx"></span>'; }).join('') + '</span>'
-       + '<span class="bil">'+x.length+' sounds</span></div>';
+    var g = gambarKata(u, x);
+    h += '<div class="sbr">' + (g ? '<span class="gmb">'+g+'</span>' : '<span class="gmb">&nbsp;</span>')
+       + '<span class="prk">'+esc(x)+'</span>'
+       + '<span class="bxs">' + x.split('').map(function(){ return '<span class="bx"></span>'; }).join('') + '</span></div>';
   });
   return h;
 }},
 
+circle_word: {nama:'Bulatkan perkataan yang betul', fn:function(u){
+  var w = ambil(u.kata, 6);
+  var h = '<p class="ara2">Look at the picture. Circle the correct word.</p><div class="grid3">';
+  w.forEach(function(k){
+    var lain = satu(u.kata.filter(function(x){ return x[0] !== k[0]; }));
+    h += '<div class="sel"><div class="gmbJ">'+k[1]+'</div><div class="pil tegak">'
+       + acak([k, lain]).map(function(x){ return '<span class="bulW kecil">'+esc(x[0])+'</span>'; }).join('')
+       + '</div></div>';
+  });
+  return h + '</div>';
+}},
+
+tick_spelling: {nama:'Tanda ejaan yang betul', fn:function(u){
+  var w = ambil(u.kata, 6);
+  function rosak(s){
+    var a = s.split('');
+    var i = 1 + Math.floor(Math.random()*(a.length-1));
+    a[i] = satu(HURUF.filter(function(x){ return x !== a[i]; }));
+    return a.join('');
+  }
+  var h = '<p class="ara2">Look at the picture. Tick (&#10003;) the correct spelling.</p><div class="grid2">';
+  w.forEach(function(k){
+    var pil = acak([k[0], rosak(k[0]), rosak(k[0])]);
+    h += '<div class="sel ejaSel"><span class="gmbJ">'+k[1]+'</span><div class="ejaPil">'
+       + pil.map(function(x){ return '<div class="ejaBrs"><span class="tkb"></span><span>'+esc(x)+'</span></div>'; }).join('')
+       + '</div></div>';
+  });
+  return h + '</div>' + kadGuru(w.map(function(k){ return k[0]; }).join(', '));
+}},
+
+match_pic: {nama:'Padan perkataan dengan gambar', fn:function(u){
+  var w = ambil(u.kata, 6);
+  return '<p class="ara2">Draw a line from the picture to the correct word.</p><div class="dua">'
+       + '<div class="lajur">' + w.map(function(k){ return '<div class="bulG">'+k[1]+'</div>'; }).join('') + '</div>'
+       + '<div class="lajur kanan">' + acak(w).map(function(k){ return '<div class="bulW">'+esc(k[0])+'</div>'; }).join('') + '</div></div>';
+}},
+
+odd_one_out: {nama:'Cari yang ganjil', fn:function(u){
+  var h = '<p class="ara2">Cross out (&#10007;) the picture that does not belong in the group.</p>';
+  ambil(u.kump, 3).forEach(function(g){
+    var dalam = ambil(g[1], 3).map(function(n){ return [n, gambarKata(u, n) || '⬜']; });
+    var luar = satu(u.kata.filter(function(k){ return g[1].indexOf(k[0]) < 0; }));
+    h += '<div class="ganjil"><div class="gjT">'+esc(g[0])+'</div><div class="gjB">'
+       + acak(dalam.concat([[luar[0], luar[1]]])).map(function(k){
+           return '<div class="gjK"><div class="gmbJ">'+k[1]+'</div><div class="nmK">'+esc(k[0])+'</div></div>'; }).join('')
+       + '</div></div>';
+  });
+  return h;
+}},
+
+count_write: {nama:'Kira & tulis nombor', fn:function(u){
+  var h = '<p class="ara2">Count the pictures. Write the number in the box.</p><div class="grid2">';
+  ambil(u.kata, 6).forEach(function(k){
+    var n = 1 + Math.floor(Math.random()*8);
+    var g = ''; for (var i=0;i<n;i++) g += '<span class="gmbKecil">'+k[1]+'</span>';
+    h += '<div class="sel kira"><div class="kiraG">'+g+'</div><span class="bx"></span></div>';
+  });
+  return h + '</div>';
+}},
+
+word_search: {nama:'Cari perkataan', fn:function(u){
+  var N = 9;
+  var kata = ambil(u.kata.filter(function(k){ return k[0].length <= N && !/[^a-z]/i.test(k[0]); }), 4);
+  var g = []; for (var r=0;r<N;r++){ g.push([]); for (var c=0;c<N;c++) g[r].push(''); }
+  kata.forEach(function(k){
+    var w = k[0].toLowerCase(), ok = false, cuba = 0;
+    while (!ok && cuba++ < 80){
+      var mendatar = Math.random() < 0.5;
+      var r0 = Math.floor(Math.random()*(mendatar ? N : N - w.length + 1));
+      var c0 = Math.floor(Math.random()*(mendatar ? N - w.length + 1 : N));
+      var boleh = true;
+      for (var i=0;i<w.length;i++){
+        var rr = mendatar ? r0 : r0 + i, cc = mendatar ? c0 + i : c0;
+        if (g[rr][cc] && g[rr][cc] !== w[i]) { boleh = false; break; }
+      }
+      if (boleh){
+        for (var j=0;j<w.length;j++){
+          var r2 = mendatar ? r0 : r0 + j, c2 = mendatar ? c0 + j : c0;
+          g[r2][c2] = w[j];
+        }
+        ok = true;
+      }
+    }
+  });
+  for (var a=0;a<N;a++) for (var b=0;b<N;b++) if (!g[a][b]) g[a][b] = satu(HURUF);
+
+  // Pastikan setiap perkataan dalam senarai petunjuk benar-benar ada dalam grid.
+  // Jika ada yang gagal diletak, buang daripada senarai supaya murid tidak
+  // mencari perkataan yang tiada.
+  var teksBaris = g.map(function(r){ return r.join(''); });
+  var teksLajur = [];
+  for (var c2=0;c2<N;c2++){ var t2=''; for (var r2=0;r2<N;r2++) t2 += g[r2][c2]; teksLajur.push(t2); }
+  var semuaTeks = teksBaris.concat(teksLajur).join('|');
+  kata = kata.filter(function(k){ return semuaTeks.indexOf(k[0].toLowerCase()) > -1; });
+
+  var h = '<p class="ara2">Find and circle these words. Look across &rarr; and down &darr;.</p>'
+    + '<div class="bank">' + kata.map(function(k){ return '<span class="bkata">'+k[1]+' '+esc(k[0])+'</span>'; }).join('') + '</div>'
+    + '<table class="cari">' + g.map(function(baris){
+        return '<tr>' + baris.map(function(x){ return '<td>'+x+'</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  return h;
+}},
+
+flashcards: {nama:'Kad imbas (gunting)', fn:function(u){
+  var w = ambil(u.kata, 6);
+  return '<p class="ara2">Cut along the lines. Use the cards to practise with a friend.</p>'
+       + '<div class="kadG tiga">' + w.map(function(k){
+           return '<div class="kadF"><div class="kfG">'+k[1]+'</div><div class="kfT">'+esc(k[0])+'</div></div>'; }).join('')
+       + '</div>';
+}},
+
+word_sort: {nama:'Kelaskan perkataan', fn:function(u){
+  var dua = ambil(u.kump, 2), a = dua[0], b = dua[1];
+  var semua = acak(a[1].concat(b[1]));
+  return '<p class="ara2">Read the words. Write each word in the correct box.</p>'
+    + '<div class="bank">' + semua.map(function(x){ return '<span class="bkata">'+esc(x)+'</span>'; }).join('') + '</div>'
+    + '<div class="duaKotak">'
+    + '<div class="kk"><div class="kkT">'+esc(a[0])+'</div>'+garis(4,'margin:9px 6px')+'</div>'
+    + '<div class="kk"><div class="kkT">'+esc(b[0])+'</div>'+garis(4,'margin:9px 6px')+'</div></div>'
+    + '<p class="ara2">Write two more words you know for each group.</p>'
+    + '<div class="duaKotak">'
+    + '<div class="kk"><div class="kkT">'+esc(a[0])+'</div>'+garis(2,'margin:9px 6px')+'</div>'
+    + '<div class="kk"><div class="kkT">'+esc(b[0])+'</div>'+garis(2,'margin:9px 6px')+'</div></div>';
+}},
+
+poster: {nama:'Baca poster & jawab', fn:function(u){
+  var p = satu(POSTER_SET);
+  return '<p class="ara2">Read the poster. Then answer the questions.</p>'
+    + '<div class="poster"><div class="pT">'+esc(p.t)+'</div><div class="pE">'+p.e+'</div>'
+    + '<table class="pTab">' + p.b.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('') + '</table></div>'
+    + '<ol class="soal">' + p.s.map(function(q){ return '<li>'+esc(q)+garis(1)+'</li>'; }).join('') + '</ol>';
+}},
+
+invitation: {nama:'Baca kad jemputan', fn:function(u){
+  var k = satu(JEMPUTAN_SET);
+  return '<p class="ara2">Read the invitation card. Then fill in the table.</p>'
+    + '<div class="kadJ"><div class="kjT">'+esc(k.t)+'</div><div class="kjE">'+k.e+'</div>'
+    + '<p class="kjB">Come to my '+esc(k.a)+'.<br>Day: <b>'+esc(k.d)+'</b><br>Time: <b>'+esc(k.m)+'</b><br>Place: <b>'+esc(k.p)+'</b></p>'
+    + '<div class="kjS">From: '+esc(k.n)+'</div></div>'
+    + '<table class="jad"><tr><td class="jk">What is the event?</td><td></td></tr>'
+    + '<tr><td class="jk">What day?</td><td></td></tr><tr><td class="jk">What time?</td><td></td></tr>'
+    + '<tr><td class="jk">Where?</td><td></td></tr><tr><td class="jk">Who invited you?</td><td></td></tr></table>';
+}},
+
+info_read: {nama:'Baca maklumat bergambar', fn:function(u){
+  var w = ambil(u.kata, 3);
+  var pola = [
+    function(k){ return 'This is a ' + k[0] + '. I can see a ' + k[0] + ' at school.'; },
+    function(k){ return 'Look at the ' + k[0] + '. The ' + k[0] + ' is here.'; },
+    function(k){ return 'I like the ' + k[0] + '. Do you like the ' + k[0] + ' too?'; }
+  ];
+  return '<p class="ara2">Read with your teacher. Then answer the questions.</p>'
+    + '<div class="teks">' + w.map(function(k,i){
+        return '<div class="tbaris"><span class="gmbJ">'+k[1]+'</span><span class="tays">'+esc(pola[i % 3](k))+'</span></div>'; }).join('')
+    + '</div>'
+    + '<ol class="soal"><li>Write the name of the first picture.'+garis(1)+'</li>'
+    + '<li>Which one do you like best?'+garis(1)+'</li>'
+    + '<li>Draw your favourite one.</li></ol><div class="lukis"></div>';
+}},
+
+read_draw: {nama:'Baca & lukis', fn:function(u){
+  var ay = ambil(u.ayat, 3);
+  var h = '<p class="ara2">Read each sentence. Draw what it says in the box.</p>';
+  ay.forEach(function(a){
+    h += '<div class="bacaLukis"><div class="blT">'+esc(a)+'</div><div class="lukis"></div></div>';
+  });
+  return h;
+}},
+
+/* ============ MENDENGAR ============ */
 listen_letter: {nama:'Dengar & bulatkan huruf', fn:function(u){
   var baris = [], kunci = [];
   for (var i = 0; i < 8; i++){
     var betul = u.fonik[i % u.fonik.length];
-    var lain = acak(['b','m','s','t','p','d','k','f','n','r','g','l'].filter(function(x){ return x !== betul; })).slice(0,2);
-    baris.push(acak([betul].concat(lain)));
+    baris.push(acak([betul].concat(ambil(HURUF.filter(function(x){ return x !== betul; }), 2))));
     kunci.push(betul);
   }
   var h = '<p class="ara2">Listen to your teacher. Circle the letter you hear.</p><div class="grid2">';
@@ -1212,11 +1598,10 @@ listen_word: {nama:'Dengar & bulatkan perkataan', fn:function(u){
   var w = ambil(u.kata, 8), kunci = [];
   var h = '<p class="ara2">Listen to your teacher. Circle the word you hear.</p><div class="grid2">';
   w.forEach(function(k,i){
-    var lain = acak(u.kata.filter(function(x){ return x[0] !== k[0]; }))[0];
-    var pas = acak([k, lain]);
+    var lain = satu(u.kata.filter(function(x){ return x[0] !== k[0]; }));
     kunci.push((i+1)+'. '+k[0]);
     h += '<div class="sel"><span class="no">'+(i+1)+'.</span>'
-       + pas.map(function(x){ return '<span class="kotakK"><span class="gmb">'+x[1]+'</span> '+esc(x[0])+'</span>'; }).join('')
+       + acak([k, lain]).map(function(x){ return '<span class="kotakK"><span class="gmb">'+x[1]+'</span> '+esc(x[0])+'</span>'; }).join('')
        + '</div>';
   });
   return h + '</div>' + kadGuru(kunci.join('   '));
@@ -1224,13 +1609,11 @@ listen_word: {nama:'Dengar & bulatkan perkataan', fn:function(u){
 
 bingo: {nama:'Kad Bingo (dengar)', fn:function(u){
   var w = ambil(u.kata, 9);
-  var h = '<p class="ara2">Listen to your teacher. Cross the word when you hear it. Three in a row is BINGO!</p>'
-        + '<table class="bingo">';
+  var h = '<p class="ara2">Listen to your teacher. Cross the word when you hear it. Three in a row is BINGO!</p><table class="bingo">';
   for (var r = 0; r < 3; r++){
     h += '<tr>';
     for (var c = 0; c < 3; c++){
-      var k = w[r*3+c];
-      h += '<td><div class="bgmb">'+k[1]+'</div><div class="bnm">'+esc(k[0])+'</div></td>';
+      h += '<td><div class="bgmb">'+w[r*3+c][1]+'</div><div class="bnm">'+esc(w[r*3+c][0])+'</div></td>';
     }
     h += '</tr>';
   }
@@ -1238,139 +1621,32 @@ bingo: {nama:'Kad Bingo (dengar)', fn:function(u){
 }},
 
 listen_tick: {nama:'Dengar arahan & tanda', fn:function(u){
-  var arahan = ['Stand up.','Sit down.','Open your book.','Close your book.','Put up your hand.','Look at the board.'];
+  var a = ambil(ARAHAN_SET, 6);
   var h = '<p class="ara2">Listen to your teacher. Tick (&#10003;) the instruction you hear.</p>';
-  acak(arahan).forEach(function(a,i){
-    h += '<div class="tkr"><span class="tkb"></span><span class="no">'+(i+1)+'.</span><span class="tks">'+esc(a)+'</span></div>';
+  a.forEach(function(x,i){
+    h += '<div class="tkr"><span class="tkb"></span><span class="no">'+(i+1)+'.</span>'
+       + '<span class="gmb">'+x[1]+'</span><span class="tks">'+esc(x[0])+'</span></div>';
   });
-  h += '<p class="ara2" style="margin-top:10px">Now draw yourself doing one of the actions.</p><div class="lukis"></div>';
-  return h;
+  return h + '<p class="ara2">Draw yourself doing one of the actions.</p><div class="lukis"></div>';
 }},
 
 listen_yesno: {nama:'Dengar & jawab Yes / No', fn:function(u){
   var h = '<p class="ara2">Listen to your teacher. Circle <b>Yes</b> or <b>No</b>.</p>';
   ambil(u.kata, 6).forEach(function(k,i){
-    h += '<div class="ynr"><span class="no">'+(i+1)+'.</span><span class="gmb">'+k[1]+'</span>'
+    h += '<div class="ynr"><span class="no">'+(i+1)+'.</span><span class="gmbJ">'+k[1]+'</span>'
        + '<span class="ynq">Is it a '+esc(k[0])+'?</span>'
        + '<span class="bulP">Yes</span><span class="bulP">No</span></div>';
   });
   return h + kadGuru('Tunjuk gambar dan tanya soalan. Ulang dua kali jika perlu.');
 }},
 
-match_pic: {nama:'Padan perkataan dengan gambar', fn:function(u){
-  var w = ambil(u.kata, 6);
-  var kanan = acak(w);
-  var h = '<p class="ara2">Draw a line from the picture to the correct word.</p><div class="dua">'
-        + '<div class="lajur">' + w.map(function(k){ return '<div class="bulG">'+k[1]+'</div>'; }).join('') + '</div>'
-        + '<div class="lajur kanan">' + kanan.map(function(k){ return '<div class="bulW">'+esc(k[0])+'</div>'; }).join('') + '</div>'
-        + '</div>';
-  return h;
-}},
-
-word_sort: {nama:'Kelaskan perkataan', fn:function(u){
-  var a = u.kump[0], b = u.kump[1];
-  var semua = acak(a[1].concat(b[1]));
-  var h = '<p class="ara2">Read the words. Write each word in the correct box.</p>'
-        + '<div class="bank">' + semua.map(function(x){ return '<span class="bkata">'+esc(x)+'</span>'; }).join('') + '</div>'
-        + '<div class="duaKotak">'
-        + '<div class="kk"><div class="kkT">'+esc(a[0])+'</div>'+garis(4,'margin:9px 6px')+'</div>'
-        + '<div class="kk"><div class="kkT">'+esc(b[0])+'</div>'+garis(4,'margin:9px 6px')+'</div>'
-        + '</div>'
-        + '<p class="ara2">Write two more words you know for each group.</p>'
-        + '<div class="duaKotak">'
-        + '<div class="kk"><div class="kkT">'+esc(a[0])+'</div>'+garis(2,'margin:9px 6px')+'</div>'
-        + '<div class="kk"><div class="kkT">'+esc(b[0])+'</div>'+garis(2,'margin:9px 6px')+'</div>'
-        + '</div>';
-  return h;
-}},
-
-poster: {nama:'Baca poster & jawab', fn:function(u){
-  var h = '<p class="ara2">Read the poster. Then answer the questions.</p>'
-    + '<div class="poster"><div class="pT">SCHOOL FUN DAY</div>'
-    + '<div class="pE">&#127881;</div>'
-    + '<table class="pTab">'
-    + '<tr><td>Place</td><td>School Hall</td></tr>'
-    + '<tr><td>Day</td><td>Saturday</td></tr>'
-    + '<tr><td>Time</td><td>8.00 a.m. &ndash; 11.00 a.m.</td></tr>'
-    + '<tr><td>Ticket</td><td>RM 2</td></tr></table></div>'
-    + '<ol class="soal">'
-    + '<li>Where is the Fun Day?' + garis(1) + '</li>'
-    + '<li>What day is it?' + garis(1) + '</li>'
-    + '<li>How much is a ticket?' + garis(1) + '</li>'
-    + '</ol>';
-  return h;
-}},
-
-info_read: {nama:'Baca maklumat bergambar', fn:function(u){
-  var w = ambil(u.kata, 3);
-  var h = '<p class="ara2">Read with your teacher. Then answer the questions.</p>'
-    + '<div class="teks">'
-    + w.map(function(k,i){ return '<div class="tbaris"><span class="gmbB">'+k[1]+'</span><span class="tays">This is a '+esc(k[0])+'. I can see a '+esc(k[0])+' at school.</span></div>'; }).join('')
-    + '</div>'
-    + '<ol class="soal">'
-    + '<li>Write the name of the first picture.' + garis(1) + '</li>'
-    + '<li>Which one do you like best?' + garis(1) + '</li>'
-    + '<li>Draw your favourite one.</li></ol><div class="lukis"></div>';
-  return h;
-}},
-
-invitation: {nama:'Baca kad jemputan', fn:function(u){
-  var h = '<p class="ara2">Read the invitation card. Then fill in the table.</p>'
-    + '<div class="kadJ"><div class="kjT">You are invited!</div>'
-    + '<div class="kjE">&#127874;</div>'
-    + '<p class="kjB">Come to my birthday party.<br>Day: <b>Sunday</b><br>Time: <b>3.00 p.m.</b><br>Place: <b>My house, No. 12, Jalan Melur</b></p>'
-    + '<div class="kjS">From: Aina</div></div>'
-    + '<table class="jad"><tr><td class="jk">What is the event?</td><td></td></tr>'
-    + '<tr><td class="jk">What day?</td><td></td></tr>'
-    + '<tr><td class="jk">What time?</td><td></td></tr>'
-    + '<tr><td class="jk">Where?</td><td></td></tr>'
-    + '<tr><td class="jk">Who invited you?</td><td></td></tr></table>';
-  return h;
-}},
-
-spell_grid: {nama:'Latihan ejaan (Look Say Cover Write Check)', fn:function(u){
-  var w = u.lazim.slice(0,6);
-  var h = '<p class="ara2">Look at the word. Say it. Cover it. Write it. Then check.</p>'
-    + '<table class="ejaan"><tr><th>Word</th><th>Write 1</th><th>Write 2</th><th>Check &#10003;</th></tr>'
-    + w.map(function(x){ return '<tr><td class="ew">'+esc(x)+'</td><td></td><td></td><td></td></tr>'; }).join('')
-    + '</table>'
-    + '<p class="ara2" style="margin-top:9px">Teacher reads. Write the words you hear.</p>'
-    + '<div class="gr4 wkata">' + [1,2,3,4].map(function(n){ return '<span class="kotakK"><b>'+n+'.</b></span>'; }).join('') + '</div>';
-  return h;
-}},
-
-capital_fix: {nama:'Betulkan huruf besar', fn:function(u){
-  var ay = ['my name is ahmad.','i live in pahang.','siti goes to school.','we play in kuantan.','my friend is lina.','i study at sk jengka.'];
-  var h = '<p class="ara2">Rewrite each sentence. Use a capital letter for names and places.</p><ol class="soal">';
-  ay.forEach(function(x){ h += '<li><span class="sal">'+esc(x)+'</span>'+garis(1)+'</li>'; });
-  return h + '</ol>';
-}},
-
-sentence_build: {nama:'Bina ayat', fn:function(u){
-  var h = '<p class="ara2">Put the words in order. Write the sentence.</p><ol class="soal">';
-  u.ayat.forEach(function(a){
-    var kata = acak(a.replace('.','').split(' '));
-    h += '<li><div class="bank kecil">' + kata.map(function(x){ return '<span class="bkata">'+esc(x)+'</span>'; }).join('') + '</div>' + garis(1) + '</li>';
-  });
-  h += '</ol><p class="ara2">Now write one sentence of your own.</p>' + garis(2);
-  return h;
-}},
-
-about_me: {nama:'Profil All About Me', fn:function(u){
-  var h = '<p class="ara2">Fill in the form. Then read it to a friend.</p>'
-    + '<div class="profil">'
-    + '<div class="pb"><span class="pl">My name is</span>' + garis(1) + '</div>'
-    + '<div class="pb"><span class="pl">I am</span><span class="kkecil"></span><span class="pl">years old.</span></div>'
-    + '<div class="pb"><span class="pl">My class is</span>' + garis(1) + '</div>'
-    + '<div class="pb"><span class="pl">I like</span>' + garis(1) + '</div>'
-    + '<div class="pb"><span class="pl">I can</span>' + garis(1) + '</div>'
-    + '</div>'
-    + '<p class="ara2" style="margin-top:8px">Draw a picture of yourself.</p><div class="lukis besar"></div>';
-  return h;
-}},
-
+/* ============ BERTUTUR ============ */
 speak_cue: {nama:'Kad bantuan bertutur', fn:function(u){
-  var baris = ['Hello! My name is ______.','I am ______ years old.','I am in Year 1 ______.','I like ______.','I can ______.','Thank you. Goodbye!'];
+  var tengah = ambil(['I like ______.','I can ______.','I have got ______.',
+                      'My favourite colour is ______.','I go to school by ______.',
+                      'This is my ______.','I am in Year 1 ______.'], 4);
+  var baris = ['Hello! My name is ______.','I am ______ years old.']
+                .concat(tengah).concat(['Thank you. Goodbye!']);
   var h = '<p class="ara2">Practise with a friend. Say each sentence aloud. Colour the star when you can say it.</p>';
   baris.forEach(function(x){
     h += '<div class="cue"><span class="bintang">&#9734;</span><span class="cueT">'+esc(x)+'</span></div>';
@@ -1379,26 +1655,49 @@ speak_cue: {nama:'Kad bantuan bertutur', fn:function(u){
 }},
 
 situation: {nama:'Kad situasi (bertutur)', fn:function(u){
-  var kad = [['You meet your teacher in the morning.','&#127774;'],['Your friend gives you a pencil.','&#9999;&#65039;'],
-             ['You step on your friend’s foot.','&#128542;'],['You go home after school.','&#128682;'],
-             ['You do not understand the teacher.','&#129300;'],['You meet a new friend.','&#128075;']];
   var h = '<p class="ara2">Read the situation. Write what you say in the bubble. Then say it aloud.</p><div class="kadG">';
-  kad.forEach(function(k){
+  ambil(SITUASI_SET, 6).forEach(function(k){
     h += '<div class="kadS"><div class="ksE">'+k[1]+'</div><div class="ksT">'+esc(k[0])+'</div><div class="gelembung"></div></div>';
   });
   return h + '</div>';
 }},
 
 find_someone: {nama:'Find Someone Who', fn:function(u){
-  var s = ['likes rice','has a pet','can swim','goes to school by bus','likes the colour blue','has a brother','likes to sing'];
-  var h = '<p class="ara2">Ask your friends. Write their name in the box.</p>'
+  return '<p class="ara2">Ask your friends. Write their name in the box.</p>'
     + '<table class="jad"><tr><th>Find someone who &hellip;</th><th>Name</th></tr>'
-    + s.map(function(x){ return '<tr><td>'+esc(x)+'</td><td></td></tr>'; }).join('')
+    + ambil(CARI_SET, 7).map(function(x){ return '<tr><td>'+esc(x)+'</td><td></td></tr>'; }).join('')
     + '</table>'
-    + '<p class="ara2" style="margin-top:9px">Useful words: <b>Do you &hellip;?  Can you &hellip;?  Yes, I do.  No, I don’t.</b></p>'
+    + '<p class="ara2">Useful words: <b>Do you &hellip;?  Can you &hellip;?  Yes, I do.  No, I don’t.</b></p>'
     + '<p class="ara2">Write about one friend.</p>' + garis(2);
-  return h;
 }}
+};
+
+/* SP -> senarai worksheet yang sesuai */
+var WS_PETA = {
+ '1.1.1':['listen_letter','trace_letter','colour_sound'],
+ '1.2.1':['listen_word','bingo','count_write','flashcards'],
+ '1.2.2':['listen_tick','read_draw'],
+ '1.2.3':['listen_yesno','read_draw','listen_word'],
+ '1.3.1':['match_pic','listen_word','odd_one_out','flashcards'],
+ '2.1.1':['speak_cue','about_me','flashcards'],
+ '2.2.1':['situation','speak_cue'],
+ '2.2.2':['find_someone','situation'],
+ '2.4.1':['situation','speak_cue'],
+ '3.1.1':['match_case','trace_letter','word_search'],
+ '3.1.2':['circle_sound','colour_sound','missing_letter'],
+ '3.1.3':['blend','circle_word','tick_spelling'],
+ '3.1.4':['soundbox','missing_letter'],
+ '3.2.1':['poster'],
+ '3.2.2':['info_read','read_draw'],
+ '3.2.3':['invitation'],
+ '3.3.1':['match_pic','circle_word','label_picture'],
+ '3.3.2':['word_sort','odd_one_out','word_search','flashcards'],
+ '4.1.1':['trace_pattern'],
+ '4.1.2':['trace_letter','copy_words','label_picture'],
+ '4.2.1':['capital_fix'],
+ '4.2.2':['spell_grid','missing_letter','tick_spelling','word_search'],
+ '4.2.3':['sentence_build','label_picture','read_draw'],
+ '4.3.3':['about_me','copy_words','label_picture']
 };
 
 /* Tahap Penguasaan (TP) yang disasarkan oleh setiap worksheet.
@@ -1413,10 +1712,17 @@ var WS_TP = {
  '4.1.1':1,'4.1.2':1,'4.2.1':2,'4.2.2':2,'4.2.3':3,'4.3.3':3
 };
 var WS_TP_KHAS = {
- '4.3.3|copy_words':1,
- '2.1.1|speak_cue':1,
+ '4.3.3|copy_words':1, '4.3.3|label_picture':2,
+ '2.1.1|speak_cue':1,  '2.1.1|flashcards':1,
  '2.4.1|speak_cue':1,
- '1.2.1|bingo':1
+ '1.2.1|bingo':1,      '1.2.1|count_write':1, '1.2.1|flashcards':1,
+ '1.2.3|read_draw':2,  '1.2.3|listen_word':1,
+ '1.3.1|flashcards':1, '1.3.1|odd_one_out':2,
+ '3.1.1|word_search':1,
+ '3.1.3|tick_spelling':2, '3.1.3|circle_word':2,
+ '3.3.2|flashcards':1,
+ '4.1.2|label_picture':1,
+ '4.2.3|label_picture':2, '4.2.3|read_draw':2
 };
 function wsTp(kod, jenis){
   return WS_TP_KHAS[kod + '|' + jenis] || WS_TP[kod] || 1;
@@ -1434,33 +1740,7 @@ function kotakPbd(S, jenis){
   return h + '</div>';
 }
 
-/* SP -> senarai worksheet yang sesuai */
-var WS_PETA = {
- '1.1.1':['listen_letter','trace_letter'],
- '1.2.1':['listen_word','bingo'],
- '1.2.2':['listen_tick'],
- '1.2.3':['listen_yesno'],
- '1.3.1':['match_pic','listen_word'],
- '2.1.1':['speak_cue','about_me'],
- '2.2.1':['situation'],
- '2.2.2':['find_someone'],
- '2.4.1':['situation','speak_cue'],
- '3.1.1':['match_case','trace_letter'],
- '3.1.2':['circle_sound'],
- '3.1.3':['blend'],
- '3.1.4':['soundbox'],
- '3.2.1':['poster'],
- '3.2.2':['info_read'],
- '3.2.3':['invitation'],
- '3.3.1':['match_pic'],
- '3.3.2':['word_sort'],
- '4.1.1':['trace_pattern'],
- '4.1.2':['trace_letter','copy_words'],
- '4.2.1':['capital_fix'],
- '4.2.2':['spell_grid'],
- '4.2.3':['sentence_build'],
- '4.3.3':['about_me','copy_words']
-};
+
 
 /* ===== 7c. SKRIN WORKSHEET ===== */
 var wsTajuk = '', wsKod = '', skalaWs = 1;
@@ -1539,7 +1819,12 @@ var WS_TAJUK_EN = {
   poster:'Read the Poster', info_read:'Read and Answer', invitation:'Read the Invitation',
   spell_grid:'Spelling Practice', capital_fix:'Capital Letters', sentence_build:'Build a Sentence',
   about_me:'All About Me', speak_cue:'Let Us Talk', situation:'What Do You Say?',
-  find_someone:'Find Someone Who'
+  find_someone:'Find Someone Who',
+  missing_letter:'Find the Missing Letter', odd_one_out:'Which One Does Not Belong?',
+  count_write:'Count and Write', tick_spelling:'Tick the Correct Spelling',
+  read_draw:'Read and Draw', colour_sound:'Colour the Sound',
+  word_search:'Word Search', flashcards:'My Word Cards',
+  circle_word:'Circle the Correct Word', label_picture:'Name the Picture'
 };
 function enTajuk(j){ return WS_TAJUK_EN[j] || 'Worksheet'; }
 
