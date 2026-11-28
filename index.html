@@ -49,9 +49,9 @@ button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16p
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 nav{
   position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:50
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:50
 }
-nav button{background:none;color:var(--muted);font-size:.68rem;font-weight:600;padding:9px 2px 8px;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button{background:none;color:var(--muted);font-size:.62rem;font-weight:600;padding:9px 2px 8px;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button span.i{font-size:1.25rem;line-height:1}
 nav button.on{color:var(--teal)}
 nav button.on span.i{transform:translateY(-1px)}
@@ -99,6 +99,119 @@ nav button.on span.i{transform:translateY(-1px)}
 #cetakIsi .akt{white-space:pre-wrap;line-height:1.22;font-size:11px}
 #cetakIsi .sain{margin-top:8px;display:flex;justify-content:space-between;font-size:10.5px}
 #cetakIsi .sain div{width:46%;border-top:1px dotted #555;padding-top:3px}
+
+/* ---- Fasa 2: Worksheet ---- */
+#wsWrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;overflow:hidden;box-shadow:var(--sh);margin-top:12px}
+#wsIsi{width:718px;min-height:1040px;display:flex;flex-direction:column;transform-origin:top left;background:#fff;color:#000;font-size:15px;line-height:1.4}
+#wsIsi .wbody{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+#wsIsi .wbody>.ara2{margin-top:0}
+#wsIsi .wh{display:flex;align-items:center;gap:10px;border-bottom:2px solid #000;padding-bottom:5px}
+#wsIsi .wh img{height:44px;max-width:60px;object-fit:contain}
+#wsIsi .wht{flex:1;text-align:center}
+#wsIsi .whs{font-size:12px;font-weight:700;text-transform:uppercase}
+#wsIsi .whj{font-size:19px;font-weight:700;margin-top:1px}
+#wsIsi .whk{font-size:10px;color:#444}
+#wsIsi .nama{display:flex;gap:12px;font-size:14px;margin:10px 0 12px}
+#wsIsi .nama span{flex:1;border-bottom:1.5px dotted #333;padding-bottom:2px}
+#wsIsi .ara2{font-size:15px;font-weight:700;margin:12px 0 9px}
+#wsIsi .gr{border-bottom:1.5px solid #888;height:34px;margin:5px 0}
+#wsIsi .brs{margin:5px 0;border:1px solid #d6dde3;border-radius:5px;padding:6px}
+#wsIsi .lrs{display:flex;align-items:center;gap:12px;border:1px solid #c9d3da;border-radius:7px;margin:10px 0;padding:9px 10px}
+#wsIsi .lbesar{font-size:54px;font-weight:700;width:66px;text-align:center}
+#wsIsi .lgaris{flex:1}
+#wsIsi .gr4{display:flex;gap:9px;align-items:flex-end;border-bottom:1.5px solid #888;padding-bottom:3px}
+#wsIsi .sr{font-size:46px;color:#bfc9d1;font-weight:700;line-height:1}
+#wsIsi .sr.bsr{font-size:34px}
+#wsIsi .kosong{flex:1;min-width:56px;border-left:1px dotted #ccc;height:46px}
+#wsIsi .wkata{border:0;gap:10px}
+#wsIsi .kotakK{flex:1;border:1.5px solid #8a949c;border-radius:6px;height:50px;display:flex;align-items:center;padding:0 10px;font-size:16px;gap:7px}
+#wsIsi .slr{display:flex;align-items:center;gap:12px;margin:12px 0;border-bottom:1.5px solid #888;padding-bottom:5px}
+#wsIsi .gmb{font-size:30px}
+#wsIsi .gmbB{font-size:42px}
+#wsIsi .grl{flex:1}
+#wsIsi .dua{display:flex;justify-content:space-between;gap:70px;padding:4px 18px}
+#wsIsi .lajur{flex:1;display:flex;flex-direction:column;gap:11px}
+#wsIsi .bul{border:1.5px solid #566;border-radius:20px;padding:9px 0;text-align:center;font-size:25px;font-weight:700}
+#wsIsi .bulG{border:1.5px solid #566;border-radius:10px;padding:4px 0;text-align:center;font-size:38px}
+#wsIsi .bulW{border:1.5px solid #566;border-radius:20px;padding:13px 0;text-align:center;font-size:19px;font-weight:600}
+#wsIsi .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+#wsIsi .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+#wsIsi .sel{border:1.5px solid #9aa6b2;border-radius:8px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+#wsIsi .grid2 .sel{flex-direction:row;justify-content:flex-start;text-align:left;gap:7px}
+#wsIsi .nm{font-size:16px;font-weight:600}
+#wsIsi .pil{display:flex;gap:7px}
+#wsIsi .bulP{border:1.5px solid #566;border-radius:50px;min-width:38px;padding:6px 13px;text-align:center;font-size:19px;font-weight:700}
+#wsIsi .bulP.besar{font-size:26px;min-width:48px}
+#wsIsi .no{font-weight:700;font-size:16px;min-width:20px}
+#wsIsi .blr{display:flex;align-items:center;gap:9px;margin:12px 0}
+#wsIsi .bny{border:1.5px solid #566;border-radius:6px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
+#wsIsi .pnh{font-size:19px;margin:0 3px}
+#wsIsi .kotakJwb{flex:1;border:1.5px solid #566;border-radius:6px;height:52px}
+#wsIsi .sbr{display:flex;align-items:center;gap:14px;margin:14px 0}
+#wsIsi .prk{font-size:27px;font-weight:700;width:95px}
+#wsIsi .bxs{display:flex;gap:5px}
+#wsIsi .bx{border:1.5px solid #566;width:52px;height:52px;border-radius:5px}
+#wsIsi .bil{font-size:13px;color:#555}
+#wsIsi .tkr{display:flex;align-items:center;gap:12px;margin:11px 0;border-bottom:1px dotted #bbb;padding-bottom:9px}
+#wsIsi .tkb{border:1.5px solid #566;width:28px;height:28px;border-radius:4px;flex:0 0 auto}
+#wsIsi .tks{font-size:19px}
+#wsIsi .ynr{display:flex;align-items:center;gap:10px;margin:13px 0}
+#wsIsi .ynq{flex:1;font-size:18px}
+#wsIsi .bank{display:flex;flex-wrap:wrap;gap:6px;border:1.5px dashed #8a949c;border-radius:8px;padding:7px;margin:6px 0}
+#wsIsi .bank.kecil{border-style:solid;padding:5px;margin:3px 0}
+#wsIsi .bkata{border:1px solid #889;border-radius:5px;padding:5px 11px;font-size:16px;background:#f3f6f8}
+#wsIsi .duaKotak{display:flex;gap:11px;margin-top:7px}
+#wsIsi .kk{flex:1;border:1.5px solid #566;border-radius:8px;padding:5px}
+#wsIsi .kkT{text-align:center;font-weight:700;font-size:16px;border-bottom:1.5px solid #566;padding-bottom:5px}
+#wsIsi .poster{border:2.5px solid #0f766e;border-radius:10px;padding:8px;text-align:center;margin:6px auto;width:72%}
+#wsIsi .pT{font-size:24px;font-weight:700;letter-spacing:.5px}
+#wsIsi .pE{font-size:40px;line-height:1.1}
+#wsIsi .pTab{width:100%;border-collapse:collapse;margin-top:3px}
+#wsIsi .pTab td{border:1px solid #9aa6b2;padding:6px 9px;font-size:16px;text-align:left}
+#wsIsi .pTab td:first-child{font-weight:700;width:38%;background:#eef4f3}
+#wsIsi .soal{margin:7px 0 0;padding-left:20px}
+#wsIsi .soal li{margin-bottom:9px;font-size:17px}
+#wsIsi .sal{display:block;font-size:17px;color:#444}
+#wsIsi .teks{border:1.5px solid #c9d3da;border-radius:8px;padding:7px}
+#wsIsi .tbaris{display:flex;align-items:center;gap:13px;margin:11px 0;font-size:17px}
+#wsIsi .kadJ{border:2.5px dashed #b45309;border-radius:10px;padding:8px;text-align:center;width:70%;margin:6px auto}
+#wsIsi .kjT{font-size:21px;font-weight:700;color:#b45309}
+#wsIsi .kjE{font-size:38px;line-height:1.1}
+#wsIsi .kjB{font-size:16px;margin:5px 0}
+#wsIsi .kjS{font-size:15px;font-style:italic;text-align:right}
+#wsIsi .jad{width:100%;border-collapse:collapse;margin-top:6px}
+#wsIsi .jad td,#wsIsi .jad th{border:1.5px solid #566;padding:9px 10px;font-size:16px;height:38px;text-align:left}
+#wsIsi .jad th{background:#eef2f5}
+#wsIsi .jad .jk{width:45%;font-weight:600;background:#f6f8fa}
+#wsIsi .ejaan{width:100%;border-collapse:collapse}
+#wsIsi .ejaan td,#wsIsi .ejaan th{border:1.5px solid #566;padding:7px;font-size:16px;height:46px}
+#wsIsi .ejaan th{background:#eef2f5;font-size:14px}
+#wsIsi .ejaan .ew{font-weight:700;font-size:21px;text-align:center;width:22%;background:#f6f8fa}
+#wsIsi .lukis{border:1.5px solid #8a949c;border-radius:8px;height:160px;margin-top:7px}
+#wsIsi .lukis.besar{height:250px}
+#wsIsi .profil{border:1.5px solid #566;border-radius:8px;padding:8px}
+#wsIsi .pb{display:flex;align-items:flex-end;gap:10px;margin:9px 0}
+#wsIsi .pl{font-size:19px;font-weight:600;white-space:nowrap}
+#wsIsi .pb .gr{flex:1}
+#wsIsi .kkecil{border:1.5px solid #566;width:58px;height:36px;border-radius:5px}
+#wsIsi .cue{display:flex;align-items:center;gap:13px;border:1.5px solid #9aa6b2;border-radius:8px;padding:14px 12px;margin:11px 0}
+#wsIsi .bintang{font-size:34px;color:#b45309}
+#wsIsi .cueT{font-size:21px}
+#wsIsi .kadG{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+#wsIsi .kadS{border:1.5px dashed #566;border-radius:8px;padding:6px;text-align:center}
+#wsIsi .ksE{font-size:30px;line-height:1.1}
+#wsIsi .ksT{font-size:15px;min-height:38px}
+#wsIsi .gelembung{border:1.5px solid #566;border-radius:14px;height:56px;margin-top:5px}
+#wsIsi .bingo{width:100%;border-collapse:collapse;margin-top:5px}
+#wsIsi .bingo td{border:2px solid #566;text-align:center;padding:22px 4px;width:33%}
+#wsIsi .bgmb{font-size:48px;line-height:1.1}
+#wsIsi .bnm{font-size:19px;font-weight:700}
+#wsIsi .guru{margin-top:12px;border:1px dashed #8a949c;border-radius:7px;padding:7px 10px;font-size:12px;color:#444;background:#fafbfc}
+#wsIsi .wfoot{margin-top:auto;padding-top:5px;border-top:1px solid #aaa;font-size:10px;color:#555;display:flex;justify-content:space-between}
+@media print{
+  #wsWrap{border:0;box-shadow:none;padding:0;overflow:visible;margin:0}
+  #wsIsi{width:718px}
+}
 @media print{
   html,body{background:#fff;padding:0;margin:0}
   header,nav,.noprint{display:none!important}
@@ -195,6 +308,30 @@ nav button.on span.i{transform:translateY(-1px)}
     </div>
   </section>
 
+  <!-- ============ SKRIN: WORKSHEET ============ -->
+  <section id="s-ws" class="hide">
+    <div class="card noprint">
+      <h2>Jana Worksheet</h2>
+      <div class="row">
+        <div><label for="wMinggu">Minggu</label><select id="wMinggu"></select></div>
+        <div><label for="wFokus">Kemahiran</label><select id="wFokus">
+          <option value="Listening">Listening</option><option value="Speaking">Speaking</option>
+          <option value="Reading">Reading</option><option value="Writing">Writing</option>
+        </select></div>
+      </div>
+      <div id="wSp" class="muted" style="margin:10px 0 0"></div>
+      <label for="wJenis">Jenis worksheet</label>
+      <select id="wJenis"></select>
+      <button class="btn" id="btnJanaWs" style="margin-top:14px">Jana Worksheet</button>
+      <div class="btns" id="wsBtn" style="display:none">
+        <button class="btn2" id="btnWsBaru" type="button">Tukar soalan</button>
+        <button class="btn2" id="btnWsCetak" type="button">Cetak / PDF</button>
+      </div>
+      <p class="muted" style="margin-top:10px">“Tukar soalan” menjana set perkataan baharu daripada unit yang sama — sesuai untuk kelas berbeza atau latihan ulangan.</p>
+    </div>
+    <div id="wsWrap" class="hide"><div id="wsIsi"></div></div>
+  </section>
+
   <!-- ============ SKRIN: ARKIB ============ -->
   <section id="s-arkib" class="hide">
     <div class="card noprint">
@@ -254,6 +391,7 @@ nav button.on span.i{transform:translateY(-1px)}
 <nav>
   <button data-s="minggu" class="on"><span class="i">📅</span>Minggu</button>
   <button data-s="jana"><span class="i">✏️</span>Jana RPH</button>
+  <button data-s="ws"><span class="i">📝</span>Worksheet</button>
   <button data-s="arkib"><span class="i">📁</span>Arkib</button>
   <button data-s="tetapan"><span class="i">⚙️</span>Tetapan</button>
 </nav>
@@ -270,7 +408,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '3.1';
+var VERSI_APP = '4.0';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -335,6 +473,7 @@ function isiMinggu(){
   }).join('');
   $('pilihMinggu').innerHTML = o;
   $('jMinggu').innerHTML = o;
+  $('wMinggu').innerHTML = o;
 }
 function namaStatus(s){
   return {TRANSISI:'Transisi', CUTI:'Cuti', SEMAKAN:'Semakan Kemajuan', PENGUKUHAN:'Pengukuhan'}[s] || s;
@@ -451,7 +590,9 @@ function pilihMingguSemasa(){
   var w = DB.rpt.filter(function(x){ return x.tarikh_tamat >= ini; })[0] || DB.rpt[DB.rpt.length-1];
   $('pilihMinggu').value = w.minggu;
   $('jMinggu').value = w.minggu;
+  $('wMinggu').value = w.minggu;
   setTarikhDariHari();
+  wsPilih();
 }
 
 /* ===== 4. SKRIN MINGGU ===== */
@@ -656,14 +797,22 @@ function muatkanSkala(){
   $('cetakWrap').style.height = (tinggi * skalaSkrin + 4) + 'px';
 }
 function sebelumCetak(){
-  var isi = $('cetakIsi');
-  isi.style.transform = skalaCetak < 1 ? 'scale(' + skalaCetak + ')' : 'none';
+  var c = $('cetakIsi');
+  c.style.transform = skalaCetak < 1 ? 'scale(' + skalaCetak + ')' : 'none';
   $('cetakWrap').style.height = 'auto';
+  var w = $('wsIsi');
+  if (w){
+    w.style.transform = skalaWs < 1 ? 'scale(' + skalaWs + ')' : 'none';
+    $('wsWrap').style.height = 'auto';
+  }
 }
-function selepasCetak(){ muatkanSkala(); }
+function selepasCetak(){
+  if (RPH) muatkanSkala();
+  if ($('wsIsi').innerHTML) skalaWsKira();
+}
 window.addEventListener('beforeprint', sebelumCetak);
 window.addEventListener('afterprint', selepasCetak);
-window.addEventListener('resize', function(){ if (RPH) muatkanSkala(); });
+window.addEventListener('resize', function(){ if (RPH) muatkanSkala(); if ($('wsIsi').innerHTML) skalaWsKira(); });
 
 function simpan(){
   ambilSuntingan();
@@ -759,9 +908,490 @@ function kemasApp(){
   }).catch(function(){ location.reload(true); });
 }
 
+/* ===== FASA 2 — BANK WORKSHEET ===== */
+/* Kosa kata, fonik dan ayat bagi setiap unit Bright Minds.
+   g = gambar (emoji) supaya worksheet sesuai untuk murid Tahun 1. */
+var UNIT_KATA = {
+ 1:{fonik:['s','a','t','p'], cvc:['sat','pat','tap','sap'],
+    kata:[['hello','👋'],['boy','👦'],['girl','👧'],['red','🟥'],['blue','🟦'],['yellow','🟨'],['star','⭐'],['one','1️⃣'],['two','2️⃣'],['three','3️⃣'],['four','4️⃣'],['five','5️⃣']],
+    kump:[['Colours',['red','blue','yellow','green']],['Numbers',['one','two','three','four']]],
+    ayat:['I am Ali.','My name is Siti.','I am six years old.'],
+    lazim:['I','am','my','is','you','we']},
+ 2:{fonik:['i','n','m','d'], cvc:['pin','tin','man','mad','dip','nap'],
+    kata:[['desk','🪑'],['book','📕'],['bag','🎒'],['pencil','✏️'],['ruler','📏'],['clock','🕐'],['door','🚪'],['window','🪟'],['chair','💺'],['pen','🖊️']],
+    kump:[['In my bag',['book','pencil','ruler','pen']],['In my class',['desk','door','window','chair']]],
+    ayat:['This is my book.','The bag is on the desk.','Open your book.'],
+    lazim:['this','that','in','on','under','the']},
+ 3:{fonik:['g','o','c','k','ck'], cvc:['got','cot','dog','kid','sock','duck'],
+    kata:[['ball','⚽'],['doll','🪆'],['car','🚗'],['kite','🪁'],['robot','🤖'],['blocks','🧱'],['teddy','🧸'],['drum','🥁'],['money','💰'],['bike','🚲']],
+    kump:[['Big toys',['bike','car','drum','ball']],['Small toys',['doll','blocks','teddy','kite']]],
+    ayat:['My favourite toy is a kite.','I have got a big ball.','This is her doll.'],
+    lazim:['big','small','new','old','his','her']},
+ 4:{fonik:['e','u','r','ck'], cvc:['red','run','rug','bed','cup','bus'],
+    kata:[['wake up','⏰'],['eat','🍽️'],['play','🎮'],['read','📖'],['bath','🛁'],['sleep','😴'],['school','🏫'],['night','🌙'],['sun','☀️'],['clock','🕐']],
+    kump:[['Morning',['wake up','bath','eat','school']],['Night',['read','bath','sleep','night']]],
+    ayat:['I wake up at seven.','On Monday I go to school.','I sleep at nine.'],
+    lazim:['go','do','day','and','at','on']},
+ 5:{fonik:['h','b','f','ff','l','ll','ss'], cvc:['hen','bat','fan','leg','bell','lip'],
+    kata:[['lion','🦁'],['tiger','🐯'],['monkey','🐵'],['elephant','🐘'],['cat','🐱'],['dog','🐶'],['fish','🐟'],['bird','🐦'],['rabbit','🐰'],['duck','🦆']],
+    kump:[['Zoo animals',['lion','tiger','monkey','elephant']],['Pet animals',['cat','dog','fish','rabbit']]],
+    ayat:['There is a lion.','Are there any fish?','The monkey is small.'],
+    lazim:['there','is','are','any','a','it']},
+ 6:{fonik:['j','v','w','x'], cvc:['jam','van','wet','win','box','fix'],
+    kata:[['apple','🍎'],['banana','🍌'],['rice','🍚'],['bread','🍞'],['milk','🥛'],['egg','🥚'],['carrot','🥕'],['fish','🐟'],['water','💧'],['cake','🍰']],
+    kump:[['Fruits',['apple','banana','orange','grapes']],['Drinks',['milk','water','juice','tea']]],
+    ayat:['I like apples.','I do not like carrots.','Have you got milk?'],
+    lazim:['like','have','got','not','want','eat']},
+ 7:{fonik:['y','z','zz','qu'], cvc:['yes','yam','zip','buzz','quiz','zap'],
+    kata:[['eye','👁️'],['ear','👂'],['nose','👃'],['mouth','👄'],['hand','✋'],['foot','🦶'],['arm','💪'],['leg','🦵'],['tooth','🦷'],['hair','💇']],
+    kump:[['On my face',['eye','ear','nose','mouth']],['I can move',['hand','foot','arm','leg']]],
+    ayat:['I can run.','Can you jump?','This is my hand.'],
+    lazim:['can','jump','run','here','me','special']},
+ 8:{fonik:['ch','sh','th','ng'], cvc:['chip','shop','this','ring','ship','chin'],
+    kata:[['T-shirt','👕'],['skirt','👗'],['shorts','🩳'],['trousers','👖'],['shoes','👟'],['socks','🧦'],['cap','🧢'],['dress','👚'],['jacket','🧥'],['hat','👒']],
+    kump:[['On my head',['cap','hat','ribbon','scarf']],['On my feet',['shoes','socks','sandals','boots']]],
+    ayat:['I am wearing a cap.','Do you like my shoes?','She has a red dress.'],
+    lazim:['wear','wearing','she','he','they','new']},
+ 9:{fonik:['ai','ee','igh','oa','oo'], cvc:['rain','feet','light','boat','moon','train'],
+    kata:[['bus','🚌'],['car','🚗'],['van','🚐'],['bicycle','🚲'],['boat','⛵'],['happy','😀'],['sad','😢'],['angry','😠'],['scared','😨'],['tired','😴']],
+    kump:[['Transport',['bus','car','van','bicycle']],['Feelings',['happy','sad','angry','tired']]],
+    ayat:['I go to school by bus.','I am happy today.','Stop, look and listen.'],
+    lazim:['go','by','stop','look','feel','safe']},
+ 10:{fonik:['or','ur','ow','oi'], cvc:['fork','surf','cow','coin','corn','down'],
+    kata:[['sand','🏖️'],['shell','🐚'],['crab','🦀'],['sea','🌊'],['sun','☀️'],['towel','🧺'],['bin','🗑️'],['fish','🐟'],['boat','⛵'],['bottle','🍾']],
+    kump:[['At the beach',['sand','shell','crab','sea']],['We recycle',['bottle','bin','paper','can']]],
+    ayat:['Let us clean the beach.','Where is my towel?','It is in the bin.'],
+    lazim:['let','where','clean','help','our','in']}
+};
+
+/* ---- alat bantu ---- */
+function acak(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function ambil(a,n){ return acak(a).slice(0,n); }
+function garis(n,gaya){ var h=''; for(var i=0;i<(n||1);i++) h+='<div class="gr" style="'+(gaya||'')+'"></div>'; return h; }
+function kotakJwp(n){ var h=''; for(var i=0;i<n;i++) h+='<span class="kt"></span>'; return h; }
+function surih(t){ return '<span class="sr">'+esc(t)+'</span>'; }
+function kadGuru(t){ return '<div class="guru"><b>Teacher’s key:</b> '+esc(t)+'</div>'; }
+
+/* ---- 19 templat worksheet ---- */
+var WS_TPL = {
+
+trace_pattern: {nama:'Surih corak (pramenulis)', fn:function(u){
+  var p = [
+    'M0 22 H640','M0 22 q20 -16 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0',
+    'M0 38 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28 l20 -28 l20 28',
+    'M0 34 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0 m28 0 a14 14 0 0 1 28 0 a14 14 0 0 1 -28 0',
+    'M0 40 q24 -36 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0',
+    'M0 40 L24 10 L48 40 M60 40 L84 10 L108 40 M120 40 L144 10 L168 40 M180 40 L204 10 L228 40 M240 40 L264 10 L288 40 M300 40 L324 10 L348 40 M360 40 L384 10 L408 40 M420 40 L444 10 L468 40'
+  ];
+  var h = '<p class="ara2">Start at the dot. Trace each line with your pencil.</p>';
+  p.forEach(function(d){
+    h += '<div class="brs"><svg viewBox="0 0 660 48" width="660" height="48">'
+       + '<circle cx="3" cy="24" r="4" fill="#111"/>'
+       + '<path d="'+d+'" fill="none" stroke="#9aa6b2" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>'
+       + '</svg></div>';
+  });
+  return h;
+}},
+
+trace_letter: {nama:'Surih & tulis huruf fonik', fn:function(u){
+  var h = '<p class="ara2">Trace the letters. Then write them on your own.</p>';
+  u.fonik.slice(0,4).forEach(function(l){
+    h += '<div class="lrs"><div class="lbesar">'+esc(l)+'</div><div class="lgaris">'
+       + '<div class="gr4">' + surih(l)+surih(l)+surih(l) + '<span class="kosong"></span><span class="kosong"></span><span class="kosong"></span>'
+       + '</div></div></div>';
+  });
+  h += '<p class="ara2" style="margin-top:8px">Write one word for each sound.</p>'
+     + '<div class="gr4 wkata">' + u.fonik.slice(0,4).map(function(l){
+         return '<span class="kotakK"><b>'+esc(l)+'</b></span>'; }).join('') + '</div>';
+  return h;
+}},
+
+copy_words: {nama:'Salin perkataan', fn:function(u){
+  var w = ambil(u.kata, 7);
+  var h = '<p class="ara2">Copy each word neatly. Leave a space between words.</p>';
+  w.forEach(function(k){
+    h += '<div class="slr"><span class="gmb">'+k[1]+'</span><span class="sr bsr">'+esc(k[0])+'</span>'
+       + '<span class="grl"></span></div>';
+  });
+  return h;
+}},
+
+match_case: {nama:'Padan huruf besar & huruf kecil', fn:function(u){
+  var hrf = ambil(['A','B','C','D','E','F','G','H','I','M','N','P','R','S','T'], 8);
+  var kcl = acak(hrf.map(function(x){ return x.toLowerCase(); }));
+  var h = '<p class="ara2">Draw a line to match the big letter to the small letter.</p><div class="dua">'
+        + '<div class="lajur">' + hrf.map(function(x){ return '<div class="bul">'+x+'</div>'; }).join('') + '</div>'
+        + '<div class="lajur kanan">' + kcl.map(function(x){ return '<div class="bul">'+x+'</div>'; }).join('') + '</div>'
+        + '</div>';
+  return h;
+}},
+
+circle_sound: {nama:'Bulatkan bunyi awal', fn:function(u){
+  var w = ambil(u.kata, 9);
+  var h = '<p class="ara2">Say the word. Circle the letter that begins the word.</p><div class="grid3">';
+  w.forEach(function(k){
+    var betul = k[0][0].toLowerCase();
+    var lain = acak(['b','m','s','t','p','d','k','f','n','r'].filter(function(x){ return x !== betul; })).slice(0,2);
+    var pil = acak([betul].concat(lain));
+    h += '<div class="sel"><div class="gmbB">'+k[1]+'</div><div class="nm">'+esc(k[0])+'</div>'
+       + '<div class="pil">' + pil.map(function(x){ return '<span class="bulP">'+x+'</span>'; }).join('') + '</div></div>';
+  });
+  return h + '</div>';
+}},
+
+blend: {nama:'Gabung bunyi (blending CVC)', fn:function(u){
+  var w = ambil(u.cvc, 6);
+  var h = '<p class="ara2">Say each sound. Then blend them and write the word.</p>';
+  w.forEach(function(x){
+    h += '<div class="blr">'
+       + '<span class="bny">' + x.split('').join('</span><span class="bny">') + '</span>'
+       + '<span class="pnh">&rarr;</span><span class="kotakJwb"></span></div>';
+  });
+  return h;
+}},
+
+soundbox: {nama:'Kotak bunyi (segmenting)', fn:function(u){
+  var w = ambil(u.cvc, 6);
+  var h = '<p class="ara2">Say the word slowly. Write one sound in each box.</p>';
+  w.forEach(function(x){
+    h += '<div class="sbr"><span class="prk">'+esc(x)+'</span>'
+       + '<span class="bxs">' + x.split('').map(function(){ return '<span class="bx"></span>'; }).join('') + '</span>'
+       + '<span class="bil">'+x.length+' sounds</span></div>';
+  });
+  return h;
+}},
+
+listen_letter: {nama:'Dengar & bulatkan huruf', fn:function(u){
+  var baris = [], kunci = [];
+  for (var i = 0; i < 8; i++){
+    var betul = u.fonik[i % u.fonik.length];
+    var lain = acak(['b','m','s','t','p','d','k','f','n','r','g','l'].filter(function(x){ return x !== betul; })).slice(0,2);
+    baris.push(acak([betul].concat(lain)));
+    kunci.push(betul);
+  }
+  var h = '<p class="ara2">Listen to your teacher. Circle the letter you hear.</p><div class="grid2">';
+  baris.forEach(function(p,i){
+    h += '<div class="sel"><span class="no">'+(i+1)+'.</span>'
+       + p.map(function(x){ return '<span class="bulP besar">'+x+'</span>'; }).join('') + '</div>';
+  });
+  return h + '</div>' + kadGuru(kunci.map(function(x,i){ return (i+1)+'. /'+x+'/'; }).join('   '));
+}},
+
+listen_word: {nama:'Dengar & bulatkan perkataan', fn:function(u){
+  var w = ambil(u.kata, 8), kunci = [];
+  var h = '<p class="ara2">Listen to your teacher. Circle the word you hear.</p><div class="grid2">';
+  w.forEach(function(k,i){
+    var lain = acak(u.kata.filter(function(x){ return x[0] !== k[0]; }))[0];
+    var pas = acak([k, lain]);
+    kunci.push((i+1)+'. '+k[0]);
+    h += '<div class="sel"><span class="no">'+(i+1)+'.</span>'
+       + pas.map(function(x){ return '<span class="kotakK"><span class="gmb">'+x[1]+'</span> '+esc(x[0])+'</span>'; }).join('')
+       + '</div>';
+  });
+  return h + '</div>' + kadGuru(kunci.join('   '));
+}},
+
+bingo: {nama:'Kad Bingo (dengar)', fn:function(u){
+  var w = ambil(u.kata, 9);
+  var h = '<p class="ara2">Listen to your teacher. Cross the word when you hear it. Three in a row is BINGO!</p>'
+        + '<table class="bingo">';
+  for (var r = 0; r < 3; r++){
+    h += '<tr>';
+    for (var c = 0; c < 3; c++){
+      var k = w[r*3+c];
+      h += '<td><div class="bgmb">'+k[1]+'</div><div class="bnm">'+esc(k[0])+'</div></td>';
+    }
+    h += '</tr>';
+  }
+  return h + '</table>' + kadGuru('Baca perkataan secara rawak. Murid menanda (X) pada kad masing-masing.');
+}},
+
+listen_tick: {nama:'Dengar arahan & tanda', fn:function(u){
+  var arahan = ['Stand up.','Sit down.','Open your book.','Close your book.','Put up your hand.','Look at the board.'];
+  var h = '<p class="ara2">Listen to your teacher. Tick (&#10003;) the instruction you hear.</p>';
+  acak(arahan).forEach(function(a,i){
+    h += '<div class="tkr"><span class="tkb"></span><span class="no">'+(i+1)+'.</span><span class="tks">'+esc(a)+'</span></div>';
+  });
+  h += '<p class="ara2" style="margin-top:10px">Now draw yourself doing one of the actions.</p><div class="lukis"></div>';
+  return h;
+}},
+
+listen_yesno: {nama:'Dengar & jawab Yes / No', fn:function(u){
+  var h = '<p class="ara2">Listen to your teacher. Circle <b>Yes</b> or <b>No</b>.</p>';
+  ambil(u.kata, 6).forEach(function(k,i){
+    h += '<div class="ynr"><span class="no">'+(i+1)+'.</span><span class="gmb">'+k[1]+'</span>'
+       + '<span class="ynq">Is it a '+esc(k[0])+'?</span>'
+       + '<span class="bulP">Yes</span><span class="bulP">No</span></div>';
+  });
+  return h + kadGuru('Tunjuk gambar dan tanya soalan. Ulang dua kali jika perlu.');
+}},
+
+match_pic: {nama:'Padan perkataan dengan gambar', fn:function(u){
+  var w = ambil(u.kata, 6);
+  var kanan = acak(w);
+  var h = '<p class="ara2">Draw a line from the picture to the correct word.</p><div class="dua">'
+        + '<div class="lajur">' + w.map(function(k){ return '<div class="bulG">'+k[1]+'</div>'; }).join('') + '</div>'
+        + '<div class="lajur kanan">' + kanan.map(function(k){ return '<div class="bulW">'+esc(k[0])+'</div>'; }).join('') + '</div>'
+        + '</div>';
+  return h;
+}},
+
+word_sort: {nama:'Kelaskan perkataan', fn:function(u){
+  var a = u.kump[0], b = u.kump[1];
+  var semua = acak(a[1].concat(b[1]));
+  var h = '<p class="ara2">Read the words. Write each word in the correct box.</p>'
+        + '<div class="bank">' + semua.map(function(x){ return '<span class="bkata">'+esc(x)+'</span>'; }).join('') + '</div>'
+        + '<div class="duaKotak">'
+        + '<div class="kk"><div class="kkT">'+esc(a[0])+'</div>'+garis(4,'margin:9px 6px')+'</div>'
+        + '<div class="kk"><div class="kkT">'+esc(b[0])+'</div>'+garis(4,'margin:9px 6px')+'</div>'
+        + '</div>'
+        + '<p class="ara2">Write two more words you know for each group.</p>'
+        + '<div class="duaKotak">'
+        + '<div class="kk"><div class="kkT">'+esc(a[0])+'</div>'+garis(2,'margin:9px 6px')+'</div>'
+        + '<div class="kk"><div class="kkT">'+esc(b[0])+'</div>'+garis(2,'margin:9px 6px')+'</div>'
+        + '</div>';
+  return h;
+}},
+
+poster: {nama:'Baca poster & jawab', fn:function(u){
+  var h = '<p class="ara2">Read the poster. Then answer the questions.</p>'
+    + '<div class="poster"><div class="pT">SCHOOL FUN DAY</div>'
+    + '<div class="pE">&#127881;</div>'
+    + '<table class="pTab">'
+    + '<tr><td>Place</td><td>School Hall</td></tr>'
+    + '<tr><td>Day</td><td>Saturday</td></tr>'
+    + '<tr><td>Time</td><td>8.00 a.m. &ndash; 11.00 a.m.</td></tr>'
+    + '<tr><td>Ticket</td><td>RM 2</td></tr></table></div>'
+    + '<ol class="soal">'
+    + '<li>Where is the Fun Day?' + garis(1) + '</li>'
+    + '<li>What day is it?' + garis(1) + '</li>'
+    + '<li>How much is a ticket?' + garis(1) + '</li>'
+    + '</ol>';
+  return h;
+}},
+
+info_read: {nama:'Baca maklumat bergambar', fn:function(u){
+  var w = ambil(u.kata, 3);
+  var h = '<p class="ara2">Read with your teacher. Then answer the questions.</p>'
+    + '<div class="teks">'
+    + w.map(function(k,i){ return '<div class="tbaris"><span class="gmbB">'+k[1]+'</span><span class="tays">This is a '+esc(k[0])+'. I can see a '+esc(k[0])+' at school.</span></div>'; }).join('')
+    + '</div>'
+    + '<ol class="soal">'
+    + '<li>Write the name of the first picture.' + garis(1) + '</li>'
+    + '<li>Which one do you like best?' + garis(1) + '</li>'
+    + '<li>Draw your favourite one.</li></ol><div class="lukis"></div>';
+  return h;
+}},
+
+invitation: {nama:'Baca kad jemputan', fn:function(u){
+  var h = '<p class="ara2">Read the invitation card. Then fill in the table.</p>'
+    + '<div class="kadJ"><div class="kjT">You are invited!</div>'
+    + '<div class="kjE">&#127874;</div>'
+    + '<p class="kjB">Come to my birthday party.<br>Day: <b>Sunday</b><br>Time: <b>3.00 p.m.</b><br>Place: <b>My house, No. 12, Jalan Melur</b></p>'
+    + '<div class="kjS">From: Aina</div></div>'
+    + '<table class="jad"><tr><td class="jk">What is the event?</td><td></td></tr>'
+    + '<tr><td class="jk">What day?</td><td></td></tr>'
+    + '<tr><td class="jk">What time?</td><td></td></tr>'
+    + '<tr><td class="jk">Where?</td><td></td></tr>'
+    + '<tr><td class="jk">Who invited you?</td><td></td></tr></table>';
+  return h;
+}},
+
+spell_grid: {nama:'Latihan ejaan (Look Say Cover Write Check)', fn:function(u){
+  var w = u.lazim.slice(0,6);
+  var h = '<p class="ara2">Look at the word. Say it. Cover it. Write it. Then check.</p>'
+    + '<table class="ejaan"><tr><th>Word</th><th>Write 1</th><th>Write 2</th><th>Check &#10003;</th></tr>'
+    + w.map(function(x){ return '<tr><td class="ew">'+esc(x)+'</td><td></td><td></td><td></td></tr>'; }).join('')
+    + '</table>'
+    + '<p class="ara2" style="margin-top:9px">Teacher reads. Write the words you hear.</p>'
+    + '<div class="gr4 wkata">' + [1,2,3,4].map(function(n){ return '<span class="kotakK"><b>'+n+'.</b></span>'; }).join('') + '</div>';
+  return h;
+}},
+
+capital_fix: {nama:'Betulkan huruf besar', fn:function(u){
+  var ay = ['my name is ahmad.','i live in pahang.','siti goes to school.','we play in kuantan.','my friend is lina.','i study at sk jengka.'];
+  var h = '<p class="ara2">Rewrite each sentence. Use a capital letter for names and places.</p><ol class="soal">';
+  ay.forEach(function(x){ h += '<li><span class="sal">'+esc(x)+'</span>'+garis(1)+'</li>'; });
+  return h + '</ol>';
+}},
+
+sentence_build: {nama:'Bina ayat', fn:function(u){
+  var h = '<p class="ara2">Put the words in order. Write the sentence.</p><ol class="soal">';
+  u.ayat.forEach(function(a){
+    var kata = acak(a.replace('.','').split(' '));
+    h += '<li><div class="bank kecil">' + kata.map(function(x){ return '<span class="bkata">'+esc(x)+'</span>'; }).join('') + '</div>' + garis(1) + '</li>';
+  });
+  h += '</ol><p class="ara2">Now write one sentence of your own.</p>' + garis(2);
+  return h;
+}},
+
+about_me: {nama:'Profil All About Me', fn:function(u){
+  var h = '<p class="ara2">Fill in the form. Then read it to a friend.</p>'
+    + '<div class="profil">'
+    + '<div class="pb"><span class="pl">My name is</span>' + garis(1) + '</div>'
+    + '<div class="pb"><span class="pl">I am</span><span class="kkecil"></span><span class="pl">years old.</span></div>'
+    + '<div class="pb"><span class="pl">My class is</span>' + garis(1) + '</div>'
+    + '<div class="pb"><span class="pl">I like</span>' + garis(1) + '</div>'
+    + '<div class="pb"><span class="pl">I can</span>' + garis(1) + '</div>'
+    + '</div>'
+    + '<p class="ara2" style="margin-top:8px">Draw a picture of yourself.</p><div class="lukis besar"></div>';
+  return h;
+}},
+
+speak_cue: {nama:'Kad bantuan bertutur', fn:function(u){
+  var baris = ['Hello! My name is ______.','I am ______ years old.','I am in Year 1 ______.','I like ______.','I can ______.','Thank you. Goodbye!'];
+  var h = '<p class="ara2">Practise with a friend. Say each sentence aloud. Colour the star when you can say it.</p>';
+  baris.forEach(function(x){
+    h += '<div class="cue"><span class="bintang">&#9734;</span><span class="cueT">'+esc(x)+'</span></div>';
+  });
+  return h;
+}},
+
+situation: {nama:'Kad situasi (bertutur)', fn:function(u){
+  var kad = [['You meet your teacher in the morning.','&#127774;'],['Your friend gives you a pencil.','&#9999;&#65039;'],
+             ['You step on your friend’s foot.','&#128542;'],['You go home after school.','&#128682;'],
+             ['You do not understand the teacher.','&#129300;'],['You meet a new friend.','&#128075;']];
+  var h = '<p class="ara2">Read the situation. Write what you say in the bubble. Then say it aloud.</p><div class="kadG">';
+  kad.forEach(function(k){
+    h += '<div class="kadS"><div class="ksE">'+k[1]+'</div><div class="ksT">'+esc(k[0])+'</div><div class="gelembung"></div></div>';
+  });
+  return h + '</div>';
+}},
+
+find_someone: {nama:'Find Someone Who', fn:function(u){
+  var s = ['likes rice','has a pet','can swim','goes to school by bus','likes the colour blue','has a brother','likes to sing'];
+  var h = '<p class="ara2">Ask your friends. Write their name in the box.</p>'
+    + '<table class="jad"><tr><th>Find someone who &hellip;</th><th>Name</th></tr>'
+    + s.map(function(x){ return '<tr><td>'+esc(x)+'</td><td></td></tr>'; }).join('')
+    + '</table>'
+    + '<p class="ara2" style="margin-top:9px">Useful words: <b>Do you &hellip;?  Can you &hellip;?  Yes, I do.  No, I don’t.</b></p>'
+    + '<p class="ara2">Write about one friend.</p>' + garis(2);
+  return h;
+}}
+};
+
+/* SP -> senarai worksheet yang sesuai */
+var WS_PETA = {
+ '1.1.1':['listen_letter','trace_letter'],
+ '1.2.1':['listen_word','bingo'],
+ '1.2.2':['listen_tick'],
+ '1.2.3':['listen_yesno'],
+ '1.3.1':['match_pic','listen_word'],
+ '2.1.1':['speak_cue','about_me'],
+ '2.2.1':['situation'],
+ '2.2.2':['find_someone'],
+ '2.4.1':['situation','speak_cue'],
+ '3.1.1':['match_case','trace_letter'],
+ '3.1.2':['circle_sound'],
+ '3.1.3':['blend'],
+ '3.1.4':['soundbox'],
+ '3.2.1':['poster'],
+ '3.2.2':['info_read'],
+ '3.2.3':['invitation'],
+ '3.3.1':['match_pic'],
+ '3.3.2':['word_sort'],
+ '4.1.1':['trace_pattern'],
+ '4.1.2':['trace_letter','copy_words'],
+ '4.2.1':['capital_fix'],
+ '4.2.2':['spell_grid'],
+ '4.2.3':['sentence_build'],
+ '4.3.3':['about_me','copy_words']
+};
+
+/* ===== 7c. SKRIN WORKSHEET ===== */
+var wsTajuk = '', wsKod = '', skalaWs = 1;
+
+function wsKemahiranSp(){
+  var w = mgg($('wMinggu').value);
+  if (!w) return null;
+  return w.status === 'PDP' ? spInfo(w['sp_' + $('wFokus').value.toLowerCase()]) : null;
+}
+
+function wsPilih(){
+  var w = mgg($('wMinggu').value);
+  var S = wsKemahiranSp();
+  if (!w) return;
+  if (!S){
+    $('wSp').innerHTML = '<div class="note" style="margin:0">Minggu ' + w.minggu + ' ialah '
+      + esc(namaStatus(w.status)) + '. Tiada worksheet untuk minggu ini.</div>';
+    $('wJenis').innerHTML = '';
+    return;
+  }
+  var u = unitInfo(w.unit) || {};
+  $('wSp').innerHTML = '<span class="pill">Unit ' + esc(u.no || '-') + ': ' + esc(u.tajuk || '-') + '</span>'
+    + '<span class="pill">Phonics: ' + esc(u.phonics || '-') + '</span>'
+    + '<div style="margin-top:6px"><code style="background:var(--teal-l);padding:1px 5px;border-radius:5px;color:var(--teal-d);font-weight:700">'
+    + esc(S.kod) + '</code> ' + esc(S.standard_pembelajaran) + '</div>';
+  var senarai = WS_PETA[S.kod] || [];
+  $('wJenis').innerHTML = senarai.map(function(t){
+    return '<option value="' + t + '">' + esc(WS_TPL[t].nama) + '</option>';
+  }).join('');
+}
+
+function janaWs(){
+  var w = mgg($('wMinggu').value);
+  var S = wsKemahiranSp();
+  if (!S) return lapor('Pilih minggu PdP dahulu.', 'err');
+  var jenis = $('wJenis').value;
+  if (!jenis || !WS_TPL[jenis]) return lapor('Pilih jenis worksheet.', 'err');
+  var u = unitInfo(w.unit) || {};
+  var bank = UNIT_KATA[u.no] || UNIT_KATA[1];
+  lapor('');
+
+  wsTajuk = WS_TPL[jenis].nama;
+  wsKod = S.kod;
+  var isi;
+  try { isi = WS_TPL[jenis].fn(bank); }
+  catch(e){ return lapor('Gagal menjana worksheet: ' + e.message, 'err'); }
+
+  var sekolah = $('tSekolah').value || DB.tetapan.nama_sekolah || '';
+  var h = '<div class="wh">';
+  if (LOGO) h += '<img src="' + LOGO + '" alt="">';
+  h += '<div class="wht"><div class="whs">' + esc(sekolah) + '</div>'
+     + '<div class="whj">' + esc(enTajuk(jenis)) + '</div>'
+     + '<div class="whk">English Year 1 &middot; Unit ' + esc(u.no) + ': ' + esc(u.tajuk) + '</div></div>';
+  if (LOGO) h += '<img src="' + LOGO + '" alt="" style="visibility:hidden">';
+  h += '</div>'
+     + '<div class="nama"><span>Name: </span><span>Class: </span><span>Date: </span></div>'
+     + '<div class="wbody">' + isi + '</div>'
+     + '<div class="wfoot"><span>' + esc(S.kod) + ' ' + esc(S.standard_pembelajaran).slice(0,96) + '</span>'
+     + '<span>Week ' + esc(w.minggu) + '</span></div>';
+
+  $('wsIsi').innerHTML = h;
+  $('wsWrap').classList.remove('hide');
+  $('wsBtn').style.display = 'grid';
+  skalaWsKira();
+  $('wsWrap').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* tajuk worksheet dalam Bahasa Inggeris untuk murid */
+var WS_TAJUK_EN = {
+  trace_pattern:'Trace the Patterns', trace_letter:'Trace and Write the Letters',
+  copy_words:'Copy the Words', match_case:'Match the Letters', circle_sound:'Circle the Beginning Sound',
+  blend:'Blend the Sounds', soundbox:'Sound Boxes', listen_letter:'Listen and Circle the Letter',
+  listen_word:'Listen and Circle the Word', bingo:'Listening Bingo', listen_tick:'Listen and Tick',
+  listen_yesno:'Listen and Answer', match_pic:'Match the Word to the Picture', word_sort:'Sort the Words',
+  poster:'Read the Poster', info_read:'Read and Answer', invitation:'Read the Invitation',
+  spell_grid:'Spelling Practice', capital_fix:'Capital Letters', sentence_build:'Build a Sentence',
+  about_me:'All About Me', speak_cue:'Let Us Talk', situation:'What Do You Say?',
+  find_someone:'Find Someone Who'
+};
+function enTajuk(j){ return WS_TAJUK_EN[j] || 'Worksheet'; }
+
+function skalaWsKira(){
+  var isi = $('wsIsi');
+  isi.style.transform = 'none';
+  var tinggi = isi.scrollHeight;
+  skalaWs = tinggi > A4_T ? Math.max(0.55, A4_T / tinggi) : 1;
+  var lebar = $('wsWrap').clientWidth - 20;
+  var sk = Math.min(1, lebar / A4_L);
+  isi.style.transform = 'scale(' + sk + ')';
+  $('wsWrap').style.height = (tinggi * sk + 4) + 'px';
+}
+
 /* ===== 8. NAVIGASI ===== */
 function tukarSkrin(nama){
-  ['minggu','jana','arkib','tetapan'].forEach(function(s){
+  ['minggu','jana','ws','arkib','tetapan'].forEach(function(s){
     $('s-'+s).classList.toggle('hide', s !== nama);
   });
   Array.prototype.forEach.call(document.querySelectorAll('nav button'), function(b){
@@ -787,6 +1417,11 @@ $('btnSimpanTetapan').onclick = simpanTetapanLokal;
 $('btnSimpanApi').onclick = simpanApi;
 $('btnTukarPass').onclick = tukarPass;
 $('btnKemasApp').onclick = kemasApp;
+$('wMinggu').onchange = wsPilih;
+$('wFokus').onchange = wsPilih;
+$('btnJanaWs').onclick = janaWs;
+$('btnWsBaru').onclick = janaWs;
+$('btnWsCetak').onclick = function(){ setTimeout(function(){ window.print(); }, 100); };
 $('btnTambahRef').onclick = tambahRefleksi;
 $('fLogo').onchange = function(){ prosesLogo(this.files && this.files[0]); };
 $('btnLogoSemua').onclick = simpanLogoServer;
