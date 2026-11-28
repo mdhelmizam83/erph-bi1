@@ -6,6 +6,12 @@
 <title>e-RPH Bright Minds · Tahun 1</title>
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="./manifest.json">
+<!-- Worksheet guna Century Gothic. Komputer sekolah (Windows/Office) sudah ada font ini.
+     Telefon Android tiada, jadi Poppins dimuat turun sebagai sandaran kerana bentuk
+     huruf a dan g sama (satu tingkat) seperti tulisan murid Tahun 1. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{
@@ -102,7 +108,8 @@ nav button.on span.i{transform:translateY(-1px)}
 
 /* ---- Fasa 2: Worksheet ---- */
 #wsWrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;overflow:hidden;box-shadow:var(--sh);margin-top:12px}
-#wsIsi{width:718px;min-height:1040px;display:flex;flex-direction:column;transform-origin:top left;background:#fff;color:#000;font-size:15px;line-height:1.4}
+#wsIsi{width:718px;min-height:1040px;display:flex;flex-direction:column;transform-origin:top left;background:#fff;color:#000;font-size:15px;line-height:1.4;
+ font-family:'Century Gothic','CenturyGothic','Poppins','URW Gothic','Futura','Avant Garde','Trebuchet MS',sans-serif}
 #wsIsi .wbody{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 #wsIsi .wbody>.ara2{margin-top:0}
 #wsIsi .wh{display:flex;align-items:center;gap:10px;border-bottom:2px solid #000;padding-bottom:5px}
@@ -207,6 +214,14 @@ nav button.on span.i{transform:translateY(-1px)}
 #wsIsi .bgmb{font-size:48px;line-height:1.1}
 #wsIsi .bnm{font-size:19px;font-weight:700}
 #wsIsi .guru{margin-top:12px;border:1px dashed #8a949c;border-radius:7px;padding:7px 10px;font-size:12px;color:#444;background:#fafbfc}
+#wsIsi .pbd{margin-top:10px;border:1.5px solid #566;border-radius:8px;overflow:hidden}
+#wsIsi .pbdT{background:#eef2f5;border-bottom:1.5px solid #566;padding:4px 8px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between}
+#wsIsi .pbdR{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px dotted #b9c3cb;font-size:10.5px}
+#wsIsi .pbdR:last-child{border-bottom:0}
+#wsIsi .pbdR.fokus{background:#fdf6e7}
+#wsIsi .tpN{font-weight:700;min-width:30px;font-size:11.5px}
+#wsIsi .tpD{flex:1;line-height:1.3}
+#wsIsi .tpK{border:1.5px solid #566;width:18px;height:18px;border-radius:3px;flex:0 0 auto}
 #wsIsi .wfoot{margin-top:auto;padding-top:5px;border-top:1px solid #aaa;font-size:10px;color:#555;display:flex;justify-content:space-between}
 @media print{
   #wsWrap{border:0;box-shadow:none;padding:0;overflow:visible;margin:0}
@@ -408,7 +423,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '4.1';
+var VERSI_APP = '4.2';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -1270,6 +1285,39 @@ find_someone: {nama:'Find Someone Who', fn:function(u){
 }}
 };
 
+/* Tahap Penguasaan (TP) yang disasarkan oleh setiap worksheet.
+   Huraian TP diambil terus daripada Standard Prestasi DSKP KP2027 (helaian SP).
+   WS_TP = TP lalai bagi setiap Standard Pembelajaran.
+   WS_TP_KHAS = pengecualian apabila sesuatu jenis worksheet lebih mudah atau
+   lebih sukar daripada tahap lazim SP itu. */
+var WS_TP = {
+ '1.1.1':1,'1.2.1':1,'1.2.2':2,'1.2.3':3,'1.3.1':2,
+ '2.1.1':2,'2.2.1':2,'2.2.2':3,'2.4.1':3,
+ '3.1.1':1,'3.1.2':1,'3.1.3':1,'3.1.4':1,'3.2.1':3,'3.2.2':2,'3.2.3':3,'3.3.1':2,'3.3.2':2,
+ '4.1.1':1,'4.1.2':1,'4.2.1':2,'4.2.2':2,'4.2.3':3,'4.3.3':3
+};
+var WS_TP_KHAS = {
+ '4.3.3|copy_words':1,
+ '2.1.1|speak_cue':1,
+ '2.4.1|speak_cue':1,
+ '1.2.1|bingo':1
+};
+function wsTp(kod, jenis){
+  return WS_TP_KHAS[kod + '|' + jenis] || WS_TP[kod] || 1;
+}
+function kotakPbd(S, jenis){
+  var fokus = wsTp(S.kod, jenis);
+  var h = '<div class="pbd"><div class="pbdT"><span>PBD &middot; Standard Prestasi (DSKP KP2027)</span>'
+        + '<span>Tahap diuji: TP' + fokus + '</span></div>';
+  [1,2,3].forEach(function(n){
+    h += '<div class="pbdR' + (n === fokus ? ' fokus' : '') + '">'
+       + '<span class="tpN">TP' + n + '</span>'
+       + '<span class="tpD">' + esc(S['tp' + n]) + '</span>'
+       + '<span class="tpK"></span></div>';
+  });
+  return h + '</div>';
+}
+
 /* SP -> senarai worksheet yang sesuai */
 var WS_PETA = {
  '1.1.1':['listen_letter','trace_letter'],
@@ -1354,6 +1402,7 @@ function janaWs(){
   h += '</div>'
      + '<div class="nama"><span>Name: </span><span>Class: </span><span>Date: </span></div>'
      + '<div class="wbody">' + isi + '</div>'
+     + kotakPbd(S, jenis)
      + '<div class="wfoot"><span>' + esc(S.kod) + ' ' + esc(S.standard_pembelajaran).slice(0,96) + '</span>'
      + '<span>Week ' + esc(w.minggu) + '</span></div>';
 
