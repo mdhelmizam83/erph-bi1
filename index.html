@@ -43,6 +43,9 @@ header{
   padding:calc(16px + env(safe-area-inset-top)) 18px 18px;
   background:linear-gradient(118deg,#E8427F 0%,#8B46D8 46%,#2E8BE6 100%);
 }
+header #btnGear{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;
+  background:rgba(255,255,255,.22);color:#fff;border-radius:999px;width:40px;height:40px;
+  min-height:40px;padding:0;font-size:1.1rem;z-index:2}
 header::after{
   content:''; position:absolute; top:-70px; right:-50px; width:190px; height:190px;
   border-radius:50%; background:radial-gradient(circle,rgba(255,194,51,.75),rgba(255,194,51,0) 68%);
@@ -59,10 +62,10 @@ main{padding:16px 14px 20px;max-width:880px;margin:0 auto}
 .card h3{margin:14px 0 6px;font-size:.84rem;font-weight:600;color:var(--utama)}
 
 /* ---- tab dalam skrin ---- */
-.segmen{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#E7EBF3;
+.segmen{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:#E7EBF3;
   border-radius:999px;padding:5px;margin-bottom:14px}
 .segmen button{background:none;color:var(--ink2);border-radius:999px;min-height:42px;
-  padding:9px 10px;font-size:.86rem}
+  padding:9px 4px;font-size:.82rem;white-space:nowrap}
 .segmen button.on{background:#fff;color:var(--utama);box-shadow:0 2px 6px rgba(21,33,59,.1)}
 
 /* ---- bar pemilih minggu ---- */
@@ -210,6 +213,66 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
 .tamatE{font-size:4.2rem;line-height:1.1}
 .tamatS{font-family:'Fredoka',sans-serif;font-size:2rem;font-weight:600;color:var(--utama);margin:4px 0}
 .mainTag{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
+/* ---- PBD ---- */
+.mBaris{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--garis);
+  border-radius:var(--r2);padding:10px 12px;margin-bottom:8px;box-shadow:var(--sh)}
+.mBaris .nm2{flex:1;font-size:.92rem;font-weight:600;min-width:0;overflow-wrap:break-word}
+.mBaris .kod2{font-size:.72rem;font-weight:700;color:var(--ink2);background:var(--latar);
+  padding:2px 7px;border-radius:6px;margin-right:2px}
+.plSet{display:flex;gap:5px;flex:0 0 auto}
+.plBtn{width:44px;min-height:42px;padding:0;border-radius:11px;border:2px solid var(--garis);
+  background:#fff;color:var(--ink2);font-size:.82rem;font-weight:700}
+.plBtn.on1{background:#FFE9E9;border-color:#E8427F;color:#A8003C}
+.plBtn.on2{background:#FFF6DD;border-color:#D79A00;color:#8A5A00}
+.plBtn.on3{background:#E6F7EE;border-color:var(--write);color:#0A6B45}
+/* ---- jadual pencapaian sekelas (cetak A4) ---- */
+#jadualWrap{background:#fff;border:1px solid var(--garis);border-radius:var(--r);
+  padding:10px;overflow:hidden;box-shadow:var(--sh);margin-bottom:14px}
+#jadualIsi{width:718px;transform-origin:top left;background:#fff;color:#000;
+  font-family:Arial,Helvetica,'Liberation Sans',sans-serif;font-size:12px}
+#jadualIsi .jTajuk{display:flex;align-items:center;gap:11px;border-bottom:2px solid #000;
+  padding-bottom:6px;margin-bottom:8px}
+#jadualIsi .jTajuk img{height:44px;max-width:60px;object-fit:contain}
+#jadualIsi .jT1{font-size:14px;font-weight:700}
+#jadualIsi .jT2{font-size:11px;color:#333;margin-top:1px}
+#jadualIsi table.jadKelas{width:100%;border-collapse:collapse;table-layout:fixed}
+#jadualIsi .jadKelas th,#jadualIsi .jadKelas td{border:1px solid #555;padding:4px 3px;
+  text-align:center;font-size:11.5px}
+#jadualIsi .jadKelas th{background:#eef2f5;font-size:11px;line-height:1.15}
+#jadualIsi .jadKelas th .kec{display:block;font-size:7.5px;font-weight:400;color:#444}
+#jadualIsi .jadKelas .bil{width:26px;color:#555}
+#jadualIsi .jadKelas .nm{text-align:left;width:198px;font-weight:600;overflow-wrap:break-word}
+#jadualIsi .jadKelas tr{page-break-inside:avoid;break-inside:avoid}
+#jadualIsi .jadKelas .p1{background:#FFE1E8;font-weight:700}
+#jadualIsi .jadKelas .p2{background:#FFF1CC;font-weight:700}
+#jadualIsi .jadKelas .p3{background:#DCF5E8;font-weight:700}
+#jadualIsi .jadKelas .tebal{font-size:13px}
+#jadualIsi .jadKelas .kosongSel{color:#aaa}
+#jadualIsi .jadKelas tfoot td{background:#f6f8fa;font-size:10.5px;font-weight:600}
+#jadualIsi .jadKelas .kira3{font-size:10.5px}
+#jadualIsi .jNota{margin-top:7px;font-size:9.5px;color:#555;line-height:1.35}
+@media print{
+  #jadualWrap{border:0;box-shadow:none;padding:0;overflow:visible;margin:0}
+  #jadualIsi{width:718px}
+  #jadualIsi .jadKelas thead{display:table-header-group}
+}
+
+.pukal{padding:12px 13px}
+.pukalT{font-size:.8rem;font-weight:600;color:var(--ink2);margin-bottom:9px}
+.pukalB{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.plBtn.besar{width:auto;min-height:46px;font-size:.84rem}
+.plBtn.kosong{border-style:dashed}
+.pbdBar{margin-bottom:14px}
+.pbdBar .tj{font-size:.86rem;font-weight:600;margin-bottom:5px;display:flex;justify-content:space-between}
+.pbdBar .jalur{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#EDF1F6}
+.pbdBar .jalur span{display:flex;align-items:center;justify-content:center;font-size:.72rem;
+  font-weight:700;color:#fff}
+.pbdBar .s1{background:#E8427F}.pbdBar .s2{background:#D79A00}.pbdBar .s3{background:#19A974}
+.petunjuk{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--ink2);margin-top:4px}
+.petunjuk i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:4px}
+.simpanBar{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:30;margin:12px 0 0}
+.simpanBar button{box-shadow:0 8px 20px rgba(91,63,214,.3)}
+
 /* ---- animasi aktiviti ---- */
 @keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 @keyframes masukSoal{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
@@ -441,6 +504,7 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
 #wsIsi .pbdR:last-child{border-bottom:0}
 #wsIsi .pbdR.fokus{background:#fdf6e7}
 #wsIsi .tpN{font-weight:700;min-width:30px;font-size:11.5px}
+#wsIsi .tpD b{font-weight:700}
 #wsIsi .tpD{flex:1;line-height:1.3}
 #wsIsi .tpK{border:1.5px solid #566;width:18px;height:18px;border-radius:3px;flex:0 0 auto}
 #wsIsi .wfoot{margin-top:auto;padding-top:5px;border-top:1px solid #aaa;font-size:10px;color:#555;display:flex;justify-content:space-between}
@@ -450,7 +514,7 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
 }
 @media print{
   html,body{background:#fff;padding:0;margin:0}
-  header,nav,.noprint{display:none!important}
+  header,nav,.noprint,#msg,.cubaJalur,.segmen{display:none!important}
   main{padding:0;max-width:none;margin:0}
   .card{border:0;box-shadow:none;padding:0;margin:0}
   #cetakWrap{border:0;box-shadow:none;padding:0;overflow:visible}
@@ -462,6 +526,7 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
 <body>
 
 <header>
+  <button id="btnGear" aria-label="Tetapan">⚙</button>
   <p class="salam" id="hSalam">Selamat datang</p>
   <h1 id="hTajuk">e-RPH Bright Minds</h1>
   <p id="hSub">Bahasa Inggeris Tahun 1 · KP2027</p>
@@ -508,7 +573,10 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
         <option value="Speaking">Speaking (Bertutur)</option>
         <option value="Reading">Reading (Membaca)</option>
         <option value="Writing">Writing (Menulis)</option>
+        <option value="LanguageArts">Language Arts (komponen DK)</option>
       </select>
+      <label for="jLa" id="lblLa">Hasil pembelajaran Language Arts</label>
+      <select id="jLa"></select>
       <label for="jSokong">Kemahiran sokongan (pilihan)</label>
       <select id="jSokong">
         <option value="">— Tiada —</option>
@@ -527,10 +595,11 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
         <label for="eAktiviti">Aktiviti PdP</label><textarea id="eAktiviti" style="min-height:190px"></textarea>
         <label for="eBbm">Bahan bantu mengajar</label><textarea id="eBbm" style="min-height:60px"></textarea>
         <div class="row">
-          <div><label for="eEmk">EMK</label><input type="text" id="eEmk"></div>
-          <div><label for="eNilai">Nilai murni</label><input type="text" id="eNilai"></div>
+          <div><label for="eEmk">Value-Added Element</label><input type="text" id="eEmk"></div>
+          <div><label for="eNilai">Character Building</label><input type="text" id="eNilai"></div>
         </div>
-        <label for="eKbat">KBAT</label><input type="text" id="eKbat">
+        <label for="eKomp">Competence (DK)</label><input type="text" id="eKomp">
+        <label for="eKbat">HOTS</label><input type="text" id="eKbat">
         <label for="ePbd">PBD / Tahap Penguasaan</label><textarea id="ePbd" style="min-height:76px"></textarea>
         <label for="pRefleksi">Cadangan refleksi (pilih, boleh tambah lebih satu)</label>
         <select id="pRefleksi"></select>
@@ -569,8 +638,11 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
         <div><label for="gFokus">Skill</label><select id="gFokus">
           <option value="Listening">Listening</option><option value="Speaking">Speaking</option>
           <option value="Reading">Reading</option><option value="Writing">Writing</option>
+          <option value="LanguageArts">Language Arts</option>
         </select></div>
       </div>
+      <label for="gLa" id="gLblLa" class="hide">Language Arts outcome</label>
+      <select id="gLa" class="hide"></select>
       <div id="gSp" class="muted" style="margin:10px 0 0"></div>
       <label for="gJenis">Choose an activity</label>
       <select id="gJenis"></select>
@@ -589,8 +661,11 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
         <div><label for="wFokus">Kemahiran</label><select id="wFokus">
           <option value="Listening">Listening</option><option value="Speaking">Speaking</option>
           <option value="Reading">Reading</option><option value="Writing">Writing</option>
+          <option value="LanguageArts">Language Arts</option>
         </select></div>
       </div>
+      <label for="wLa" id="wLblLa" class="hide">Hasil pembelajaran Language Arts</label>
+      <select id="wLa" class="hide"></select>
       <div id="wSp" class="muted" style="margin:10px 0 0"></div>
       <label for="wJenis">Jenis worksheet</label>
       <select id="wJenis"></select>
@@ -605,6 +680,62 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
   </section>
 
 
+
+  <!-- ============ SKRIN: PBD ============ -->
+  <section id="s-pbd" class="hide">
+    <div class="card noprint">
+      <h2>Rekod Perkembangan Murid</h2>
+      <div class="row">
+        <div><label for="bKelas">Kelas</label><select id="bKelas"></select></div>
+        <div><label for="bSesi">Pelaporan</label><select id="bSesi">
+          <option value="Pertengahan Sesi">RPM Pertengahan Sesi</option>
+          <option value="Akhir Sesi">RPM Akhir Sesi</option>
+        </select></div>
+      </div>
+      <label for="bTarikh">Tarikh pada borang (pilihan)</label>
+      <input type="date" id="bTarikh">
+      <p class="muted" style="margin:6px 0 0">Biarkan kosong jika tidak mahu tarikh dicetak pada borang.</p>
+      <div class="segmen" style="margin-top:14px">
+        <button class="on" data-pbd="kemahiran">Ikut SP</button>
+        <button data-pbd="murid">Ikut murid</button>
+        <button data-pbd="analisis">Analisis</button>
+      </div>
+      <div id="bRingkas" class="muted"></div>
+    </div>
+
+    <div id="bModKemahiran">
+      <div class="card noprint">
+        <div class="row">
+          <div><label for="bFokus">Kemahiran</label><select id="bFokus">
+            <option value="Listening">Listening</option><option value="Speaking">Speaking</option>
+            <option value="Reading">Reading</option><option value="Writing">Writing</option>
+            <option value="Language Arts">Language Arts</option>
+          </select></div>
+          <div><label for="bSp">Standard Pembelajaran</label><select id="bSp"></select></div>
+        </div>
+        <p class="muted" id="bSpTeks" style="margin:10px 0 0"></p>
+      </div>
+      <div id="bSenarai"></div>
+    </div>
+
+    <div id="bModMurid" class="hide">
+      <div class="card noprint">
+        <label for="bMurid">Murid</label>
+        <select id="bMurid"></select>
+      </div>
+      <div id="bSenaraiSp"></div>
+    </div>
+
+    <div id="bModAnalisis" class="hide"></div>
+
+    <div class="card noprint" id="bKadMurid">
+      <h2>Senarai Murid</h2>
+      <label for="bNama">Satu nama satu baris</label>
+      <textarea id="bNama" style="min-height:150px" placeholder="Ahmad bin Ali&#10;Siti binti Omar&#10;..."></textarea>
+      <button class="btn2" id="btnSimpanMurid" style="margin-top:12px">Simpan senarai murid</button>
+      <p class="muted" style="margin-top:10px">Nama sahaja. Jangan masukkan No. KP atau alamat murid dalam sistem ini.</p>
+    </div>
+  </section>
 
   <!-- ============ SKRIN: TETAPAN ============ -->
   <section id="s-tetapan" class="hide">
@@ -656,7 +787,7 @@ nav button.on span.i{background:#EEEAFB;transform:translateY(-2px) scale(1.06)}
   <button data-s="jana"><span class="i">✏️</span>Jana RPH</button>
   <button data-s="ws"><span class="i">📝</span>Worksheet</button>
   <button data-s="main"><span class="i">🎮</span>Main</button>
-  <button data-s="tetapan"><span class="i">⚙️</span>Tetapan</button>
+  <button data-s="pbd"><span class="i">📊</span>PBD</button>
 </nav>
 
 <script>
@@ -666,12 +797,12 @@ var API_URL = '';
 
 API_URL = localStorage.getItem('erph_api') || API_URL;
 
-var DB = {rpt:[], sp:[], unit:[], kelas:[], refleksi:[], tetapan:{}};
+var DB = {rpt:[], sp:[], unit:[], kelas:[], refleksi:[], la:[], law:[], fonik:[], pl:{}, laTp:{}, tetapan:{}};
 var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '6.1';
+var VERSI_APP = '7.3';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -724,7 +855,7 @@ function mula(){
   api({action:'bootstrap'}).then(function(d){
     DB = d;
     lapor('');
-    isiMinggu(); isiKelas(); isiTetapan(); isiRefleksi(); papartLogo(); ambilLogoServer();
+    isiMinggu(); isiKelas(); isiTetapan(); isiRefleksi(); isiLa(); papartLogo(); ambilLogoServer();
     pilihMingguSemasa();
     papar();
   }).catch(function(e){
@@ -753,6 +884,20 @@ function ringkasTarikh(a, b){
   var A = p(a), B = p(b);
   return A.m === B.m ? A.d+'-'+B.d+' '+BL[A.m-1] : A.d+' '+BL[A.m-1]+' - '+B.d+' '+BL[B.m-1];
 }
+function isiLa(){
+  $('jLa').innerHTML = (DB.la || []).map(function(a){
+    var t = a.standard_pembelajaran;
+    return '<option value="'+esc(a.kod)+'">'+esc(a.kod)+' \u00b7 '+esc(t.length>58 ? t.slice(0,56)+'...' : t)+'</option>';
+  }).join('');
+  tunjukLa();
+}
+function tunjukLa(){
+  var la = $('jFokus').value === 'LanguageArts';
+  $('jLa').classList.toggle('hide', !la);
+  $('lblLa').classList.toggle('hide', !la);
+  $('jSokong').disabled = la;
+}
+
 function isiKelas(){
   var o = DB.kelas.map(function(k){ return '<option value="'+esc(k.kelas)+'">'+esc(k.kelas)+'</option>'; }).join('');
   $('jKelas').innerHTML = o;
@@ -897,7 +1042,7 @@ function papar(){
   if (w.status === 'PDP' && u){
     h += '<span class="pill">Unit ' + esc(u.no) + ' &middot; ' + esc(u.tajuk) + '</span>'
        + '<span class="pill kuning">Phonics ' + esc(u.phonics) + '</span>'
-       + '<span class="pill">Buku teks m/s ' + esc(u.muka_surat) + '</span>';
+       + '<span class="pill">' + esc(u.tema) + '</span>';
   } else {
     h += '<span class="pill w">' + esc(namaStatus(w.status)) + '</span>';
   }
@@ -926,10 +1071,41 @@ function papar(){
 
   if (u){
     h += '<div class="card masuk"><h2>Unit ' + esc(u.no) + ': ' + esc(u.tajuk) + '</h2>'
+      + bar('Tema DK', u.tema)
       + bar('Kosa kata', u.vocabulary) + bar('Struktur bahasa', u.language_awareness)
-      + bar('Fonik', u.phonics) + bar('Nilai', u.nilai)
+      + bar('Fonik', u.phonics)
+      + bar('Character Building', u.character_building)
+      + bar('Value-Added Element', u.value_added)
       + bar('Kemahiran teras', u.core_skills) + bar('Kompetensi', u.kompetensi)
+      + bar('Buku teks', 'm/s ' + u.muka_surat)
       + '</div>';
+  }
+
+  if ((DB.la || []).length){
+    h += '<div class="card masuk"><h2>Language Arts</h2>'
+      + '<p class="muted" style="margin:0 0 8px">Komponen DK yang diajar bersama empat kemahiran. Pilih satu untuk RPH di tab Jana RPH.</p>';
+    DB.la.forEach(function(a){
+      h += '<div class="sk"><b>' + esc(a.kod) + '</b><div>' + esc(a.standard_pembelajaran) + '</div></div>';
+    });
+    h += '</div>';
+  }
+
+  if ((DB.law || []).length){
+    h += '<div class="card masuk"><h2>Language Awareness</h2>'
+      + '<p class="muted" style="margin:0 0 8px">Senarai tatabahasa Tahun 1 mengikut DK KP2027.</p>';
+    DB.law.forEach(function(x){
+      h += '<div class="sk"><b>' + esc(x.item) + '</b><div>' + esc(x.contoh) + '</div></div>';
+    });
+    h += '</div>';
+  }
+
+  if ((DB.fonik || []).length && u){
+    var set = DB.fonik.filter(function(f){ return String(f.set) === 'abcdefghij'.charAt((u.no||1)-1); })[0];
+    if (set){
+      h += '<div class="card masuk"><h2>Jadual Fonik DK &middot; set ' + esc(set.set) + '</h2>'
+        + '<p style="margin:0;font-size:1.05rem;font-weight:600">' + esc(set.bunyi) + '</p>'
+        + '<p class="muted" style="margin:8px 0 0">Appendix B, Dokumen Kurikulum KP2027.</p></div>';
+    }
   }
   $('infoMinggu').innerHTML = h;
 }
@@ -953,25 +1129,34 @@ function jana(){
   if (w.status !== 'PDP')
     return lapor('Minggu '+w.minggu+' ialah '+namaStatus(w.status)+'. Tiada Standard Pembelajaran untuk dijana. Sila pilih minggu PdP.', 'err');
   if (!$('jKelas').value) return lapor('Sila pilih kelas dahulu.', 'err');
-
-  var fokus = $('jFokus').value, sokong = $('jSokong').value;
-  var kodF = w['sp_' + fokus.toLowerCase()];
-  var F = spInfo(kodF);
-  if (!F) return lapor('Tiada Standard Pembelajaran '+fokus+' bagi minggu ini.', 'err');
-  var S = (sokong && sokong !== fokus) ? spInfo(w['sp_' + sokong.toLowerCase()]) : null;
   var u = unitInfo(w.unit) || {};
   lapor('');
 
-  var sk = F.standard_kandungan, sp = F.kod + ' ' + F.standard_pembelajaran;
-  var kem = fokus;
-  if (S){
-    sk += '\n' + S.standard_kandungan;
-    sp += '\n' + S.kod + ' ' + S.standard_pembelajaran;
-    kem += ' + ' + sokong;
+  var sk, sp, kem, F, S = null;
+
+  if ($('jFokus').value === 'LanguageArts'){
+    F = (DB.la || []).filter(function(a){ return a.kod === $('jLa').value; })[0];
+    if (!F) return lapor('Pilih hasil pembelajaran Language Arts.', 'err');
+    sk = 'Language Arts (component)';
+    sp = F.kod + ' ' + F.standard_pembelajaran;
+    kem = 'Language Arts';
+  } else {
+    var fokus = $('jFokus').value, sokong = $('jSokong').value;
+    F = spInfo(w['sp_' + fokus.toLowerCase()]);
+    if (!F) return lapor('Tiada Standard Pembelajaran '+fokus+' bagi minggu ini.', 'err');
+    S = (sokong && sokong !== fokus) ? spInfo(w['sp_' + sokong.toLowerCase()]) : null;
+    sk = F.standard_kandungan;
+    sp = F.kod + ' ' + F.standard_pembelajaran;
+    kem = fokus;
+    if (S){
+      sk += '\n' + S.standard_kandungan;
+      sp += '\n' + S.kod + ' ' + S.standard_pembelajaran;
+      kem += ' + ' + sokong;
+    }
   }
 
-  var ob = F.objektif.split('\n').map(function(x,i){ return (i+1)+'. '+x; }).join('\n');
-  var objektif = 'By the end of the lesson, pupils will be able to:\n' + ob;
+  var objektif = 'By the end of the lesson, pupils will be able to:\n'
+    + F.objektif.split('\n').map(function(x,i){ return (i+1)+'. '+x; }).join('\n');
 
   var ak = [];
   ak.push('SET INDUCTION (5 minutes)');
@@ -979,15 +1164,19 @@ function jana(){
   ak.push('');
   ak.push('LESSON DEVELOPMENT (45 minutes)');
   F.langkah.split('\n').forEach(function(x,i){ ak.push('  Step '+(i+1)+': '+x); });
-  if (S){
-    ak.push('  Step 4 ('+sokong+'): ' + S.langkah.split('\n')[0]);
-  }
+  if (S) ak.push('  Step 4 ('+$('jSokong').value+'): ' + S.langkah.split('\n')[0]);
   ak.push('');
   ak.push('CLOSURE (10 minutes)');
   F.penutup.split('\n').forEach(function(x,i){ ak.push('  '+(i+1)+'. '+x); });
 
-  var pbd = 'TP1 ' + F.tp1 + '\nTP2 ' + F.tp2 + '\nTP3 ' + F.tp3
-          + '\n\nAssessment methods: observation, oral response and pupils\u2019 written work.';
+  var tp = (kem === 'Language Arts') ? (DB.laTp || {}) : F;
+  var PL = DB.pl || {};
+  function barisPl(n){
+    var nama = PL[n] ? PL[n][0] : '';
+    return 'PL' + n + (nama ? ' ' + nama : '') + ' \u2014 ' + (tp['tp'+n] || '');
+  }
+  var pbd = barisPl(1) + '\n' + barisPl(2) + '\n' + barisPl(3)
+    + '\n\nAssessment methods: observation, oral response and pupils\u2019 written work.';
 
   RPH = {
     minggu: w.minggu, hari: $('jHari').value, tarikh: $('jTarikh').value,
@@ -997,10 +1186,14 @@ function jana(){
     tajuk: u.tema || '-',
     kemahiran: kem, standard_kandungan: sk, standard_pembelajaran: sp,
     objektif: objektif,
-    kriteria_kejayaan: F.kriteria_kejayaan.split('\n').map(function(x){ return '• '+x; }).join('\n'),
+    kriteria_kejayaan: F.kriteria_kejayaan.split('\n').map(function(x){ return '\u2022 '+x; }).join('\n'),
     aktiviti: ak.join('\n'),
     bbm: F.bbm + (u.muka_surat ? ' \u00b7 Bright Minds textbook pp. ' + u.muka_surat : ''),
-    emk: F.emk, nilai: F.nilai, kbat: F.kbat, pbd: pbd, refleksi: '',
+    emk: u.value_added || '-',
+    nilai: u.character_building || '-',
+    kompetensi: (kem === 'Language Arts') ? 'Communication; Multiliteracies' : (F.kompetensi || ''),
+    kbat: F.kbat || 'Relating and responding to the lesson content',
+    pbd: pbd, refleksi: '',
     guru: $('tGuru').value || LOKAL.guru || ''
   };
 
@@ -1010,6 +1203,7 @@ function jana(){
   $('eBbm').value      = RPH.bbm;
   $('eEmk').value      = RPH.emk;
   $('eNilai').value    = RPH.nilai;
+  $('eKomp').value     = RPH.kompetensi;
   $('eKbat').value     = RPH.kbat;
   $('ePbd').value      = RPH.pbd;
   $('eRefleksi').value = '';
@@ -1026,6 +1220,7 @@ function ambilSuntingan(){
   RPH.bbm = $('eBbm').value;
   RPH.emk = $('eEmk').value;
   RPH.nilai = $('eNilai').value;
+  RPH.kompetensi = $('eKomp').value;
   RPH.kbat = $('eKbat').value;
   RPH.pbd = $('ePbd').value;
   RPH.refleksi = $('eRefleksi').value;
@@ -1052,7 +1247,7 @@ function lukis(){
   h += '<div class="ttl">'
      + '<div class="sek">'+esc(sekolah)+'</div>'
      + '<div class="rph">DAILY LESSON PLAN &middot; RANCANGAN PENGAJARAN HARIAN</div>'
-     + '<div class="sub">English Year 1 &middot; School Curriculum 2027 (KP2027)</div>'
+     + '<div class="sub">English Year 1 &middot; KP2027 &middot; CEFR Pre-A1</div>'
      + '</div>';
   if (LOGO) h += '<img src="'+LOGO+'" alt="" style="visibility:hidden">';
   h += '</div>';
@@ -1061,16 +1256,17 @@ function lukis(){
      + p2('Week', 'Week ' + RPH.minggu, 'Day / Date', (EN_HARI[RPH.hari]||RPH.hari) + ' \u00b7 ' + tarikhPanjang(RPH.tarikh))
      + p2('Time', RPH.masa, 'Subject', 'English')
      + p2('Class', RPH.kelas, 'No. of pupils', RPH.bil_murid + ' pupils')
-     + p2('Theme / Unit', RPH.unit, 'Focus Skill', RPH.kemahiran)
+     + p2('Theme', RPH.tajuk, 'Unit', RPH.unit)
+     + p2('Focus Skill', RPH.kemahiran, 'Competence', RPH.kompetensi)
      + p1('Content Standard', RPH.standard_kandungan, 'ml')
      + p1('Learning Standard', RPH.standard_pembelajaran, 'ml')
      + p1('Learning Objectives', RPH.objektif, 'ml')
      + p1('Success Criteria', RPH.kriteria_kejayaan, 'ml')
      + p1('Lesson Activities', RPH.aktiviti, 'akt')
      + p1('Teaching Aids', RPH.bbm, 'ml')
-     + p2('Moral Values', RPH.nilai, 'EMK', RPH.emk)
+     + p2('Character Building', RPH.nilai, 'Value-Added Element', RPH.emk)
      + p1('HOTS', RPH.kbat)
-     + p1('Assessment (PBD)', RPH.pbd, 'ml')
+     + p1('Performance Standards (DK)', RPH.pbd, 'ml')
      + p1('Reflection', RPH.refleksi || '\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026\u2026', 'ml')
      + '</table>'
      + '<div class="sain"><div>Prepared by: '+esc(RPH.guru || '')+'</div>'
@@ -1094,6 +1290,8 @@ function muatkanSkala(){
   $('cetakWrap').style.height = (tinggi * skalaSkrin + 4) + 'px';
 }
 function sebelumCetak(){
+  var j = $('jadualIsi');
+  if (j){ j.style.transform = 'none'; $('jadualWrap').style.height = 'auto'; }
   var c = $('cetakIsi');
   c.style.transform = skalaCetak < 1 ? 'scale(' + skalaCetak + ')' : 'none';
   $('cetakWrap').style.height = 'auto';
@@ -1104,12 +1302,13 @@ function sebelumCetak(){
   }
 }
 function selepasCetak(){
+  if ($('jadualIsi')) skalaJadual();
   if (RPH) muatkanSkala();
   if ($('wsIsi').innerHTML) skalaWsKira();
 }
 window.addEventListener('beforeprint', sebelumCetak);
 window.addEventListener('afterprint', selepasCetak);
-window.addEventListener('resize', function(){ if (RPH) muatkanSkala(); if ($('wsIsi').innerHTML) skalaWsKira(); });
+window.addEventListener('resize', function(){ if (RPH) muatkanSkala(); if ($('wsIsi').innerHTML) skalaWsKira(); if ($('jadualIsi')) skalaJadual(); });
 
 function simpan(){
   ambilSuntingan();
@@ -1837,6 +2036,21 @@ var WS_PETA = {
  '4.3.3':['about_me','copy_words','label_picture']
 };
 
+/* ---- Language Arts: bahan khusus komponen DK ---- */
+var LA_CERITA = [
+ {t:'At the Park', e:'🏞️', w:[['boy','👦'],['girl','👧'],['dog','🐶'],['tree','🌳'],['ball','⚽'],['bird','🐦']]},
+ {t:'My Family Day', e:'👨‍👩‍👧', w:[['mother','👩'],['father','👨'],['baby','👶'],['cat','🐱'],['house','🏠'],['car','🚗']]},
+ {t:'The Little Farm', e:'🚜', w:[['cow','🐄'],['hen','🐔'],['duck','🦆'],['farmer','🧑‍🌾'],['barn','🏚️'],['corn','🌽']]},
+ {t:'Rainy Day', e:'🌧️', w:[['rain','🌧️'],['umbrella','☂️'],['boots','🥾'],['puddle','💧'],['frog','🐸'],['window','🪟']]}
+];
+var LA_RASA = [['happy','😀'],['sad','😢'],['surprised','😮'],['excited','🤩']];
+var LA_LAGU = [
+ {t:'Head, Shoulders, Knees and Toes', b:[['Head','🧑'],['Shoulders','💪'],['Knees','🦵'],['Toes','🦶']]},
+ {t:'If You Are Happy', b:[['Clap your hands','👏'],['Stamp your feet','🦶'],['Nod your head','🙂'],['Shout hooray','🎉']]},
+ {t:'The Wheels on the Bus', b:[['Wheels go round','🚌'],['Wipers swish','🌧️'],['Horn goes beep','📢'],['Doors open','🚪']]},
+ {t:'Walking in the Jungle', b:[['Walking','🚶'],['Stop and listen','👂'],['A lion roars','🦁'],['Run away','🏃']]}
+];
+
 /* Tahap Penguasaan (TP) yang disasarkan oleh setiap worksheet.
    Huraian TP diambil terus daripada Standard Prestasi dalam Dokumen Kurikulum (DK) KP2027.
    Jangan tulis "DSKP" di mana-mana - istilah itu sudah diganti dengan DK.
@@ -1867,12 +2081,14 @@ function wsTp(kod, jenis){
 }
 function kotakPbd(S, jenis){
   var fokus = wsTp(S.kod, jenis);
-  var h = '<div class="pbd"><div class="pbdT"><span>PBD &middot; Standard Prestasi (DK KP2027)</span>'
-        + '<span>Tahap diuji: TP' + fokus + '</span></div>';
+  var PL = DB.pl || {};
+  var h = '<div class="pbd"><div class="pbdT"><span>Performance Standards &middot; DK KP2027</span>'
+        + '<span>Assessed: PL' + fokus + '</span></div>';
   [1,2,3].forEach(function(n){
+    var nama = PL[n] ? PL[n][0] : '';
     h += '<div class="pbdR' + (n === fokus ? ' fokus' : '') + '">'
-       + '<span class="tpN">TP' + n + '</span>'
-       + '<span class="tpD">' + esc(S['tp' + n]) + '</span>'
+       + '<span class="tpN">PL' + n + '</span>'
+       + '<span class="tpD">' + (nama ? '<b>' + esc(nama) + '</b> &middot; ' : '') + esc(S['tp' + n]) + '</span>'
        + '<span class="tpK"></span></div>';
   });
   return h + '</div>';
@@ -1880,13 +2096,35 @@ function kotakPbd(S, jenis){
 
 
 
+/* ---- Language Arts sebagai pilihan kemahiran dalam Worksheet & Main ---- */
+function laSebagaiSp(kod){
+  var a = (DB.la || []).filter(function(x){ return x.kod === kod; })[0];
+  if (!a) return null;
+  var t = DB.laTp || {};
+  return {kod:a.kod, kemahiran:'Language Arts', standard_kandungan:'Language Arts (component)',
+          standard_pembelajaran:a.standard_pembelajaran,
+          tp1:t.tp1 || '', tp2:t.tp2 || '', tp3:t.tp3 || ''};
+}
+function isiLaPilih(idSel){
+  var el = $(idSel);
+  if (el.innerHTML) return;
+  el.innerHTML = (DB.la || []).map(function(a){
+    var t = a.standard_pembelajaran;
+    return '<option value="'+esc(a.kod)+'">'+esc(a.kod)+' · '+esc(t.length>54 ? t.slice(0,52)+'...' : t)+'</option>';
+  }).join('');
+}
+
 /* ===== 7c. SKRIN WORKSHEET ===== */
 var wsTajuk = '', wsKod = '', skalaWs = 1;
 
 function wsKemahiranSp(){
   var w = mgg($('wMinggu').value);
-  if (!w) return null;
-  return w.status === 'PDP' ? spInfo(w['sp_' + $('wFokus').value.toLowerCase()]) : null;
+  if (!w || w.status !== 'PDP') return null;
+  if ($('wFokus').value === 'LanguageArts'){
+    isiLaPilih('wLa');
+    return laSebagaiSp($('wLa').value || 'LA1');
+  }
+  return spInfo(w['sp_' + $('wFokus').value.toLowerCase()]);
 }
 
 function wsPilih(){
@@ -1905,6 +2143,9 @@ function wsPilih(){
     + '<div style="margin-top:8px"><code style="background:#EEEAFB;padding:2px 7px;border-radius:6px;color:var(--utama-t);font-weight:700">'
     + esc(S.kod) + '</code> ' + esc(S.standard_pembelajaran) + '</div>';
   var senarai = WS_PETA[S.kod] || [];
+  var laP = $('wFokus').value === 'LanguageArts';
+  $('wLa').classList.toggle('hide', !laP);
+  $('wLblLa').classList.toggle('hide', !laP);
   $('wJenis').innerHTML = senarai.map(function(t){
     return '<option value="' + t + '">' + esc(WS_TPL[t].nama) + '</option>';
   }).join('');
@@ -1977,6 +2218,69 @@ function skalaWsKira(){
   $('wsWrap').style.height = (tinggi * sk + 4) + 'px';
 }
 
+
+/* ---- 4 worksheet Language Arts ---- */
+WS_TPL.la_name = {nama:'Namakan watak dalam cerita', fn:function(u){
+  var c = satu(LA_CERITA);
+  var w = ambil(c.w, 6);
+  return '<p class="ara2">Story: <b>' + esc(c.t) + '</b> ' + c.e
+    + '</p><p class="ara2">Look at each picture from the story. Write its name.</p><div class="grid3">'
+    + w.map(function(k){ return '<div class="sel"><div class="gmbJ">'+k[1]+'</div><div class="grKecil"></div></div>'; }).join('')
+    + '</div><div class="bank">' + acak(w).map(function(k){ return '<span class="bkata">'+esc(k[0])+'</span>'; }).join('') + '</div>';
+}};
+
+WS_TPL.la_react = {nama:'Reaksi terhadap cerita', fn:function(u){
+  var c = satu(LA_CERITA);
+  var bhg = ['At the beginning of the story', 'In the middle of the story',
+             'When the problem happens', 'At the end of the story'];
+  var h = '<p class="ara2">Story: <b>' + esc(c.t) + '</b> ' + c.e
+        + '</p><p class="ara2">Listen to the story. Circle how you feel at each part.</p>';
+  bhg.forEach(function(x){
+    h += '<div class="tkr" style="border-bottom:1.5px solid #c9d3da"><span class="tks" style="flex:1">'+esc(x)+'</span>'
+       + LA_RASA.map(function(r){ return '<span class="bulP" style="font-size:26px;padding:4px 10px">'+r[1]+'</span>'; }).join('')
+       + '</div>';
+  });
+  h += '<p class="ara2">Say one word about the story.</p>' + garis(1)
+     + '<p class="ara2">Draw your favourite part.</p><div class="lukis"></div>';
+  return h;
+}};
+
+WS_TPL.la_like = {nama:'Suka atau tidak cerita ini', fn:function(u){
+  var c = satu(LA_CERITA);
+  return '<p class="ara2">Story: <b>' + esc(c.t) + '</b> ' + c.e + '</p>'
+    + '<p class="ara2">Do you like this story? Colour your answer.</p>'
+    + '<div class="duaKotak"><div class="kk" style="text-align:center;padding:14px">'
+    + '<div style="font-size:60px;line-height:1">👍</div><div class="kkT" style="border:0">Yes, I like it</div></div>'
+    + '<div class="kk" style="text-align:center;padding:14px">'
+    + '<div style="font-size:60px;line-height:1">👎</div><div class="kkT" style="border:0">No, not for me</div></div></div>'
+    + '<p class="ara2">Colour the stars. How good is the story?</p>'
+    + '<div style="text-align:center;font-size:46px;letter-spacing:10px">☆ ☆ ☆ ☆ ☆</div>'
+    + '<p class="ara2">Write one word about the story.</p>' + garis(1)
+    + '<p class="ara2">Draw the part you like best.</p><div class="lukis"></div>';
+}};
+
+WS_TPL.la_song = {nama:'Lembaran lagu aksi', fn:function(u){
+  var s2 = satu(LA_LAGU);
+  var h = '<p class="ara2">Action song: <b>' + esc(s2.t) + '</b></p>'
+        + '<p class="ara2">Sing with your teacher. Do the action. Tick when you can do it.</p>';
+  s2.b.forEach(function(b){
+    h += '<div class="cue"><span class="ksE" style="font-size:34px">'+b[1]+'</span>'
+       + '<span class="cueT" style="flex:1">'+esc(b[0])+'</span><span class="tkb"></span></div>';
+  });
+  h += '<p class="ara2">Draw yourself singing the song.</p><div class="lukis"></div>';
+  return h;
+}};
+
+WS_PETA.LA1 = ['la_name','label_picture'];
+WS_PETA.LA2 = ['la_react'];
+WS_PETA.LA3 = ['la_like'];
+WS_PETA.LA4 = ['la_react','la_name'];
+WS_PETA.LA5 = ['la_song'];
+WS_TP.LA1 = 1; WS_TP.LA2 = 2; WS_TP.LA3 = 2; WS_TP.LA4 = 3; WS_TP.LA5 = 3;
+WS_TAJUK_EN.la_name = 'Who and What in the Story';
+WS_TAJUK_EN.la_react = 'How Do You Feel?';
+WS_TAJUK_EN.la_like = 'My Story Review';
+WS_TAJUK_EN.la_song = 'Our Action Song';
 
 /* ================= FASA 3 — AKTIVITI INTERAKTIF =================
    App menyebut perkataan Bahasa Inggeris sendiri menggunakan suara
@@ -2180,6 +2484,23 @@ like_not: {nama:'Like It or Not', jenis:'suka', fn:function(u){
 }}
 };
 
+MAIN_TPL.action_song = {nama:'Sing & Act', jenis:'sebut', fn:function(u){
+  var l = satu(LA_LAGU);
+  return l.b.concat(l.b).slice(0,6).map(function(b){
+    return {ara:'Tap Listen, then sing and do the action.', sebut:b[0], soal:b[1], teks:b[0] + '!'};
+  });
+}};
+MAIN_TPL.story_feel = {nama:'How Do They Feel?', jenis:'pilih', fn:function(u){
+  return [0,1,2,3,0,1].map(function(i){
+    var r = LA_RASA[i % LA_RASA.length];
+    var lain = ambil(LA_RASA.filter(function(x){ return x[0] !== r[0]; }), 2);
+    return {ara:'Listen to the story line. Tap the feeling.',
+      sebut:'The child is ' + r[0] + '.', soal:'🔊',
+      pilihan:acak([r].concat(lain)).map(function(x){
+        return {h:'<span class="em">'+x[1]+'</span><span>'+esc(x[0])+'</span>', betul:x[0]===r[0]}; })};
+  });
+}};
+
 var MAIN_PETA = {
  '1.1.1':['first_sound','catch_sound','balloon_pop'],
  '1.2.1':['listen_tap','balloon_pop','count_tap','memory_match'],
@@ -2204,7 +2525,12 @@ var MAIN_PETA = {
  '4.2.1':['build_sentence'],
  '4.2.2':['build_word','balloon_pop'],
  '4.2.3':['build_sentence'],
- '4.3.3':['build_sentence','say_with_me','spin_say']
+ '4.3.3':['build_sentence','say_with_me','spin_say'],
+ 'LA1':['match_picture','memory_match','listen_tap'],
+ 'LA2':['story_feel','say_with_me'],
+ 'LA3':['like_not','story_feel'],
+ 'LA4':['build_sentence','say_with_me'],
+ 'LA5':['action_song']
 };
 
 /* konfeti ringkas untuk jawapan betul */
@@ -2233,6 +2559,10 @@ var G = {senarai:[], i:0, skor:0, jenis:'', papar:''};
 function gSp(){
   var w = mgg($('gMinggu').value);
   if (!w || w.status !== 'PDP') return null;
+  if ($('gFokus').value === 'LanguageArts'){
+    isiLaPilih('gLa');
+    return laSebagaiSp($('gLa').value || 'LA1');
+  }
   return spInfo(w['sp_' + $('gFokus').value.toLowerCase()]);
 }
 
@@ -2254,6 +2584,9 @@ function gPilih(){
   $('gSp').innerHTML = '<div class="mainTag"><span class="pill">Unit ' + esc(u.no) + ' &middot; ' + esc(u.tajuk) + '</span>'
     + '<span class="pill kuning">' + esc(S.kod) + '</span></div>'
     + '<p class="muted" style="margin:6px 0 0">' + esc(S.standard_pembelajaran) + '</p>';
+  var laG = $('gFokus').value === 'LanguageArts';
+  $('gLa').classList.toggle('hide', !laG);
+  $('gLblLa').classList.toggle('hide', !laG);
   $('gJenis').innerHTML = (MAIN_PETA[S.kod] || []).map(function(t){
     return '<option value="' + t + '">' + esc(MAIN_TPL[t].nama) + '</option>'; }).join('');
 }
@@ -2583,15 +2916,402 @@ function mainKeluar(){
   window.scrollTo(0,0);
 }
 
+/* ================= PBD — REKOD PERKEMBANGAN MURID =================
+   Tekan PL1, PL2 atau PL3 untuk setiap murid. Perubahan dikumpul dahulu,
+   kemudian dihantar sekali gus supaya tidak membebankan Google Sheet.
+   Perubahan yang belum disimpan disalin ke telefon, jadi ia tidak hilang
+   jika talian terputus atau app ditutup. */
+var MURID = [], REKOD = {}, UBAH = {};
+try { UBAH = JSON.parse(localStorage.getItem('erph_pbd_ubah') || '{}'); } catch(e){ UBAH = {}; }
+
+function simpanUbahLokal(){
+  try { localStorage.setItem('erph_pbd_ubah', JSON.stringify(UBAH)); } catch(e){}
+}
+function bilUbah(){ return Object.keys(UBAH).length; }
+
+function semuaSp(kem){
+  if (kem === 'Language Arts')
+    return (DB.la || []).map(function(a){
+      return {kod:a.kod, kemahiran:'Language Arts', standard_pembelajaran:a.standard_pembelajaran}; });
+  return (DB.sp || []).filter(function(x){ return x.kemahiran === kem; });
+}
+function spSemuaKemahiran(){
+  var l = [];
+  ['Listening','Speaking','Reading','Writing','Language Arts'].forEach(function(k){
+    semuaSp(k).forEach(function(x){ l.push(x); });
+  });
+  return l;
+}
+function kunciPbd(muridId, kod){ return muridId + '|' + kod + '|' + $('bSesi').value; }
+function plKini(muridId, kod){
+  var k = kunciPbd(muridId, kod);
+  if (UBAH[k]) return Number(UBAH[k].pl);
+  return REKOD[k] ? Number(REKOD[k]) : 0;
+}
+function setPl(muridId, kod, pl, m, sp){
+  var k = kunciPbd(muridId, kod);
+  if (plKini(muridId, kod) === pl){      // tekan sekali lagi = buang tanda
+    pl = 0;
+  }
+  if (pl === 0 && !REKOD[k]) delete UBAH[k];
+  else UBAH[k] = {kelas:$('bKelas').value, sesi:$('bSesi').value, murid_id:muridId,
+                  nama:m.nama, kod:kod, kemahiran:sp.kemahiran, pl:pl};
+  simpanUbahLokal();
+}
+
+function pbdSedia(){
+  if (!$('bKelas').innerHTML){
+    $('bKelas').innerHTML = (DB.kelas || []).map(function(k){
+      return '<option value="'+esc(k.kelas)+'">'+esc(k.kelas)+'</option>'; }).join('');
+  }
+  if (!$('bSp').innerHTML) isiSpPbd();
+  muatMurid();
+}
+
+function isiSpPbd(){
+  var l = semuaSp($('bFokus').value);
+  $('bSp').innerHTML = l.map(function(x){
+    var t = x.standard_pembelajaran;
+    return '<option value="'+esc(x.kod)+'">'+esc(x.kod)+' · '+esc(t.length>48 ? t.slice(0,46)+'...' : t)+'</option>';
+  }).join('');
+  lukisPbd();
+}
+
+function muatMurid(){
+  var kelas = $('bKelas').value;
+  if (!kelas) return;
+  $('bSenarai').innerHTML = '<div class="card"><div class="skel"></div><div class="skel" style="width:70%"></div></div>';
+  Promise.all([api({action:'listMurid', kelas:kelas}),
+                api({action:'getPbd', kelas:kelas, sesi:$('bSesi').value})])
+    .then(function(hasil){
+      MURID = hasil[0] || [];
+      REKOD = {};
+      (hasil[1] || []).forEach(function(r){ REKOD[kunciPbd(r.murid_id, r.kod)] = r.pl; });
+      $('bNama').value = MURID.map(function(m){ return m.nama; }).join('\n');
+      $('bMurid').innerHTML = MURID.map(function(m){
+        return '<option value="'+esc(m.id)+'">'+esc(m.nama)+'</option>'; }).join('');
+      lukisPbd();
+    }).catch(function(e){
+      $('bSenarai').innerHTML = '';
+      lapor(e.message, 'err');
+    });
+}
+
+function ringkasPbd(){
+  var jum = MURID.length * spSemuaKemahiran().length;
+  var isi = Object.keys(REKOD).length;
+  var u = bilUbah();
+  $('bRingkas').innerHTML = MURID.length
+    ? '<span class="pill">' + MURID.length + ' murid</span>'
+      + '<span class="pill">' + isi + ' rekod tersimpan</span>'
+      + (u ? '<span class="pill kuning">' + u + ' belum disimpan</span>' : '')
+    : '<div class="note" style="margin:10px 0 0">Belum ada senarai murid bagi kelas ini. Isi di kad Senarai Murid di bawah.</div>';
+}
+
+function butangPl(muridId, kod, m, sp){
+  var kini = plKini(muridId, kod);
+  return '<span class="plSet">' + [1,2,3].map(function(n){
+    return '<button class="plBtn' + (kini === n ? ' on' + n : '') + '" data-m="'+esc(muridId)
+         + '" data-k="'+esc(kod)+'" data-p="'+n+'">PL'+n+'</button>';
+  }).join('') + '</span>';
+}
+
+function lukisPbd(){
+  ringkasPbd();
+  var mod = modPbd();
+
+  if (mod === 'kemahiran'){
+    var kod = $('bSp').value;
+    var sp = semuaSp($('bFokus').value).filter(function(x){ return x.kod === kod; })[0];
+    if (!sp){ $('bSenarai').innerHTML = ''; return; }
+    $('bSpTeks').textContent = sp.standard_pembelajaran;
+    $('bSenarai').innerHTML = (MURID.length ? barPukal('Tanda semua ' + MURID.length + ' murid sekaligus') : '')
+      + MURID.map(function(m){
+          return '<div class="mBaris"><span class="nm2">'+esc(m.nama)+'</span>'
+               + butangPl(m.id, kod, m, sp) + '</div>';
+        }).join('') + barSimpan();
+  }
+
+  if (mod === 'murid'){
+    var id = $('bMurid').value;
+    var m2 = MURID.filter(function(x){ return x.id === id; })[0];
+    if (!m2){ $('bSenaraiSp').innerHTML = ''; return; }
+    var h = '';
+    ['Listening','Speaking','Reading','Writing','Language Arts'].forEach(function(k){
+      var l = semuaSp(k);
+      if (!l.length) return;
+      h += '<div class="card"><h2>'+esc(k)+'</h2>' + l.map(function(sp2){
+        return '<div class="mBaris" style="box-shadow:none;border:0;border-bottom:1px solid var(--garis);border-radius:0;padding:9px 0;margin:0">'
+             + '<span class="nm2" style="font-size:.84rem;font-weight:500">'
+             + '<span class="kod2">'+esc(sp2.kod)+'</span> '
+             + esc(sp2.standard_pembelajaran.slice(0,70)) + '</span>'
+             + butangPl(m2.id, sp2.kod, m2, sp2) + '</div>';
+      }).join('') + '</div>';
+    });
+    $('bSenaraiSp').innerHTML = barPukal('Tanda semua 29 SP untuk ' + m2.nama)
+      + h + barSimpan();
+  }
+
+  if (mod === 'analisis') return lukisAnalisis();
+  pasangPl();
+}
+
+/* Tanda pukal: satu tekan menanda semua murid bagi SP semasa,
+   atau semua SP bagi murid semasa. Perubahan masih boleh dibuat asal
+   kerana ia belum dihantar ke Google Sheet. */
+function barPukal(label){
+  return '<div class="card noprint pukal"><div class="pukalT">' + esc(label) + '</div>'
+    + '<div class="pukalB">'
+    + [1,2,3].map(function(n){
+        return '<button class="plBtn besar" data-pukal="'+n+'">PL'+n+'</button>'; }).join('')
+    + '<button class="plBtn besar kosong" data-pukal="0">Kosong</button>'
+    + '</div></div>';
+}
+
+function tandaPukal(pl){
+  var mod = modPbd();
+  if (mod === 'kemahiran'){
+    var kod = $('bSp').value;
+    var sp = semuaSp($('bFokus').value).filter(function(x){ return x.kod === kod; })[0];
+    if (!sp) return;
+    MURID.forEach(function(m){ pukalSatu(m, sp, pl); });
+  } else if (mod === 'murid'){
+    var m2 = MURID.filter(function(x){ return x.id === $('bMurid').value; })[0];
+    if (!m2) return;
+    spSemuaKemahiran().forEach(function(sp2){ pukalSatu(m2, sp2, pl); });
+  }
+  simpanUbahLokal();
+  lukisPbd();
+}
+
+/* Tetapkan terus, bukan togol — supaya tekan "Semua PL3" dua kali tidak membatalkannya. */
+function pukalSatu(m, sp, pl){
+  var k = kunciPbd(m.id, sp.kod);
+  if (pl === 0){
+    if (REKOD[k]) UBAH[k] = {kelas:$('bKelas').value, sesi:$('bSesi').value, murid_id:m.id,
+                             nama:m.nama, kod:sp.kod, kemahiran:sp.kemahiran, pl:0};
+    else delete UBAH[k];
+    return;
+  }
+  if (Number(REKOD[k]) === pl) { delete UBAH[k]; return; }
+  UBAH[k] = {kelas:$('bKelas').value, sesi:$('bSesi').value, murid_id:m.id,
+             nama:m.nama, kod:sp.kod, kemahiran:sp.kemahiran, pl:pl};
+}
+
+function buatAsal(){
+  UBAH = {}; simpanUbahLokal(); lukisPbd();
+  lapor('Perubahan yang belum disimpan dibatalkan.', 'ok');
+}
+
+function modPbd(){
+  var b = document.querySelector('.segmen button[data-pbd].on');
+  return b ? b.dataset.pbd : 'kemahiran';
+}
+
+function barSimpan(){
+  var u = bilUbah();
+  if (!u) return '';
+  return '<div class="simpanBar"><div class="btns" style="margin:0">'
+    + '<button class="btn3" id="btnBuatAsal">Buat asal</button>'
+    + '<button class="btn" id="btnSimpanPbd">Simpan ' + u + '</button></div></div>';
+}
+
+function pasangPl(){
+  Array.prototype.forEach.call(document.querySelectorAll('.plBtn'), function(b){
+    b.onclick = function(){
+      var id = b.dataset.m, kod = b.dataset.k, pl = +b.dataset.p;
+      var m = MURID.filter(function(x){ return x.id === id; })[0];
+      var sp = spSemuaKemahiran().filter(function(x){ return x.kod === kod; })[0];
+      if (!m || !sp) return;
+      setPl(id, kod, pl, m, sp);
+      lukisPbd();
+    };
+  });
+  if ($('btnSimpanPbd')) $('btnSimpanPbd').onclick = simpanPbd;
+  if ($('btnBuatAsal')) $('btnBuatAsal').onclick = buatAsal;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pukal]'), function(b){
+    b.onclick = function(){ tandaPukal(+b.dataset.pukal); };
+  });
+}
+
+function simpanPbd(){
+  var senarai = Object.keys(UBAH).map(function(k){ return UBAH[k]; });
+  if (!senarai.length) return;
+  var btn = $('btnSimpanPbd');
+  sibuk(btn, true, 'Menyimpan...');
+  apiPost({action:'savePbd', rekod:senarai, guru:$('tGuru').value || LOKAL.guru || ''})
+    .then(function(){
+      senarai.forEach(function(x){
+        var k = x.murid_id + '|' + x.kod + '|' + x.sesi;
+        if (Number(x.pl)) REKOD[k] = x.pl; else delete REKOD[k];
+      });
+      UBAH = {}; simpanUbahLokal();
+      lapor(senarai.length + ' rekod disimpan.', 'ok');
+      lukisPbd();
+    }).catch(function(e){
+      sibuk(btn, false);
+      lapor('Gagal menyimpan: ' + e.message + ' Perubahan masih tersimpan dalam telefon.', 'err');
+    });
+}
+
+function simpanSenaraiMurid(){
+  var kelas = $('bKelas').value;
+  if (!kelas) return lapor('Pilih kelas dahulu.', 'err');
+  var nama = $('bNama').value.split('\n').map(function(x){ return x.trim(); })
+             .filter(function(x){ return x.length; });
+  if (!nama.length) return lapor('Masukkan sekurang-kurangnya satu nama murid.', 'err');
+  var btn = $('btnSimpanMurid');
+  sibuk(btn, true, 'Menyimpan...');
+  apiPost({action:'saveMurid', kelas:kelas, senarai:nama}).then(function(d){
+    sibuk(btn, false);
+    lapor(d.bil + ' nama murid disimpan untuk ' + kelas + '.', 'ok');
+    muatMurid();
+  }).catch(function(e){ sibuk(btn, false); lapor(e.message, 'err'); });
+}
+
+var KEM5 = ['Listening','Speaking','Reading','Writing','Language Arts'];
+var KEM5P = ['L','S','R','W','LA'];
+
+/* PL keseluruhan bagi satu murid dalam satu kemahiran = purata rekod
+   yang ada bagi kemahiran itu, dibundarkan. Kosong jika belum direkod. */
+function plKemahiran(muridId, kem){
+  var l = semuaSp(kem), jum = 0, bil = 0;
+  l.forEach(function(sp){
+    var pl = plKini(muridId, sp.kod);
+    if (pl){ jum += pl; bil++; }
+  });
+  return bil ? {pl: Math.round(jum / bil), bil: bil, jum: l.length} : null;
+}
+
+function jadualKelas(){
+  if (!MURID.length) return '<div class="card"><p class="muted" style="margin:0">Belum ada senarai murid.</p></div>';
+  var kelas = $('bKelas').value;
+  var sekolah = $('tSekolah').value || DB.tetapan.nama_sekolah || '';
+  var tk = $('bTarikh').value;
+  if (tk){
+    var x = tk.split('-');
+    tk = (+x[2]) + '/' + (+x[1]) + '/' + x[0];
+  }
+
+  var h = '<div class="jTajuk">'
+    + (LOGO ? '<img src="'+LOGO+'" alt="">' : '')
+    + '<div><div class="jT1">REKOD PERKEMBANGAN MURID (RPM) &middot; BAHASA INGGERIS TAHUN 1</div>'
+    + '<div class="jT2">'+esc(sekolah)+' &middot; <b>'+esc($('bSesi').value)+'</b>'
+    + ' &middot; Kelas <b>'+esc(kelas)+'</b>' + (tk ? ' &middot; ' + esc(tk) : '') + '</div></div></div>'
+    + '<table class="jadKelas"><thead><tr><th class="bil">#</th><th class="nm">Nama Murid</th>'
+    + KEM5.map(function(k,i){ return '<th>'+KEM5P[i]+'<span class="kec">'+esc(k)+'</span></th>'; }).join('')
+    + '<th>Kese-<br>luruhan</th></tr></thead><tbody>';
+
+  MURID.forEach(function(m, i){
+    var jum = 0, bil = 0, sel = '';
+    KEM5.forEach(function(k){
+      var r = plKemahiran(m.id, k);
+      if (r){ jum += r.pl; bil++; sel += '<td class="p'+r.pl+'">'+r.pl+'</td>'; }
+      else sel += '<td class="kosongSel">&ndash;</td>';
+    });
+    var kes = bil ? Math.round(jum / bil) : 0;
+    h += '<tr><td class="bil">'+(i+1)+'</td><td class="nm">'+esc(m.nama)+'</td>' + sel
+       + '<td class="' + (kes ? 'p'+kes+' tebal' : 'kosongSel') + '">' + (kes || '&ndash;') + '</td></tr>';
+  });
+
+  h += '</tbody><tfoot><tr><td colspan="2" class="nm">Bilangan murid di PL1 / PL2 / PL3</td>';
+  KEM5.forEach(function(k){
+    var c = {1:0,2:0,3:0};
+    MURID.forEach(function(m){ var r = plKemahiran(m.id, k); if (r) c[r.pl]++; });
+    h += '<td class="kira3">' + c[1] + '/' + c[2] + '/' + c[3] + '</td>';
+  });
+  h += '<td class="kira3">&nbsp;</td></tr></tfoot></table>'
+     + '<div class="jNota">PL1 KNOW &middot; PL2 UNDERSTAND &middot; PL3 DO (Dokumen Kurikulum KP2027). '
+     + 'PL bagi setiap kemahiran ialah purata semua Standard Pembelajaran yang telah direkod bagi kemahiran itu. '
+     + 'Tanda &ndash; bermakna belum direkod.</div>';
+  return h;
+}
+
+function skalaJadual(){
+  var isi = $('jadualIsi');
+  if (!isi) return;
+  isi.style.transform = 'none';
+  var lebar = $('jadualWrap').clientWidth - 20;
+  var sk = Math.min(1, lebar / A4_L);
+  isi.style.transform = 'scale(' + sk + ')';
+  $('jadualWrap').style.height = (isi.scrollHeight * sk + 4) + 'px';
+}
+
+function lukisAnalisis(){
+  $('bModAnalisis').innerHTML = '<div class="card noprint"><div class="skel"></div><div class="skel" style="width:60%"></div></div>';
+  api({action:'analisis', kelas:$('bKelas').value, sesi:$('bSesi').value}).then(function(a){
+    var h = '<div class="card noprint"><h2>Jadual Pencapaian Sekelas</h2>'
+      + '<p class="muted" style="margin:0 0 12px">Semua murid dan PL dicapai bagi kelima-lima kemahiran. Sesuai dicetak untuk fail panitia.</p>'
+      + '<button class="btn2" id="btnCetakJadual">Cetak jadual</button></div>'
+      + '<div id="jadualWrap"><div id="jadualIsi">' + jadualKelas() + '</div></div>'
+      + '<div class="card noprint"><h2>Taburan Tahap Penguasaan</h2>';
+    var kosong = true;
+    Object.keys(a.taburan).forEach(function(k){
+      var t = a.taburan[k], j = t[1] + t[2] + t[3];
+      if (!j) return;
+      kosong = false;
+      h += '<div class="pbdBar"><div class="tj"><span>'+esc(k)+'</span><span class="muted">'+j+' rekod</span></div><div class="jalur">'
+         + [1,2,3].map(function(n){
+             var pct = Math.round(t[n] / j * 100);
+             return pct ? '<span class="s'+n+'" style="width:'+pct+'%">'+(pct>13 ? t[n] : '')+'</span>' : ''; }).join('')
+         + '</div></div>';
+    });
+    if (kosong) h += '<p class="muted" style="margin:0">Belum ada rekod PBD untuk kelas ini.</p>';
+    else h += '<div class="petunjuk"><span><i style="background:#E8427F"></i>PL1 KNOW</span>'
+            + '<span><i style="background:#D79A00"></i>PL2 UNDERSTAND</span>'
+            + '<span><i style="background:#19A974"></i>PL3 DO</span></div>';
+    h += '</div>';
+
+    var perlu = (a.murid || []).filter(function(m){ return m.pl1 > 0; });
+    if (perlu.length){
+      h += '<div class="card noprint"><h2>Murid perlu bimbingan</h2>'
+        + '<p class="muted" style="margin:0 0 10px">Disusun daripada purata PL terendah.</p>';
+      perlu.slice(0,20).forEach(function(m){
+        h += '<div class="sk"><b style="min-width:0;flex:1;color:var(--ink);font-size:.9rem">'+esc(m.nama)+'</b>'
+           + '<div style="flex:0 0 auto;text-align:right"><span class="pill w">'+m.pl1+' SP di PL1</span>'
+           + '<span class="pill">purata '+m.purata+'</span></div></div>';
+      });
+      h += '</div>';
+    }
+
+    h += '<div class="card noprint"><h2>Simpan laporan</h2>'
+      + '<p class="muted" style="margin:0 0 12px">Jana laporan PBD kelas ini sebagai PDF dan simpan terus dalam folder Google Drive.</p>'
+      + '<button class="btn" id="btnLaporan">Simpan PDF ke Google Drive</button>'
+      + '<div id="pautanLaporan" style="margin-top:12px"></div></div>';
+    $('bModAnalisis').innerHTML = h;
+    $('btnLaporan').onclick = janaLaporan;
+    $('btnCetakJadual').onclick = function(){ setTimeout(function(){ window.print(); }, 120); };
+    skalaJadual();
+  }).catch(function(e){
+    $('bModAnalisis').innerHTML = '';
+    lapor(e.message, 'err');
+  });
+}
+
+function janaLaporan(){
+  var btn = $('btnLaporan');
+  sibuk(btn, true, 'Menjana PDF...');
+  var tk2 = $('bTarikh').value;
+  if (tk2){ var y = tk2.split('-'); tk2 = (+y[2]) + '/' + (+y[1]) + '/' + y[0]; }
+  apiPost({action:'laporanPbd', kelas:$('bKelas').value, sesi:$('bSesi').value, tarikh:tk2,
+           guru:$('tGuru').value || LOKAL.guru || ''})
+    .then(function(d){
+      sibuk(btn, false);
+      $('pautanLaporan').innerHTML = '<div class="ok" style="margin:0">Disimpan dalam folder <b>'
+        + esc(d.folder) + '</b><br><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Buka ' + esc(d.nama) + '</a></div>';
+    }).catch(function(e){ sibuk(btn, false); lapor(e.message, 'err'); });
+}
+
 /* ===== 8. NAVIGASI ===== */
 function tukarSkrin(nama){
-  ['minggu','jana','ws','main','tetapan'].forEach(function(s){
+  ['minggu','jana','ws','main','pbd','tetapan'].forEach(function(s){
     $('s-'+s).classList.toggle('hide', s !== nama);
   });
   Array.prototype.forEach.call(document.querySelectorAll('nav button'), function(b){
     b.classList.toggle('on', b.dataset.s === nama);
   });
   if (nama === 'main') mainSedia();
+  if (nama === 'pbd') pbdSedia();
   window.scrollTo(0,0);
 }
 
@@ -2600,6 +3320,7 @@ Array.prototype.forEach.call(document.querySelectorAll('nav button'), function(b
 });
 $('pilihMinggu').onchange = papar;
 $('jMinggu').onchange = setTarikhDariHari;
+$('jFokus').onchange = tunjukLa;
 $('jHari').onchange = setTarikhDariHari;
 $('jKelas').onchange = padanBil;
 $('btnJana').onclick = jana;
@@ -2611,12 +3332,37 @@ $('btnSimpanTetapan').onclick = simpanTetapanLokal;
 $('btnSimpanApi').onclick = simpanApi;
 $('btnTukarPass').onclick = tukarPass;
 $('btnKemasApp').onclick = kemasApp;
+$('btnGear').onclick = function(){ tukarSkrin('tetapan'); };
+$('bKelas').onchange = muatMurid;
+$('bSesi').onchange = function(){
+  if (bilUbah()) return lapor('Simpan atau buat asal perubahan dahulu sebelum tukar pelaporan.', 'err');
+  muatMurid();
+};
+$('bTarikh').onchange = function(){ if (modPbd() === 'analisis') lukisPbd(); };
+$('bFokus').onchange = isiSpPbd;
+$('bSp').onchange = lukisPbd;
+$('bMurid').onchange = lukisPbd;
+$('btnSimpanMurid').onclick = simpanSenaraiMurid;
+Array.prototype.forEach.call(document.querySelectorAll('.segmen button[data-pbd]'), function(b){
+  b.onclick = function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.segmen button[data-pbd]'), function(x){
+      x.classList.toggle('on', x === b); });
+    var m = b.dataset.pbd;
+    $('bModKemahiran').classList.toggle('hide', m !== 'kemahiran');
+    $('bModMurid').classList.toggle('hide', m !== 'murid');
+    $('bModAnalisis').classList.toggle('hide', m !== 'analisis');
+    $('bKadMurid').classList.toggle('hide', m === 'analisis');
+    lukisPbd();
+    window.scrollTo(0,0);
+  };
+});
 $('gMinggu').onchange = gPilih;
 $('gFokus').onchange = gPilih;
+$('gLa').onchange = gPilih;
 $('btnMainMula').onclick = mainMula;
-Array.prototype.forEach.call(document.querySelectorAll('.segmen button'), function(b){
+Array.prototype.forEach.call(document.querySelectorAll('.segmen button[data-rph]'), function(b){
   b.onclick = function(){
-    Array.prototype.forEach.call(document.querySelectorAll('.segmen button'), function(x){
+    Array.prototype.forEach.call(document.querySelectorAll('.segmen button[data-rph]'), function(x){
       x.classList.toggle('on', x === b);
     });
     var arkib = b.dataset.rph === 'arkib';
@@ -2628,6 +3374,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.segmen button'), functi
 });
 $('wMinggu').onchange = wsPilih;
 $('wFokus').onchange = wsPilih;
+$('wLa').onchange = wsPilih;
 $('btnJanaWs').onclick = janaWs;
 $('btnWsBaru').onclick = janaWs;
 $('btnWsCetak').onclick = function(){ setTimeout(function(){ window.print(); }, 100); };
@@ -2636,7 +3383,7 @@ $('fLogo').onchange = function(){ prosesLogo(this.files && this.files[0]); };
 $('btnLogoSemua').onclick = simpanLogoServer;
 $('btnLogoBuang').onclick = buangLogo;
 $('btnKosongRef').onclick = function(){ $('eRefleksi').value = ''; lukis(); };
-['eObjektif','eKriteria','eAktiviti','eBbm','eEmk','eNilai','eKbat','ePbd','eRefleksi'].forEach(function(id){
+['eObjektif','eKriteria','eAktiviti','eBbm','eEmk','eNilai','eKomp','eKbat','ePbd','eRefleksi'].forEach(function(id){
   $(id).addEventListener('input', lukis);
 });
 
