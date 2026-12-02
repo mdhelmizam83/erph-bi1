@@ -802,7 +802,7 @@ var LOKAL = JSON.parse(localStorage.getItem('erph_lokal') || '{}');
 var RPH = null;
 var LOGO = localStorage.getItem('erph_logo') || '';
 var HARI = ['Isnin','Selasa','Rabu','Khamis','Jumaat'];
-var VERSI_APP = '7.3';
+var VERSI_APP = '7.4';
 var $ = function(id){ return document.getElementById(id); };
 /* toISOString() menggunakan waktu UTC, jadi di Malaysia (UTC+8) tarikh boleh tersasar
    satu hari. Fungsi ini sentiasa memberi tarikh tempatan yang betul. */
@@ -899,13 +899,44 @@ function tunjukLa(){
 }
 
 function isiKelas(){
-  var o = DB.kelas.map(function(k){ return '<option value="'+esc(k.kelas)+'">'+esc(k.kelas)+'</option>'; }).join('');
-  $('jKelas').innerHTML = o;
+  var senarai = DB.kelas || [];
+  var o = senarai.map(function(k){ return '<option value="'+esc(k.kelas)+'">'+esc(k.kelas)+'</option>'; }).join('');
+  $('jKelas').innerHTML = o + '<option value="__baru__">\u2795 Kelas lain (taip sendiri)</option>';
   $('aKelas').innerHTML = '<option value="">Semua kelas</option>' + o;
+  if (!senarai.length){
+    $('jKelas').value = '__baru__';
+    lapor('Senarai kelas masih kosong. Pilih "Kelas lain" untuk taip nama kelas kau.', 'err');
+  }
   padanBil();
 }
+/* Senarai kelas kosong pernah menyekat penjanaan RPH sepenuhnya.
+   Pilihan ini membenarkan guru taip nama kelas terus di sini. */
+function kelasBaru(){
+  var nama = prompt('Taip nama kelas (contoh: 1 Bestari)');
+  if (nama === null) { isiKelas(); return; }
+  nama = String(nama).trim();
+  if (!nama) { isiKelas(); return; }
+  var bil = prompt('Bilangan murid dalam kelas ' + nama, '30');
+  bil = Number(bil) || 0;
+  DB.kelas = (DB.kelas || []).filter(function(k){ return k.kelas !== nama; });
+  DB.kelas.push({kelas: nama, bil_murid: bil, guru: ''});
+  DB.kelas.sort(function(a,b){ return String(a.kelas).localeCompare(String(b.kelas)); });
+  isiKelas();
+  $('jKelas').value = nama;
+  padanBil();
+  lapor('Kelas ' + nama + ' boleh guna sekarang. RPH dah boleh dijana.', 'ok');
+
+  // Simpan ke Google Sheet adalah pilihan. Tanpa simpan, kelas ini hanya
+  // kekal sampai app ditutup, tetapi RPH tetap boleh dijana sekarang.
+  if (!confirm('Simpan kelas ' + nama + ' ke Google Sheet supaya kekal?\n\nTekan Cancel untuk guna sekali ini sahaja.')) return;
+  var kl = prompt('Masukkan kata laluan admin:');
+  if (!kl) return;
+  apiPost({action:'saveKelas', kelas: DB.kelas, pass: kl})
+    .then(function(){ lapor('Kelas ' + nama + ' disimpan ke Google Sheet.', 'ok'); })
+    .catch(function(e){ lapor('Belum tersimpan: ' + e.message + ' Kelas masih boleh guna sekarang.', 'err'); });
+}
 function padanBil(){
-  var k = DB.kelas.filter(function(x){ return x.kelas === $('jKelas').value; })[0];
+  var k = (DB.kelas || []).filter(function(x){ return x.kelas === $('jKelas').value; })[0];
   if (k) $('jBil').value = k.bil_murid;
 }
 function papartLogo(){
@@ -1128,7 +1159,8 @@ function jana(){
   if (!w) return lapor('Minggu tidak sah.', 'err');
   if (w.status !== 'PDP')
     return lapor('Minggu '+w.minggu+' ialah '+namaStatus(w.status)+'. Tiada Standard Pembelajaran untuk dijana. Sila pilih minggu PdP.', 'err');
-  if (!$('jKelas').value) return lapor('Sila pilih kelas dahulu.', 'err');
+  if (!$('jKelas').value || $('jKelas').value === '__baru__')
+    return lapor('Sila pilih kelas dahulu. Tiada kelas dalam senarai? Pilih "Kelas lain (taip sendiri)".', 'err');
   var u = unitInfo(w.unit) || {};
   lapor('');
 
@@ -3322,7 +3354,7 @@ $('pilihMinggu').onchange = papar;
 $('jMinggu').onchange = setTarikhDariHari;
 $('jFokus').onchange = tunjukLa;
 $('jHari').onchange = setTarikhDariHari;
-$('jKelas').onchange = padanBil;
+$('jKelas').onchange = function(){ if (this.value === '__baru__') kelasBaru(); else padanBil(); };
 $('btnJana').onclick = jana;
 $('btnSimpan').onclick = simpan;
 $('btnCetak').onclick = function(){ lukis(); setTimeout(function(){ window.print(); }, 120); };
